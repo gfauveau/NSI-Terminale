@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/eclipse.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
-    <!-- Configuration MathJax -->
+    <!-- Configuration MathJax pour les formules mathématiques -->
     <script>
         window.MathJax = {
             tex: {
@@ -21,7 +21,7 @@
         };
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <!-- Pyodide -->
+    <!-- Pyodide pour l'exécution Python côté client -->
     <script src="https://cdn.jsdelivr.net/pyodide/v0.26.2/full/pyodide.js"></script>
 </head>
 <body>
@@ -54,22 +54,18 @@
     </header>
 
     <main class="container">
-        <!-- Vue 1 : Grille de carrés indépendants -->
+        <!-- Vue 1 : Grille de carrés indépendants pour chaque séance -->
         <section id="sessions-grid-view" class="sessions-grid"></section>
 
-        <!-- Vue 2 : Détail d'une séance -->
-        <section id="session-detail-view" class="hidden">
-            <button id="back-btn" class="btn-back">← Retour aux séances</button>
-            <div id="course-container" class="glass-panel"></div>
-            <!-- Vue 2 : Détail d'une séance -->
+        <!-- Vue 2 : Détail d'une séance avec boutons retour haut et bas -->
         <section id="session-detail-view" class="hidden">
             <button id="back-btn" class="btn-back">← Retour aux séances</button>
             <div id="course-container" class="glass-panel"></div>
             <button id="back-btn-bottom" class="btn-back">← Retour aux séances</button>
         </section>
-        </section>
     </main>
 
+    <!-- L'ordre des scripts est important : python-ide.js d'abord, puis app.js -->
     <script src="python-ide.js"></script>
     <script src="app.js"></script>
 </body>
