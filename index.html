@@ -5,12 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Terminale : récapitulatif des cours et exercices types</title>
     <link rel="stylesheet" href="style.css">
-    <!-- CodeMirror pour un vrai éditeur de code Python avec numéros de ligne -->
+    <!-- CodeMirror : thèmes sombre (dracula) et clair (eclipse) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/eclipse.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
-    <!-- Configuration MathJax pour les formules mathématiques -->
+    <!-- Configuration MathJax -->
     <script>
         window.MathJax = {
             tex: {
@@ -20,7 +21,7 @@
         };
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <!-- Pyodide pour l'exécution Python côté client -->
+    <!-- Pyodide -->
     <script src="https://cdn.jsdelivr.net/pyodide/v0.26.2/full/pyodide.js"></script>
 </head>
 <body>
@@ -28,26 +29,38 @@
         <div class="header-content">
             <div class="header-top">
                 <span class="badge">NSI • Terminale</span>
-                <span id="pyodide-status" class="status-loading">⏳ Initialisation de Python...</span>
+
+                <!-- Barre d'outils : Statut Python + Pomodoro + Thème -->
+                <div class="header-controls">
+                    <span id="pyodide-status" class="status-loading">⏳ Initialisation de Python...</span>
+
+                    <!-- Widget Timer Pomodoro -->
+                    <div class="pomodoro-widget" title="Minuteur de révision Pomodoro">
+                        <span id="pomo-mode-label" class="pomo-badge">Travail</span>
+                        <span id="pomo-display" class="pomo-time">25:00</span>
+                        <button id="pomo-toggle" class="pomo-btn" title="Démarrer / Pause">▶</button>
+                        <button id="pomo-reset" class="pomo-btn" title="Réinitialiser">↺</button>
+                        <button id="pomo-switch" class="pomo-btn" title="Basculer Travail (25m) / Pause (5m)">⇄</button>
+                    </div>
+
+                    <!-- Bouton Mode Sombre / Clair -->
+                    <button id="theme-toggle" class="theme-btn" title="Changer de thème">☀️ Mode clair</button>
+                </div>
             </div>
+
             <h1>Terminale : récapitulatif des cours et exercices types</h1>
-            <p class="subtitle">Fiches de synthèse, exercices types Bac avec éditeur Python intégré et corrections</p>
+            <p class="subtitle">Fiches de synthèse, QCM, exercices types Bac avec éditeur Python intégré et corrections</p>
         </div>
     </header>
 
     <main class="container">
-        <!-- Vue 1 : Grille de carrés indépendants pour chaque séance -->
-        <section id="sessions-grid-view" class="sessions-grid">
-            <!-- Cartes générées dynamiquement par app.js -->
-        </section>
+        <!-- Vue 1 : Grille de carrés indépendants -->
+        <section id="sessions-grid-view" class="sessions-grid"></section>
 
-        <!-- Vue 2 : Détail d'une séance avec ses exercices autonomes (masquée par défaut) -->
+        <!-- Vue 2 : Détail d'une séance -->
         <section id="session-detail-view" class="hidden">
             <button id="back-btn" class="btn-back">← Retour aux séances</button>
-
-            <div id="course-container" class="glass-panel">
-                <!-- Contenu du cours et des exercices de la séance active -->
-            </div>
+            <div id="course-container" class="glass-panel"></div>
         </section>
     </main>
 
