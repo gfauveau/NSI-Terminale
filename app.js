@@ -3834,4 +3834,5 @@ window.toggleCorrection = function(exoId) {
 document.addEventListener("DOMContentLoaded", () => {
     renderSessionsGrid();
     document.getElementById("back-btn").addEventListener("click", showGrid);
+    document.getElementById("back-btn-bottom").addEventListener("click", showGrid);
 });
