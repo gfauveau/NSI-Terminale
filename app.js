@@ -3162,6 +3162,472 @@ print("Vérification stricte d'ABR validée !")`,
             est_abr(arbre.droit, arbre.val, borne_max))`
             }
         ]
+    },
+    {
+        id: "seance-8",
+        tag: "Séance 8 • Structures Relationnelles",
+        title: "Les Graphes & Parcours (BFS / DFS)",
+        shortDesc: "Vocabulaire formel, matrice vs dictionnaire d'adjacence, classe Graphe en POO, parcours en largeur (BFS) et profondeur (DFS), plus court chemin, QCM et 4 exercices.",
+        summary: `
+            <!-- MODULE 1 -->
+            <div class="lesson-module">
+                <div class="lesson-module-header">
+                    <span class="module-num">Module 1</span>
+                    <h3>Notion de Graphe & Vocabulaire fondamental</h3>
+                </div>
+                <p>Un <strong>graphe</strong> $G = (V, E)$ est une structure relationnelle non linéaire composée d'un ensemble fini de <strong>sommets</strong> (ou nœuds, <em>vertices</em> $V$) reliés par des <strong>liaisons</strong> (<em>edges</em> $E$). Il modélise aussi bien un réseau informatique (routeurs), un réseau social qu'une carte routière.</p>
+                <table class="course-table">
+                    <thead>
+                        <tr>
+                            <th>Notion NSI</th>
+                            <th>Définition formelle & Caractéristiques</th>
+                            <th>Propriété / Exemple</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Graphe non orienté</strong></td>
+                            <td>Liaisons symétriques (<strong>arêtes</strong>). Une suite d'arêtes consécutives est une <strong>chaîne</strong>.</td>
+                            <td>Réseau d'amis réciproques, liaisons Ethernet</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Graphe orienté</strong></td>
+                            <td>Liaisons dotées d'un sens (<strong>arcs</strong>). Une suite d'arcs consécutifs est un <strong>chemin</strong>.</td>
+                            <td>Abonnements (suivre un compte), sens uniques</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ordre & Degré</strong></td>
+                            <td><strong>Ordre :</strong> nombre de sommets $n = |V|$.<br><strong>Degré :</strong> nombre d'arêtes incidentes ($d^-$ entrant, $d^+$ sortant en orienté).</td>
+                            <td>Lemme des poignées de main : $\\sum \\text{deg}(v) = 2|E|$</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cycle & Circuit</strong></td>
+                            <td><strong>Cycle :</strong> chaîne fermée non orientée sans répéter d'arête.<br><strong>Circuit :</strong> chemin fermé orienté.</td>
+                            <td>Un graphe connexe sans cycle est un <strong>arbre</strong> ($n - 1$ arêtes)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Connexité</strong></td>
+                            <td>Un graphe non orienté est <strong>connexe</strong> s'il existe une chaîne entre toute paire de sommets (« en un seul morceau »).</td>
+                            <td>Sinon, il se décompose en <strong>composantes connexes</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Graphe pondéré (valué)</strong></td>
+                            <td>Chaque arête ou arc porte une valeur numérique (coût, distance, débit).</td>
+                            <td>Routage OSPF (coût inverse au débit), GPS</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="callout-warning">
+                    <strong>Règle d'or NSI (Arbres vs Graphes) :</strong> Contrairement aux arbres qui sont acycliques, un graphe peut contenir des <strong>cycles</strong> et un sommet peut être atteint par plusieurs chemins. Tout algorithme de parcours doit donc impérativement mémoriser les sommets déjà visités (via un ensemble <code>vus = set()</code>) pour éviter une boucle infinie.
+                </div>
+            </div>
+
+            <!-- MODULE 2 -->
+            <div class="lesson-module">
+                <div class="lesson-module-header">
+                    <span class="module-num">Module 2</span>
+                    <h3>Modélisations en machine : Matrice vs Listes d'adjacence</h3>
+                </div>
+                <p>Deux représentations complémentaires permettent de coder un graphe en Python. Le choix dépend de la densité du graphe (nombre d'arêtes $m$ par rapport au nombre de sommets $n$).</p>
+                <table class="course-table">
+                    <thead>
+                        <tr>
+                            <th>Critère d'analyse</th>
+                            <th>Matrice d'Adjacence (Tableau 2D)</th>
+                            <th>Dictionnaire / Listes d'Adjacence</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Structure Python</strong></td>
+                            <td>Tableau $n \\times n$ : <code>M[i][j] == 1</code> s'il existe un lien de $i$ vers $j$ (sinon $0$).</td>
+                            <td>Dictionnaire associant chaque sommet à la liste de ses voisins : <code>G = {'A': ['B', 'C'], ...}</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Complexité spatiale (mémoire)</strong></td>
+                            <td><strong>$O(n^2)$</strong> (fixe, même s'il y a très peu d'arêtes)</td>
+                            <td><strong>$O(n + m)$</strong> (proportionnelle aux sommets et arêtes réels)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tester si $u$ et $v$ sont voisins</strong></td>
+                            <td><strong>$O(1)$</strong> (accès direct <code>M[u][v] == 1</code>)</td>
+                            <td>$O(\\text{deg}(u))$ (recherche dans <code>G[u]</code>, ou $O(1)$ avec un <code>set</code>)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Lister les voisins de $u$</strong></td>
+                            <td>$O(n)$ (parcours obligatoire de toute la ligne $u$)</td>
+                            <td><strong>$O(1)$</strong> pour obtenir la liste <code>G[u]</code> (ou $O(\\text{deg}(u))$ pour la parcourir)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Symétrie & Usage</strong></td>
+                            <td>Symétrique ($M[i][j] = M[j][i]$) si non orienté. Idéale pour les <strong>graphes denses</strong>.</td>
+                            <td>Idéale pour les <strong>graphes creux</strong> ($m \\ll n^2$ : web, réseaux sociaux, routes) et les parcours BFS/DFS.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- MODULE 3 -->
+            <div class="lesson-module">
+                <div class="lesson-module-header">
+                    <span class="module-num">Module 3</span>
+                    <h3>Implémentation POO de la classe <code>Graphe</code></h3>
+                </div>
+                <p>En Terminale NSI, on encapsule souvent un graphe non orienté dans une classe <code>Graphe</code> s'appuyant sur un dictionnaire d'adjacence :</p>
+                <div class="two-col-grid">
+                    <pre class="code-block">class Graphe:
+    """Graphe non orienté par dictionnaire d'adjacence."""
+    def __init__(self, sommets):
+        self.sommets = list(sommets)
+        self.adj = {s: [] for s in sommets}
+
+    def ajoute_arete(self, u, v):
+        if v not in self.adj[u]:
+            self.adj[u].append(v)
+        if u not in self.adj[v]:
+            self.adj[v].append(u)
+
+    def voisins(self, u):
+        return self.adj[u]
+
+    def sont_voisins(self, u, v):
+        return v in self.adj[u]</pre>
+                    <div class="concept-card">
+                        <h4>Variante fréquente en Épreuve Pratique (BNS)</h4>
+                        <p>Lorsque les $n$ sommets sont numérotés de $0$ à $n - 1$, le graphe est parfois donné directement sous forme d'une <strong>liste de listes</strong> :</p>
+                        <pre class="code-block">adj = [[1, 2], [0, 3], [0], [1]]
+# adj[i] contient la liste des voisins du sommet i</pre>
+                        <p>On passe facilement de la matrice d'adjacence $M$ aux listes d'adjacence et réciproquement.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODULE 4 -->
+            <div class="lesson-module">
+                <div class="lesson-module-header">
+                    <span class="module-num">Module 4</span>
+                    <h3>Parcours de Graphes (BFS / DFS) & Applications Bac</h3>
+                </div>
+                <table class="course-table">
+                    <thead>
+                        <tr>
+                            <th>Algorithme</th>
+                            <th>Structure d'attente</th>
+                            <th>Stratégie d'exploration</th>
+                            <th>Applications clés au Bac</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Parcours en Largeur (BFS)</strong></td>
+                            <td><strong>File (FIFO)</strong></td>
+                            <td>Cercles concentriques (distance $0, 1, 2, \\dots$ depuis le départ). Complexité : $O(n + m)$.</td>
+                            <td><strong>Plus court chemin</strong> dans un graphe non pondéré, test de connexité.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Parcours en Profondeur (DFS)</strong></td>
+                            <td><strong>Pile (LIFO)</strong> ou <strong>Récursivité</strong></td>
+                            <td>S'enfonce le plus loin possible avant de revenir en arrière (<em>backtracking</em>). Complexité : $O(n + m)$.</td>
+                            <td><strong>Détection de cycles</strong>, composantes connexes, résolution de labyrinthes.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="two-col-grid">
+                    <div class="concept-card">
+                        <h4>BFS : Largeur avec File FIFO</h4>
+                        <pre class="code-block">from collections import deque
+
+def bfs(g, depart):
+    visites = []
+    file = deque([depart])
+    decouverts = {depart}
+    while file:
+        s = file.popleft()  # Défiler (FIFO)
+        visites.append(s)
+        for v in g.voisins(s):
+            if v not in decouverts:
+                decouverts.add(v)
+                file.append(v)  # Enfiler
+    return visites</pre>
+                    </div>
+                    <div class="concept-card">
+                        <h4>DFS : Profondeur Récursif</h4>
+                        <pre class="code-block">def dfs(g, depart, visites=None):
+    if visites is None:
+        visites = []
+    visites.append(depart)
+    for v in g.voisins(depart):
+        if v not in visites:
+            dfs(g, v, visites)
+    return visites</pre>
+                        <p><em>Culture générale / Routage OSPF :</em> Sur un graphe <strong>pondéré à poids positifs</strong>, le plus court chemin se calcule avec l'algorithme glouton de <strong>Dijkstra</strong>.</p>
+                    </div>
+                </div>
+                <div class="callout-success">
+                    <strong>Checklist Réflexe Bac NSI :</strong>
+                    <ul class="checklist-list">
+                        <li><strong>Largeur (BFS) = File (FIFO)</strong> $\\rightarrow$ garantit la découverte du plus court chemin (en nombre d'arêtes).</li>
+                        <li><strong>Profondeur (DFS) = Pile (LIFO) ou Récursivité</strong> $\\rightarrow$ idéal pour détecter un cycle ou explorer une branche.</li>
+                        <li>Toujours maintenir un ensemble <code>decouverts</code> / <code>visites</code> pour garantir la terminaison sur les graphes cycliques.</li>
+                        <li>Savoir convertir une matrice d'adjacence en dictionnaire d'adjacence et inversement.</li>
+                    </ul>
+                </div>
+            </div>
+        `,
+        qcm: [
+            {
+                question: "1. Quelle est la complexité spatiale (occupation mémoire) de la représentation d'un graphe à $n$ sommets et $m$ arêtes par sa <strong>matrice d'adjacence</strong> ?",
+                options: [
+                    "$O(n)$",
+                    "$O(n + m)$",
+                    "$O(n^2)$",
+                    "$O(\\log_2 n)$"
+                ],
+                answer: 2,
+                explanation: "Une matrice d'adjacence est un tableau carré de n lignes sur n colonnes, ce qui occupe systématiquement n² cases en mémoire, quel que soit le nombre d'arêtes m."
+            },
+            {
+                question: "2. Quelle propriété caractérise toujours la matrice d'adjacence d'un graphe <strong>non orienté</strong> ?",
+                options: [
+                    "Elle ne contient que des 1 sur sa diagonale principale",
+                    "Elle est symétrique par rapport à sa diagonale principale ($M[i][j] = M[j][i]$)",
+                    "Chaque ligne contient exactement un seul 1",
+                    "Elle possède plus de lignes que de colonnes"
+                ],
+                answer: 1,
+                explanation: "Dans un graphe non orienté, si le sommet i est relié au sommet j, alors j est également relié à i : la matrice est donc symétrique."
+            },
+            {
+                question: "3. Quelle structure de données linéaire est utilisée pour implémenter un <strong>parcours en largeur (BFS)</strong> d'un graphe ?",
+                options: [
+                    "Une file (FIFO)",
+                    "Une pile (LIFO)",
+                    "Un tuple immuable",
+                    "Un arbre binaire de recherche"
+                ],
+                answer: 0,
+                explanation: "Le parcours en largeur explore les sommets par ordre de distance croissante (couche par couche) grâce à une file FIFO (First In, First Out)."
+            },
+            {
+                question: "4. Pourquoi est-il indispensable de mémoriser les sommets déjà découverts (<code>decouverts = set()</code>) lors du parcours d'un graphe ?",
+                options: [
+                    "Pour trier les sommets par ordre alphabétique",
+                    "Pour éviter de tourner en rond indéfiniment si le graphe contient un cycle",
+                    "Pour réduire la taille de la matrice d'adjacence",
+                    "Pour transformer le graphe en arbre binaire"
+                ],
+                answer: 1,
+                explanation: "Contrairement aux arbres, les graphes peuvent posséder des cycles : sans marquage des sommets déjà rencontrés, l'algorithme visiterait les mêmes sommets en boucle infinie."
+            },
+            {
+                question: "5. Quel algorithme permet de trouver le plus court chemin (en nombre d'arêtes) entre deux sommets dans un graphe <strong>non pondéré</strong> ?",
+                options: [
+                    "Le parcours en profondeur (DFS)",
+                    "Le parcours en largeur (BFS) avec mémorisation des parents",
+                    "La recherche dichotomique",
+                    "Le tri par insertion"
+                ],
+                answer: 1,
+                explanation: "Comme le BFS découvre les sommets par cercles concentriques de distance 1, 2, 3..., la première fois qu'il atteint le sommet cible correspond forcément à un chemin minimal en nombre d'arêtes."
+            },
+            {
+                question: "6. Un graphe non orienté connexe possède exactement $15$ sommets et $14$ arêtes. Que peut-on affirmer avec certitude ?",
+                options: [
+                    "Il possède au moins un cycle",
+                    "C'est un graphe complet",
+                    "C'est un arbre (il ne contient aucun cycle)",
+                    "Il n'est pas connexe"
+                ],
+                answer: 2,
+                explanation: "Un graphe non orienté connexe à n sommets qui possède exactement n - 1 arêtes (ici 15 - 1 = 14) est acyclique : c'est un arbre."
+            }
+        ],
+        exercises: [
+            {
+                id: "exo-8-1",
+                title: "Exercice 1 (Conversions de représentations) : Matrice $\\leftrightarrow$ Dictionnaire d'adjacence",
+                statement: `On représente un graphe orienté ou non orienté de $n$ sommets numérotés de $0$ à $n-1$ par sa matrice d'adjacence <code>M</code> (liste de listes de <code>0</code> et de <code>1</code>).
+                <br>Écrire une fonction <code>matrice_vers_dico(M)</code> qui renvoie le dictionnaire d'adjacence associant à chaque sommet <code>i</code> la liste triée de ses voisins <code>j</code> (tels que <code>M[i][j] == 1</code>).`,
+                starterCode: `def matrice_vers_dico(M: list[list[int]]) -> dict[int, list[int]]:
+    n = len(M)
+    dico = {}
+    # À compléter
+    return dico
+
+# Tests
+mat = [
+    [0, 1, 1, 0],
+    [1, 0, 1, 1],
+    [1, 1, 0, 0],
+    [0, 1, 0, 0]
+]
+assert matrice_vers_dico(mat) == {0: [1, 2], 1: [0, 2, 3], 2: [0, 1], 3: [1]}
+print("Conversion matrice -> dictionnaire :", matrice_vers_dico(mat))
+print("Exercice 1 validé !")`,
+                solutionCode: `def matrice_vers_dico(M: list[list[int]]) -> dict[int, list[int]]:
+    n = len(M)
+    dico = {}
+    for i in range(n):
+        dico[i] = [j for j in range(n) if M[i][j] == 1]
+    return dico`
+            },
+            {
+                id: "exo-8-2",
+                title: "Exercice 2 (Classe Graphe & Degrés) : Implémentation POO et degré maximal",
+                statement: `Compléter la classe <code>Graphe</code> modélisant un graphe non orienté par un dictionnaire d'adjacence :
+                <br>• <code>ajoute_arete(u, v)</code> ajoute <code>v</code> aux voisins de <code>u</code> et <code>u</code> aux voisins de <code>v</code> (sans doublon) ;
+                <br>• <code>degre(u)</code> renvoie le degré du sommet <code>u</code> ;
+                <br>• <code>sommet_degre_max()</code> renvoie le sommet ayant le plus grand degré.`,
+                starterCode: `class Graphe:
+    def __init__(self, sommets: list[str]):
+        self.sommets = list(sommets)
+        self.adj = {s: [] for s in sommets}
+
+    def ajoute_arete(self, u: str, v: str) -> None:
+        # À compléter
+        pass
+
+    def voisins(self, u: str) -> list[str]:
+        return self.adj[u]
+
+    def degre(self, u: str) -> int:
+        # À compléter
+        pass
+
+    def sommet_degre_max(self) -> str:
+        # À compléter
+        pass
+
+# Tests
+g = Graphe(['A', 'B', 'C', 'D', 'E'])
+for u, v in [('A', 'B'), ('A', 'C'), ('A', 'D'), ('A', 'E'), ('B', 'C'), ('C', 'D')]:
+    g.ajoute_arete(u, v)
+
+assert g.degre('A') == 4
+assert g.degre('E') == 1
+assert g.sommet_degre_max() == 'A'
+print("Sommet de degré max :", g.sommet_degre_max())
+print("Exercice 2 validé !")`,
+                solutionCode: `class Graphe:
+    def __init__(self, sommets: list[str]):
+        self.sommets = list(sommets)
+        self.adj = {s: [] for s in sommets}
+
+    def ajoute_arete(self, u: str, v: str) -> None:
+        if v not in self.adj[u]:
+            self.adj[u].append(v)
+        if u not in self.adj[v]:
+            self.adj[v].append(u)
+
+    def voisins(self, u: str) -> list[str]:
+        return self.adj[u]
+
+    def degre(self, u: str) -> int:
+        return len(self.adj[u])
+
+    def sommet_degre_max(self) -> str:
+        sommet_max = self.sommets[0]
+        for s in self.sommets:
+            if self.degre(s) > self.degre(sommet_max):
+                sommet_max = s
+        return sommet_max`
+            },
+            {
+                id: "exo-8-3",
+                title: "Exercice 3 (Parcours en Largeur) : Plus court chemin dans un graphe non pondéré",
+                statement: `En utilisant un parcours en largeur (BFS) avec un dictionnaire <code>parents = {depart: None}</code> mémorisant pour chaque sommet découvert le sommet d'où l'on vient, compléter la fonction <code>plus_court_chemin(adj, depart, arrivee)</code> qui renvoie la liste des sommets du plus court chemin de <code>depart</code> à <code>arrivee</code> (ou <code>None</code> s'il n'existe aucun chemin).`,
+                starterCode: `from collections import deque
+
+def plus_court_chemin(adj: dict[str, list[str]], depart: str, arrivee: str) -> list[str] | None:
+    file = deque([depart])
+    parents = {depart: None}
+
+    while file:
+        courant = file.popleft()
+        if courant == arrivee:
+            # Reconstruire le chemin en remontant parents depuis arrivee jusqu'à None
+            chemin = []
+            # À compléter
+            return chemin
+        for voisin in adj[courant]:
+            if voisin not in parents:
+                parents[voisin] = courant
+                file.append(voisin)
+    return None
+
+# Tests
+reseau = {
+    'A': ['B', 'C'],
+    'B': ['A', 'D', 'E'],
+    'C': ['A', 'F'],
+    'D': ['B'],
+    'E': ['B', 'F'],
+    'F': ['C', 'E']
+}
+assert plus_court_chemin(reseau, 'A', 'F') == ['A', 'C', 'F']
+assert plus_court_chemin(reseau, 'D', 'C') == ['D', 'B', 'A', 'C']
+print("Plus court chemin A -> F :", plus_court_chemin(reseau, 'A', 'F'))
+print("Exercice 3 validé !")`,
+                solutionCode: `from collections import deque
+
+def plus_court_chemin(adj: dict[str, list[str]], depart: str, arrivee: str) -> list[str] | None:
+    file = deque([depart])
+    parents = {depart: None}
+
+    while file:
+        courant = file.popleft()
+        if courant == arrivee:
+            chemin = []
+            etape = arrivee
+            while etape is not None:
+                chemin.append(etape)
+                etape = parents[etape]
+            chemin.reverse()
+            return chemin
+        for voisin in adj[courant]:
+            if voisin not in parents:
+                parents[voisin] = courant
+                file.append(voisin)
+    return None`
+            },
+            {
+                id: "exo-8-4",
+                title: "Exercice 4 (Parcours en Profondeur) : Tester la connexité d'un graphe",
+                statement: `Un graphe non orienté non vide est <strong>connexe</strong> si et seulement si un parcours en profondeur (DFS) lancé depuis un sommet quelconque permet de visiter <strong>tous</strong> les sommets du graphe. Écrire la fonction <code>est_connexe(adj)</code> en utilisant un parcours DFS.`,
+                starterCode: `def dfs(adj: dict[str, list[str]], sommet: str, visites: set[str]) -> None:
+    visites.add(sommet)
+    for voisin in adj[sommet]:
+        if voisin not in visites:
+            dfs(adj, voisin, visites)
+
+def est_connexe(adj: dict[str, list[str]]) -> bool:
+    if len(adj) == 0:
+        return True
+    # Lancer dfs depuis le premier sommet de adj et comparer len(visites) à len(adj)
+    pass
+
+# Tests
+g_connexe = {'A': ['B', 'C'], 'B': ['A', 'C'], 'C': ['A', 'B']}
+g_non_connexe = {'A': ['B'], 'B': ['A'], 'C': ['D'], 'D': ['C']}
+
+assert est_connexe(g_connexe) == True
+assert est_connexe(g_non_connexe) == False
+print("Test de connexité par DFS validé !")`,
+                solutionCode: `def dfs(adj: dict[str, list[str]], sommet: str, visites: set[str]) -> None:
+    visites.add(sommet)
+    for voisin in adj[sommet]:
+        if voisin not in visites:
+            dfs(adj, voisin, visites)
+
+def est_connexe(adj: dict[str, list[str]]) -> bool:
+    if len(adj) == 0:
+        return True
+    depart = next(iter(adj))
+    visites = set()
+    dfs(adj, depart, visites)
+    return len(visites) == len(adj)`
+            }
+        ]
     }
 ];
 
