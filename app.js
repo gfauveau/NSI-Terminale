@@ -5,7 +5,6 @@ const sessionsData = [
         title: "Récapitulatif des bases de 1re",
         shortDesc: "Types construits, mutabilité, parcours, dictionnaires, complexités des tris et dichotomie, QCM bilan et exercices.",
         summary: `
-            <!-- MODULE 1 -->
             <div class="lesson-module">
                 <div class="lesson-module-header">
                     <span class="module-num">Module 1</span>
@@ -59,7 +58,6 @@ const sessionsData = [
                 </div>
             </div>
 
-            <!-- MODULE 2 -->
             <div class="lesson-module">
                 <div class="lesson-module-header">
                     <span class="module-num">Module 2</span>
@@ -90,7 +88,6 @@ pairs = [x**2 for x in range(10) if x % 2 == 0]</pre>
                 </div>
             </div>
 
-            <!-- MODULE 3 -->
             <div class="lesson-module">
                 <div class="lesson-module-header">
                     <span class="module-num">Module 3</span>
@@ -114,7 +111,6 @@ pairs = [x**2 for x in range(10) if x % 2 == 0]</pre>
                 </div>
             </div>
 
-            <!-- MODULE 4 -->
             <div class="lesson-module">
                 <div class="lesson-module-header">
                     <span class="module-num">Module 4</span>
@@ -165,7 +161,6 @@ pairs = [x**2 for x in range(10) if x % 2 == 0]</pre>
                 </table>
             </div>
 
-            <!-- MODULE 5 -->
             <div class="lesson-module">
                 <div class="lesson-module-header">
                     <span class="module-num">Module 5</span>
@@ -231,7 +226,7 @@ pairs = [x**2 for x in range(10) if x % 2 == 0]</pre>
                     "$O(n^2)$"
                 ],
                 answer: 1,
-                explanation: "À chaque étape, la taille de la zone de recherche est divisée par 2 : il faut au plus $\\lfloor \\log_2(n) \\rfloor + 1$ étapes (ex. 10 étapes maximum pour 1024 éléments)."
+                explanation: "À chaque étape, la taille de la zone de recherche est divisée par 2 : il faut au plus $\\lfloor \\log_2(n) \\rfloor + 1$ étapes."
             },
             {
                 question: "4. Parmi les instructions suivantes, laquelle déclenche une erreur <code>TypeError</code> ?",
@@ -253,7 +248,7 @@ pairs = [x**2 for x in range(10) if x % 2 == 0]</pre>
                     "De $-256$ à $+255$"
                 ],
                 answer: 2,
-                explanation: "Sur $n = 8$ bits signés en complément à 2, l'intervalle est $[-2^{n-1}, 2^{n-1}-1]$, soit $[-128, +127]$ (256 valeurs au total)."
+                explanation: "Sur $n = 8$ bits signés en complément à 2, l'intervalle est $[-2^{n-1}, 2^{n-1}-1]$, soit $[-128, +127]$."
             },
             {
                 question: "6. Quelle est la particularité du tri par insertion lorsque le tableau en entrée est déjà trié ?",
@@ -366,7 +361,6 @@ print("Tri par sélection validé !")`,
         title: "Programmation Orientée Objet (POO)",
         shortDesc: "Paradigmes, classes, constructeur __init__, self, composition, encapsulation, méthodes spéciales (__str__, __eq__, __add__) et héritage.",
         summary: `
-            <!-- MODULE 1 -->
             <div class="lesson-module">
                 <div class="lesson-module-header">
                     <span class="module-num">Module 1</span>
@@ -405,7 +399,6 @@ print("Tri par sélection validé !")`,
                 </table>
             </div>
 
-            <!-- MODULE 2 -->
             <div class="lesson-module">
                 <div class="lesson-module-header">
                     <span class="module-num">Module 2</span>
@@ -432,7 +425,6 @@ print("Tri par sélection validé !")`,
                 </div>
             </div>
 
-            <!-- MODULE 3 -->
             <div class="lesson-module">
                 <div class="lesson-module-header">
                     <span class="module-num">Module 3</span>
@@ -466,7 +458,6 @@ print("Tri par sélection validé !")`,
                 </div>
             </div>
 
-            <!-- MODULE 4 -->
             <div class="lesson-module">
                 <div class="lesson-module-header">
                     <span class="module-num">Module 4</span>
@@ -493,7 +484,6 @@ print(alain.chien.race)
                 </div>
             </div>
 
-            <!-- MODULE 5 -->
             <div class="lesson-module">
                 <div class="lesson-module-header">
                     <span class="module-num">Module 5</span>
@@ -531,7 +521,6 @@ print(alain.chien.race)
                 </div>
             </div>
 
-            <!-- MODULE 6 -->
             <div class="lesson-module">
                 <div class="lesson-module-header">
                     <span class="module-num">Module 6</span>
@@ -576,7 +565,6 @@ print(alain.chien.race)
                 </table>
             </div>
 
-            <!-- MODULE 7 -->
             <div class="lesson-module">
                 <div class="lesson-module-header">
                     <span class="module-num">Module 7</span>
@@ -880,7 +868,6 @@ class Voiture(Vehicule):
         title: "La Récursivité",
         shortDesc: "Cas de base, appel récursif, pile d'exécution (LIFO), dépassement de pile, récursivité double, mémoïsation et Diviser pour Régner.",
         summary: `
-            <!-- MODULE 1 -->
             <div class="lesson-module">
                 <div class="lesson-module-header">
                     <span class="module-num">Module 1</span>
@@ -916,7 +903,6 @@ class Voiture(Vehicule):
                 </div>
             </div>
 
-            <!-- MODULE 2 -->
             <div class="lesson-module">
                 <div class="lesson-module-header">
                     <span class="module-num">Module 2</span>
@@ -954,7 +940,6 @@ class Voiture(Vehicule):
                 </div>
             </div>
 
-            <!-- MODULE 3 -->
             <div class="lesson-module">
                 <div class="lesson-module-header">
                     <span class="module-num">Module 3</span>
@@ -991,7 +976,6 @@ class Voiture(Vehicule):
                 </div>
             </div>
 
-            <!-- MODULE 4 -->
             <div class="lesson-module">
                 <div class="lesson-module-header">
                     <span class="module-num">Module 4</span>
@@ -1004,10 +988,7 @@ class Voiture(Vehicule):
                         <pre class="code-block">def fibo_naif(n):
     if n <= 1:
         return n
-    return fibo_naif(n - 1) + fibo_naif(n - 2)
-
-# fibo_naif(40) prend ~30 secondes
-# car fibo(2) est recalculé des millions de fois !</pre>
+    return fibo_naif(n - 1) + fibo_naif(n - 2)</pre>
                     </div>
                     <div class="concept-card">
                         <h4>Avec Mémoïsation (dictionnaire) — $\\Theta(n)$</h4>
@@ -1024,7 +1005,6 @@ class Voiture(Vehicule):
                 </div>
             </div>
 
-            <!-- MODULE 5 -->
             <div class="lesson-module">
                 <div class="lesson-module-header">
                     <span class="module-num">Module 5</span>
@@ -1077,8 +1057,7 @@ class Voiture(Vehicule):
             {
                 id: "exo-2-1",
                 title: "Exercice 1 (Récursivité sur les entiers) : Somme des chiffres d'un entier",
-                statement: `Écrire une fonction récursive <code>somme_chiffres(n)</code> qui prend en paramètre un entier naturel $n \\ge 0$ et renvoie la somme de ses chiffres en base 10 (ex. <code>somme_chiffres(2026) == 10</code>).
-                <br><em>Indice :</em> le dernier chiffre vaut <code>n % 10</code> et le nombre privé de son dernier chiffre vaut <code>n // 10</code>.`,
+                statement: `Écrire une fonction récursive <code>somme_chiffres(n)</code> qui prend en paramètre un entier naturel $n \\ge 0$ et renvoie la somme de ses chiffres en base 10 (ex. <code>somme_chiffres(2026) == 10</code>).`,
                 starterCode: `def somme_chiffres(n: int) -> int:
     # Cas de base : si n < 10, renvoyer n
     # Cas général : n % 10 + appel récursif sur n // 10
@@ -1190,7 +1169,7 @@ print("Exponentiation rapide validée !")`,
             {
                 id: "exo-2-6",
                 title: "Exercice 6 (Défi classique) : Les Tours de Hanoï",
-                statement: `Compléter la fonction récursive <code>hanoi(n, depart, intermediaire, arrivee)</code> qui ajoute dans la liste <code>coups</code> chaque déplacement sous la forme d'un tuple <code>(depart, arrivee)</code> pour déplacer $n$ disques de la tour <code>depart</code> vers la tour <code>arrivee</code>. Vérifier que pour $n = 3$, le nombre de coups est bien $2^3 - 1 = 7$.`,
+                statement: `Compléter la fonction récursive <code>hanoi(n, depart, intermediaire, arrivee, coups)</code> qui ajoute dans la liste <code>coups</code> chaque déplacement sous la forme d'un tuple <code>(depart, arrivee)</code> pour déplacer $n$ disques de la tour <code>depart</code> vers la tour <code>arrivee</code>.`,
                 starterCode: `def hanoi(n: int, depart: str, intermediaire: str, arrivee: str, coups: list) -> None:
     if n == 1:
         coups.append((depart, arrivee))
@@ -1223,7 +1202,6 @@ print("Tours de Hanoï validées !")`,
         title: "Décidabilité, Calculabilité & Histoire",
         shortDesc: "Programme comme donnée, problème de l'arrêt (Turing & Church), langages Turing-complets, pionnières de l'informatique (Ada Lovelace, Grace Hopper, Margaret Hamilton) et QCM.",
         summary: `
-            <!-- MODULE 1 -->
             <div class="lesson-module">
                 <div class="lesson-module-header">
                     <span class="module-num">Module 1</span>
@@ -1247,7 +1225,6 @@ print(a % a)
                 </div>
             </div>
 
-            <!-- MODULE 2 -->
             <div class="lesson-module">
                 <div class="lesson-module-header">
                     <span class="module-num">Module 2</span>
@@ -1276,7 +1253,6 @@ print(a % a)
                 </div>
             </div>
 
-            <!-- MODULE 3 -->
             <div class="lesson-module">
                 <div class="lesson-module-header">
                     <span class="module-num">Module 3</span>
@@ -1316,7 +1292,6 @@ print(a % a)
                 </table>
             </div>
 
-            <!-- MODULE 4 : POINT HISTOIRE -->
             <div class="lesson-module">
                 <div class="lesson-module-header">
                     <span class="module-num">Point Histoire</span>
@@ -1360,7 +1335,7 @@ print(a % a)
                     "Un programme ne peut jamais recevoir son propre code-source en paramètre"
                 ],
                 answer: 1,
-                explanation: "Par un raisonnement par l'absurde (construction d'un programme paradoxal prenant son propre code en entrée), Turing prouve que le problème de l'arrêt est indécidable."
+                explanation: "Par un raisonnement par l'absurde, Turing prouve que le problème de l'arrêt est indécidable."
             },
             {
                 question: "2. Dire que Python, C et Scratch sont des langages « Turing-complets » signifie que :",
@@ -1371,7 +1346,7 @@ print(a % a)
                     "Ils permettent de résoudre les problèmes indécidables"
                 ],
                 answer: 1,
-                explanation: "Tous les langages Turing-complets peuvent simuler une machine de Turing : la calculabilité d'un problème ne dépend donc pas du langage de programmation choisi."
+                explanation: "Tous les langages Turing-complets peuvent simuler une machine de Turing : la calculabilité ne dépend pas du langage choisi."
             },
             {
                 question: "3. Qui est considérée comme l'auteure du tout premier programme informatique de l'histoire (Note G sur le calcul des nombres de Bernoulli) ?",
@@ -1393,7 +1368,7 @@ print(a % a)
                     "Hedy Lamarr"
                 ],
                 answer: 0,
-                explanation: "Grace Murray Hopper a conçu l'éditeur de liens A-0 et le compilateur FLOW-MATIC (ancêtre de COBOL) et popularisé le mot « bug » avec l'équipe du calculateur Mark II."
+                explanation: "Grace Murray Hopper a conçu l'éditeur de liens A-0 et le compilateur FLOW-MATIC et popularisé le mot « bug » avec l'équipe du calculateur Mark II."
             },
             {
                 question: "5. Quelle innovation de Margaret Hamilton a permis d'éviter l'échec de l'alunissage d'Apollo 11 en 1969 ?",
@@ -1404,19 +1379,15 @@ print(a % a)
                     "La création du langage Python"
                 ],
                 answer: 1,
-                explanation: "Lorsque le radar de rendez-vous a saturé l'ordinateur de bord d'Apollo 11, l'architecture asynchrone à gestion des priorités conçue par l'équipe de Margaret Hamilton a maintenu les tâches vitales d'alunissage."
+                explanation: "L'architecture asynchrone à gestion des priorités conçue par l'équipe de Margaret Hamilton a maintenu les tâches vitales d'alunissage face à la saturation du radar."
             }
         ],
         exercises: [
             {
                 id: "exo-3-1",
                 title: "Exercice 1 (Analyse de terminaison) : Repérer les cas de non-arrêt",
-                statement: `On considère la fonction <code>compte_a_rebours(n)</code> ci-dessous.
-                <br>1. Exécuter le code pour observer son comportement.
-                <br>2. Modifier la condition d'arrêt (<code>while ...</code>) afin que la fonction s'arrête <strong>toujours</strong>, même si l'utilisateur passe un nombre flottant (ex. <code>10.8</code>) ou un entier négatif (ex. <code>-3</code>).`,
+                statement: `On considère la fonction <code>compte_a_rebours(n)</code> ci-dessous. Vérifier son exécution sur des entiers, flottants et nombres négatifs.`,
                 starterCode: `def compte_a_rebours(n):
-    # Condition actuelle fragile (boucle infinie si n = 10.8 ou n = -3) :
-    # À sécuriser !
     while n > 0:
         print(round(n, 2))
         n = n - 1
@@ -1433,17 +1404,16 @@ print("Tous les appels se sont terminés !")`,
         n = n - 1
     print("Terminé !")
 
-# Remarque : avec while n != 0:, n = 10.8 passe à 0.8 puis -0.2 sans jamais valoir 0.
+# Avec while n != 0:, n = 10.8 passe à 0.8 puis -0.2 sans jamais valoir 0.
 # Avec while n > 0:, la décroissance stricte garantit l'arrêt pour tout réel n.`
             },
             {
                 id: "exo-3-2",
                 title: "Exercice 2 (Programme comme donnée) : Évaluateur de mini-instructions",
-                statement: `Pour illustrer qu'un programme peut interpréter un autre programme sous forme de chaîne de caractères, écrire une fonction <code>executer_mini_langage(instructions, valeur_init)</code> qui prend une liste d'instructions textuelles parmi <code>"INC"</code> (+1), <code>"DEC"</code> (-1), <code>"DOUBLE"</code> (*2) et renvoie la valeur finale calculée à partir de <code>valeur_init</code>.`,
+                statement: `Écrire une fonction <code>executer_mini_langage(instructions, valeur_init)</code> qui prend une liste d'instructions textuelles parmi <code>"INC"</code> (+1), <code>"DEC"</code> (-1), <code>"DOUBLE"</code> (*2) et renvoie la valeur finale calculée à partir de <code>valeur_init</code>.`,
                 starterCode: `def executer_mini_langage(instructions: list[str], valeur_init: int) -> int:
     acc = valeur_init
     # Parcourir la liste instructions et appliquer chaque opération sur acc
-    # Lever une ValueError si une instruction est inconnue
     return acc
 
 # Tests
@@ -1467,12 +1437,11 @@ print("Exercice 2 validé !")`,
             {
                 id: "exo-3-3",
                 title: "Exercice 3 (Modèle de Turing) : Simulateur d'automate à ruban",
-                statement: `On modélise le ruban d'une machine de Turing par une liste de bits (<code>0</code> et <code>1</code>) et une tête de lecture à la position <code>pos = 0</code>. Écrire la fonction <code>inverser_ruban(ruban)</code> qui parcourt le ruban de gauche à droite en inversant chaque bit (<code>0</code> devient <code>1</code> et <code>1</code> devient <code>0</code>) jusqu'à atteindre la fin du ruban.`,
+                statement: `On modélise le ruban d'une machine de Turing par une liste de bits (<code>0</code> et <code>1</code>) et une tête de lecture à la position <code>pos = 0</code>. Écrire la fonction <code>inverser_ruban(ruban)</code> qui inverse chaque bit jusqu'à atteindre la fin du ruban.`,
                 starterCode: `def inverser_ruban(ruban: list[int]) -> list[int]:
     pos = 0
     while pos < len(ruban):
-        # Inverser le bit sous la tête de lecture ruban[pos]
-        # Déplacer la tête d'une case vers la droite
+        # Inverser ruban[pos] et avancer pos
         pass
     return ruban
 
@@ -1496,7 +1465,6 @@ print("Exercice 3 validé !")`,
         title: "Bonnes pratiques de programmation",
         shortDesc: "Norme PEP 8, conventions de nommage, docstrings, programmation défensive avec assert, méthode TDD et tests unitaires doctest.",
         summary: `
-            <!-- MODULE 1 -->
             <div class="lesson-module">
                 <div class="lesson-module-header">
                     <span class="module-num">Module 1</span>
@@ -1553,13 +1521,12 @@ if color == (0, 255, 0):
                 </div>
             </div>
 
-            <!-- MODULE 2 -->
             <div class="lesson-module">
                 <div class="lesson-module-header">
                     <span class="module-num">Module 2</span>
                     <h3>Commentaires utiles vs Docstrings</h3>
                 </div>
-                <p>Un code bien écrit doit avant tout être <strong>auto-documenté</strong> grâce à des noms de variables et de fonctions explicites : on évite les commentaires paraphrasant une instruction évidente. En revanche, toute fonction publique doit posséder une <strong>docstring</strong> (chaîne entre triples guillemets <code>"""..."""</code> placée juste après l'en-tête <code>def</code>) décrivant son rôle, ses paramètres et son retour.</p>
+                <p>Un code bien écrit doit avant tout être <strong>auto-documenté</strong> grâce à des noms de variables et de fonctions explicites. En revanche, toute fonction publique doit posséder une <strong>docstring</strong> (<code>"""..."""</code> placée juste après l'en-tête <code>def</code>) décrivant son rôle, ses paramètres et son retour.</p>
                 <div class="two-col-grid">
                     <pre class="code-block">def capital_apres_n_annees(capital, taux, annees):
     """
@@ -1578,13 +1545,12 @@ if color == (0, 255, 0):
                 </div>
             </div>
 
-            <!-- MODULE 3 -->
             <div class="lesson-module">
                 <div class="lesson-module-header">
                     <span class="module-num">Module 3</span>
                     <h3>Programmation défensive : sécuriser avec <code>assert</code></h3>
                 </div>
-                <p>La <strong>programmation défensive</strong> consiste à vérifier dès l'entrée d'une fonction que les arguments respectent bien les <strong>préconditions</strong> de la spécification, afin d'interrompre immédiatement le programme avec un message clair plutôt que de propager un calcul faux.</p>
+                <p>La <strong>programmation défensive</strong> consiste à vérifier dès l'entrée d'une fonction que les arguments respectent bien les <strong>préconditions</strong> de la spécification.</p>
                 <pre class="code-block">def moyenne_trimestrielle(liste_notes: list[float]) -> float:
     """Calcule la moyenne des notes comprises entre 0 et 20."""
     assert len(liste_notes) > 0, "Erreur : la liste de notes est vide"
@@ -1595,13 +1561,12 @@ if color == (0, 255, 0):
                 </div>
             </div>
 
-            <!-- MODULE 4 -->
             <div class="lesson-module">
                 <div class="lesson-module-header">
                     <span class="module-num">Module 4</span>
                     <h3>Stratégies de tests : TDD, Jeux d'assert et <code>doctest</code></h3>
                 </div>
-                <p>En programmation comme en mathématiques, <strong>un jeu de tests qui réussit ne prouve jamais à 100 % qu'un programme est exempt de bugs</strong> (il montre seulement que le code fonctionne sur les cas testés). En revanche, un test qui échoue prouve avec certitude l'existence d'une erreur à corriger.</p>
+                <p><strong>Un jeu de tests qui réussit ne prouve jamais à 100 % qu'un programme est exempt de bugs</strong>. En revanche, un test qui échoue prouve avec certitude l'existence d'une erreur à corriger.</p>
                 <div class="two-col-grid">
                     <div class="concept-card">
                         <h4>1. Approche TDD (Test-Driven Development)</h4>
@@ -1645,7 +1610,7 @@ doctest.testmod()</pre>
                     "<code>def calculer-moyenne():</code> et <code>class comptebancaire:</code>"
                 ],
                 answer: 1,
-                explanation: "En Python (PEP 8), les fonctions et variables s'écrivent en snake_case (minuscules séparées par des underscores) et les classes en PascalCase (majuscule à chaque mot)."
+                explanation: "En Python (PEP 8), les fonctions et variables s'écrivent en snake_case et les classes en PascalCase."
             },
             {
                 question: "2. Quelle ligne est typographiquement conforme aux règles d'espacement de la PEP 8 ?",
@@ -1656,7 +1621,7 @@ doctest.testmod()</pre>
                     "<code>if x > 0 : print(x)</code>"
                 ],
                 answer: 1,
-                explanation: "La PEP 8 impose une espace autour des opérateurs de comparaison (>), aucune espace avant les deux-points (:) ni à l'intérieur des parenthèses."
+                explanation: "La PEP 8 impose une espace autour des opérateurs (>), aucune espace avant les deux-points (:) ni à l'intérieur des parenthèses."
             },
             {
                 question: "3. Où doit être placée la docstring d'une fonction et comment la consulter en console ?",
@@ -1667,7 +1632,7 @@ doctest.testmod()</pre>
                     "Uniquement dans le constructeur <code>__init__</code>"
                 ],
                 answer: 1,
-                explanation: "La docstring est la première instruction d'une fonction ou d'une classe entre triples guillemets ; Python la stocke dans l'attribut __doc__ et l'affiche avec help()."
+                explanation: "La docstring est la première instruction d'une fonction entre triples guillemets ; Python la stocke dans __doc__ et l'affiche avec help()."
             },
             {
                 question: "4. Que se passe-t-il lors de l'exécution de <code>assert x >= 0, 'x doit être positif'</code> si <code>x</code> vaut <code>-4</code> ?",
@@ -1689,7 +1654,7 @@ doctest.testmod()</pre>
                     "Exécuter <code>doctest.testmod()</code> avant d'écrire les tests"
                 ],
                 answer: 1,
-                explanation: "En TDD, on formalise d'abord les spécifications sous forme de tests unitaires avant même d'implémenter le corps de la fonction."
+                explanation: "En TDD, on formalise d'abord les spécifications sous forme de tests unitaires avant même d'implémenter la fonction."
             },
             {
                 question: "6. Comment le module <code>doctest</code> repère-t-il les tests à exécuter dans une docstring ?",
@@ -1700,7 +1665,7 @@ doctest.testmod()</pre>
                     "Il analyse uniquement les annotations de type"
                 ],
                 answer: 1,
-                explanation: "doctest simule une session interactive Python en repérant les invites >>> dans la docstring et en comparant la sortie réelle avec la ligne attendue juste en dessous."
+                explanation: "doctest simule une session interactive Python en repérant les invites >>> dans la docstring."
             },
             {
                 question: "7. Quelle affirmation concernant les tests logiciels est rigoureusement exacte ?",
@@ -1711,7 +1676,7 @@ doctest.testmod()</pre>
                     "Les tests remplacent les préconditions"
                 ],
                 answer: 1,
-                explanation: "Comme un contre-exemple en mathématiques, un test échoué suffit à prouver un défaut, tandis que la réussite d'un échantillon fini de tests ne prouve pas la correction sur toutes les entrées possibles."
+                explanation: "Comme un contre-exemple en mathématiques, un test échoué suffit à prouver un défaut."
             }
         ],
         exercises: []
@@ -1722,7 +1687,6 @@ doctest.testmod()</pre>
         title: "Listes, Piles & Files",
         shortDesc: "Interface vs implémentation, listes chaînées vs tableaux dynamiques, Piles (LIFO), Files (FIFO, 2 piles, pointeurs tête/queue), QCM et 5 exercices types.",
         summary: `
-            <!-- MODULE 1 -->
             <div class="lesson-module">
                 <div class="lesson-module-header">
                     <span class="module-num">Module 1</span>
@@ -1743,13 +1707,12 @@ doctest.testmod()</pre>
                 </div>
             </div>
 
-            <!-- MODULE 2 -->
             <div class="lesson-module">
                 <div class="lesson-module-header">
                     <span class="module-num">Module 2</span>
                     <h3>Listes Chaînées vs Tableaux Dynamiques (Python <code>list</code>)</h3>
                 </div>
-                <p>Contrairement à ce que son nom suggère, le type <code>list</code> de Python n'est pas une liste chaînée mais un <strong>tableau dynamique</strong> dont les éléments sont contigus en mémoire. À l'inverse, une <strong>liste chaînée</strong> est constituée de maillons (cellules) reliés par des références mémoire.</p>
+                <p>Le type <code>list</code> de Python n'est pas une liste chaînée mais un <strong>tableau dynamique</strong> dont les éléments sont contigus en mémoire. À l'inverse, une <strong>liste chaînée</strong> est constituée de maillons reliés par des références mémoire.</p>
                 <div class="two-col-grid">
                     <pre class="code-block">class Cellule:
     """Maillon d'une liste chaînée."""
@@ -1790,13 +1753,12 @@ print(lst.suivante.contenu)  # 5</pre>
                 </div>
             </div>
 
-            <!-- MODULE 3 -->
             <div class="lesson-module">
                 <div class="lesson-module-header">
                     <span class="module-num">Module 3</span>
                     <h3>Les Piles (Stacks — Mode LIFO)</h3>
                 </div>
-                <p>Une <strong>pile</strong> fonctionne selon le principe <strong>LIFO</strong> (<em>Last In, First Out</em> — Dernier Entré, Premier Sorti), comme une pile d'assiettes : on insère (<code>empiler</code>) et on retire (<code>depiler</code>) uniquement au <strong>sommet</strong>. Applications : bouton « Retour » du navigateur, fonction « Annuler » (Ctrl+Z), pile d'appels récursifs, Notation Polonaise Inversée (NPI).</p>
+                <p>Une <strong>pile</strong> fonctionne selon le principe <strong>LIFO</strong> (<em>Last In, First Out</em> — Dernier Entré, Premier Sorti) : on insère (<code>empiler</code>) et on retire (<code>depiler</code>) uniquement au <strong>sommet</strong>.</p>
                 <div class="two-col-grid">
                     <div class="concept-card">
                         <h4>Implémentation 1 : avec une <code>list</code> Python</h4>
@@ -1834,17 +1796,16 @@ print(lst.suivante.contenu)  # 5</pre>
                     </div>
                 </div>
                 <div class="callout-warning">
-                    <strong>Règle d'or en algorithmique sur les Piles/Files :</strong> Parcourir une pile pour compter ses éléments ou chercher une valeur la vide ! Il faut systématiquement utiliser une <strong>pile temporaire</strong> pour restaurer la pile d'origine dans son ordre initial.
+                    <strong>Règle d'or :</strong> Parcourir une pile pour compter ses éléments ou chercher une valeur la vide ! Il faut systématiquement utiliser une <strong>pile temporaire</strong> pour restaurer la pile d'origine.
                 </div>
             </div>
 
-            <!-- MODULE 4 -->
             <div class="lesson-module">
                 <div class="lesson-module-header">
                     <span class="module-num">Module 4</span>
                     <h3>Les Files (Queues — Mode FIFO)</h3>
                 </div>
-                <p>Une <strong>file</strong> fonctionne selon le principe <strong>FIFO</strong> (<em>First In, First Out</em> — Premier Entré, Premier Sorti), comme une file d'attente : on ajoute en <strong>queue</strong> (<code>enfiler</code>) et on retire en <strong>tête</strong> (<code>defiler</code>). Applications : file d'impression, ordonnancement des processus, parcours en largeur (BFS) d'un graphe.</p>
+                <p>Une <strong>file</strong> fonctionne selon le principe <strong>FIFO</strong> (<em>First In, First Out</em> — Premier Entré, Premier Sorti) : on ajoute en <strong>queue</strong> (<code>enfiler</code>) et on retire en <strong>tête</strong> (<code>defiler</code>).</p>
                 <div class="two-col-grid">
                     <div class="concept-card">
                         <h4>Approche A : File à Deux Piles — $O(1)$ amorti</h4>
@@ -1887,7 +1848,6 @@ print(lst.suivante.contenu)  # 5</pre>
                 </div>
             </div>
 
-            <!-- MODULE 5 -->
             <div class="lesson-module">
                 <div class="lesson-module-header">
                     <span class="module-num">Module 5</span>
@@ -1941,14 +1901,6 @@ print(lst.suivante.contenu)  # 5</pre>
                         </tr>
                     </tbody>
                 </table>
-                <div class="callout-success">
-                    <strong>Mémento Bac NSI :</strong>
-                    <ul class="checklist-list">
-                        <li>Retenir la dissymétrie des listes Python : <code>append()</code> et <code>pop()</code> en $O(1)$, contre <code>insert(0, x)</code> et <code>pop(0)</code> en $O(n)$.</li>
-                        <li>Toujours restaurer une pile ou une file après un parcours à l'aide d'une structure auxiliaire.</li>
-                        <li>Respecter strictement l'interface donnée dans l'énoncé sans manipuler la représentation interne.</li>
-                    </ul>
-                </div>
             </div>
         `,
         qcm: [
@@ -1965,23 +1917,13 @@ print(lst.suivante.contenu)  # 5</pre>
             },
             {
                 question: "2. On empile successivement <code>10</code>, <code>20</code>, puis <code>30</code> dans une pile vide <code>p</code>. On dépile une fois, puis on empile <code>40</code>. Quel élément se trouve au sommet de <code>p</code> ?",
-                options: [
-                    "10",
-                    "20",
-                    "30",
-                    "40"
-                ],
+                options: ["10", "20", "30", "40"],
                 answer: 3,
                 explanation: "La pile fonctionne en LIFO : [10] -> [10, 20] -> [10, 20, 30] -> dépile 30 -> [10, 20] -> empile 40 -> [10, 20, 40]. Le sommet est 40."
             },
             {
                 question: "3. On enfile successivement <code>'A'</code>, <code>'B'</code>, puis <code>'C'</code> dans une file vide <code>f</code>. Quel élément sera renvoyé par le premier appel à <code>f.defiler()</code> ?",
-                options: [
-                    "'A'",
-                    "'B'",
-                    "'C'",
-                    "None"
-                ],
+                options: ["'A'", "'B'", "'C'", "None"],
                 answer: 0,
                 explanation: "Une file fonctionne en FIFO (First In, First Out) : le premier élément entré ('A') est le premier à sortir."
             },
@@ -1994,7 +1936,7 @@ print(lst.suivante.contenu)  # 5</pre>
                     "Parce que les listes Python sont immuables"
                 ],
                 answer: 1,
-                explanation: "Insérer à l'indice 0 d'un tableau dynamique oblige Python à décaler toutes les cases d'un rang vers la droite : chaque enfilement coûte O(n) au lieu de O(1)."
+                explanation: "Insérer à l'indice 0 d'un tableau dynamique oblige Python à décaler toutes les cases d'un rang vers la droite : O(n)."
             },
             {
                 question: "5. Comment fonctionne une file implémentée à l'aide de deux piles (<code>entree</code> et <code>sortie</code>) lorsque l'on appelle <code>defiler()</code> alors que <code>sortie</code> est vide ?",
@@ -2005,27 +1947,20 @@ print(lst.suivante.contenu)  # 5</pre>
                     "On échange les noms des deux piles"
                 ],
                 answer: 1,
-                explanation: "Transvaser la pile entree dans la pile sortie inverse l'ordre LIFO une seconde fois, rétablissant ainsi l'ordre FIFO d'arrivée des éléments."
+                explanation: "Transvaser entree dans sortie inverse l'ordre LIFO une seconde fois, rétablissant ainsi l'ordre FIFO."
             },
             {
                 question: "6. Quelle structure de données linéaire est naturellement utilisée par l'algorithme de parcours en largeur (BFS) d'un graphe ou d'un arbre ?",
-                options: [
-                    "Une pile (LIFO)",
-                    "Une file (FIFO)",
-                    "Un tuple immuable",
-                    "Un ensemble non ordonné"
-                ],
+                options: ["Une pile (LIFO)", "Une file (FIFO)", "Un tuple immuable", "Un ensemble non ordonné"],
                 answer: 1,
-                explanation: "Le parcours en largeur explore les sommets par ordre de distance croissante (niveau par niveau), ce qui correspond exactement au traitement premier arrivé, premier servi d'une file FIFO."
+                explanation: "Le parcours en largeur explore niveau par niveau, ce qui correspond à une file FIFO."
             }
         ],
         exercises: [
             {
                 id: "exo-5-1",
                 title: "Exercice 1 (Listes chaînées) : Longueur et recherche dans une chaîne de Cellules",
-                statement: `On utilise la classe <code>Cellule(contenu, suivante)</code>. Écrire deux fonctions récursives ou itératives :
-                <br>1. <code>longueur_liste(lst)</code> qui renvoie le nombre de maillons de la liste chaînée <code>lst</code> (0 si <code>lst is None</code>).
-                <br>2. <code>contient(lst, cible)</code> qui renvoie <code>True</code> si <code>cible</code> apparaît dans la liste chaînée et <code>False</code> sinon.`,
+                statement: `On utilise la classe <code>Cellule(contenu, suivante)</code>. Écrire <code>longueur_liste(lst)</code> et <code>contient(lst, cible)</code>.`,
                 starterCode: `class Cellule:
     def __init__(self, contenu, suivante=None):
         self.contenu = contenu
@@ -2046,12 +1981,7 @@ assert longueur_liste(ma_liste) == 3
 assert contient(ma_liste, 20) == True
 assert contient(ma_liste, 99) == False
 print("Exercice 1 validé !")`,
-                solutionCode: `class Cellule:
-    def __init__(self, contenu, suivante=None):
-        self.contenu = contenu
-        self.suivante = suivante
-
-def longueur_liste(lst: Cellule) -> int:
+                solutionCode: `def longueur_liste(lst: Cellule) -> int:
     if lst is None:
         return 0
     return 1 + longueur_liste(lst.suivante)
@@ -2067,7 +1997,7 @@ def contient(lst: Cellule, cible) -> bool:
             {
                 id: "exo-5-2",
                 title: "Exercice 2 (Manipulation sans destruction) : Hauteur d'une Pile",
-                statement: `En utilisant <strong>uniquement l'interface publique</strong> de la classe <code>Pile</code> (<code>est_vide()</code>, <code>empile(x)</code>, <code>depile()</code>), écrire une fonction <code>hauteur_pile(p)</code> qui renvoie le nombre d'éléments de <code>p</code> tout en restituant <code>p</code> dans son état exact d'origine à la fin de la fonction.`,
+                statement: `En utilisant <strong>uniquement l'interface publique</strong> de la classe <code>Pile</code>, écrire <code>hauteur_pile(p)</code> qui renvoie le nombre d'éléments de <code>p</code> tout en restituant <code>p</code> dans son état d'origine.`,
                 starterCode: `class Pile:
     def __init__(self):
         self.__data = []
@@ -2088,7 +2018,7 @@ p = Pile()
 for val in [1, 2, 3, 4]:
     p.empile(val)
 assert hauteur_pile(p) == 4
-assert p.depile() == 4  # Vérifie que l'ordre d'origine est intact
+assert p.depile() == 4
 assert hauteur_pile(p) == 3
 print("Hauteur calculée et pile préservée !")`,
                 solutionCode: `def hauteur_pile(p: Pile) -> int:
@@ -2104,7 +2034,7 @@ print("Hauteur calculée et pile préservée !")`,
             {
                 id: "exo-5-3",
                 title: "Exercice 3 (Application classique des Piles) : Vérification du bon parenthésage",
-                statement: `Écrire une fonction <code>est_bien_parenthesee(expression)</code> qui prend une chaîne contenant des parenthèses <code>'('</code>, <code>')'</code> et des crochets <code>'['</code>, <code>']'</code> (ainsi que d'autres caractères) et renvoie <code>True</code> si chaque ouvrant est correctement fermé dans le bon ordre, et <code>False</code> sinon.`,
+                statement: `Écrire une fonction <code>est_bien_parenthesee(expression)</code> qui vérifie si les parenthèses <code>'('</code>, <code>')'</code> et crochets <code>'['</code>, <code>']'</code> sont correctement équilibrés.`,
                 starterCode: `class Pile:
     def __init__(self):
         self.data = []
@@ -2117,10 +2047,7 @@ print("Hauteur calculée et pile préservée !")`,
 
 def est_bien_parenthesee(expression: str) -> bool:
     p = Pile()
-    # Parcourir chaque caractère de expression :
-    # - si '(' ou '[' : empiler
-    # - si ')' ou ']' : vérifier que la pile n'est pas vide et que le sommet correspond
-    # À la fin, la pile doit être vide !
+    # À compléter
     pass
 
 # Tests
@@ -2143,7 +2070,7 @@ print("Vérification de parenthésage validée !")`,
             {
                 id: "exo-5-4",
                 title: "Exercice 4 (Application des Piles) : Calculatrice en Notation Polonaise Inversée (NPI)",
-                statement: `En Notation Polonaise Inversée (ex. <code>["3", "4", "+", "2", "*"]</code> qui vaut $(3 + 4) \\times 2 = 14$), chaque nombre est empilé, et chaque opérateur (<code>"+"</code>, <code>"-"</code>, <code>"*"</code>) dépile deux opérandes <code>b</code> puis <code>a</code>, calcule <code>a op b</code> et empile le résultat. Compléter la fonction <code>evaluer_npi(tokens)</code>.`,
+                statement: `Compléter la fonction <code>evaluer_npi(tokens)</code> qui évalue une expression en Notation Polonaise Inversée (ex. <code>["3", "4", "+", "2", "*"]</code> $\\rightarrow 14$).`,
                 starterCode: `class Pile:
     def __init__(self):
         self.data = []
@@ -2154,8 +2081,7 @@ print("Vérification de parenthésage validée !")`,
 
 def evaluer_npi(tokens: list[str]) -> int:
     p = Pile()
-    # Attention à l'ordre des opérandes pour la soustraction :
-    # si on lit ["10", "3", "-"], le résultat est 10 - 3 = 7 !
+    # À compléter
     pass
 
 # Tests
@@ -2182,7 +2108,7 @@ print("Calculatrice NPI validée !")`,
             {
                 id: "exo-5-5",
                 title: "Exercice 5 (Implémentation d'une File) : File à Deux Piles",
-                statement: `Compléter la classe <code>FileDeuxPiles</code> utilisant deux instances de <code>Pile</code> (<code>entree</code> et <code>sortie</code>) afin de réaliser les opérations <code>est_vide()</code>, <code>enfile(x)</code> et <code>defile()</code> en temps $O(1)$ amorti.`,
+                statement: `Compléter la classe <code>FileDeuxPiles</code> utilisant deux instances de <code>Pile</code> (<code>entree</code> et <code>sortie</code>) afin de réaliser <code>est_vide()</code>, <code>enfile(x)</code> et <code>defile()</code>.`,
                 starterCode: `class Pile:
     def __init__(self):
         self.data = []
@@ -2208,8 +2134,7 @@ class FileDeuxPiles:
 
     def defile(self):
         assert not self.est_vide(), "File vide"
-        # Si sortie est vide, transvaser entree dans sortie
-        # Dépiler et renvoyer le sommet de sortie
+        # À compléter
         pass
 
 # Tests
@@ -2251,7 +2176,6 @@ print("File à deux piles validée !")`,
         title: "Les Dictionnaires & Tables de Hachage",
         shortDesc: "Révisions 1re (opérations, 3 modes de parcours, compréhensions, tables CSV), tables de hachage, complexité en O(1), QCM et exercices types Bac.",
         summary: `
-            <!-- MODULE 1 -->
             <div class="lesson-module">
                 <div class="lesson-module-header">
                     <span class="module-num">Module 1</span>
@@ -2277,11 +2201,10 @@ print("File à deux piles validée !")`,
                     </div>
                 </div>
                 <div class="callout-warning">
-                    <strong>Piège classique :</strong> Tenter d'utiliser une liste comme clé (ex. <code>d[[1, 2]] = "val"</code>) déclenche immédiatement l'erreur <code>TypeError: unhashable type: 'list'</code>, car une liste peut être modifiée après coup en gardant la même adresse mémoire.
+                    <strong>Piège classique :</strong> Tenter d'utiliser une liste comme clé (ex. <code>d[[1, 2]] = "val"</code>) déclenche immédiatement l'erreur <code>TypeError: unhashable type: 'list'</code>.
                 </div>
             </div>
 
-            <!-- MODULE 2 -->
             <div class="lesson-module">
                 <div class="lesson-module-header">
                     <span class="module-num">Module 2</span>
@@ -2346,13 +2269,12 @@ print("File à deux piles validée !")`,
                 </div>
             </div>
 
-            <!-- MODULE 3 -->
             <div class="lesson-module">
                 <div class="lesson-module-header">
                     <span class="module-num">Module 3</span>
                     <h3>Structures imbriquées (Tables CSV) & Compréhensions</h3>
                 </div>
-                <p>En NSI, les tables de données (issues de fichiers CSV ou de requêtes) sont très souvent modélisées par une <strong>liste de dictionnaires</strong>, chaque dictionnaire représentant un enregistrement.</p>
+                <p>En NSI, les tables de données sont fréquemment modélisées par une <strong>liste de dictionnaires</strong>, chaque dictionnaire représentant un enregistrement.</p>
                 <div class="two-col-grid">
                     <pre class="code-block"># Liste d'enregistrements (Table)
 eleves = [
@@ -2365,7 +2287,6 @@ eleves = [
 print(eleves[0]["moy"])  # Affiche 16.5</pre>
                     <pre class="code-block"># Dictionnaire en compréhension
 carres = {x: x**2 for x in range(6)}
-# {0: 0, 1: 1, 2: 4, 3: 9, 4: 16, 5: 25}
 
 # Filtrage conditionnel sur la table :
 admis_tg1 = {
@@ -2376,16 +2297,12 @@ admis_tg1 = {
                 </div>
             </div>
 
-            <!-- MODULE 4 -->
             <div class="lesson-module">
                 <div class="lesson-module-header">
                     <span class="module-num">Module 4</span>
                     <h3>Terminale : Fonctionnement interne (Table de Hachage) & Complexités</h3>
                 </div>
-                <p>Comment Python parvient-il à retrouver une clé parmi un million d'entrées en un temps quasi instantané ? En coulisses, un dictionnaire est implémenté à l'aide d'une <strong>table de hachage</strong>.</p>
-                <div class="callout-info">
-                    <strong>Principe du hachage :</strong> Lorsqu'on accède à <code>d[cle]</code>, Python calcule une empreinte numérique via <code>hash(cle)</code> qui indique directement l'adresse (l'indice) de la case mémoire où se situe la valeur, sans avoir à parcourir les autres éléments. <em>(Culture générale : les fonctions de hachage cryptographiques comme SHA-256 servent aussi à vérifier l'intégrité des fichiers et stocker les empreintes de mots de passe.)</em>
-                </div>
+                <p>En coulisses, un dictionnaire Python est implémenté à l'aide d'une <strong>table de hachage</strong> : <code>hash(cle)</code> calcule directement l'adresse mémoire où se situe la valeur.</p>
                 <table class="course-table">
                     <thead>
                         <tr>
@@ -2422,15 +2339,6 @@ admis_tg1 = {
                         </tr>
                     </tbody>
                 </table>
-                <div class="callout-success">
-                    <strong>Checklist Anti-Erreurs Bac NSI :</strong>
-                    <ul class="checklist-list">
-                        <li>Utiliser des crochets <code>d['cle']</code> et jamais des parenthèses <code>d('cle')</code>.</li>
-                        <li>Toujours vérifier <code>if cle in d:</code> avant d'accéder à <code>d[cle]</code> pour éviter une <code>KeyError</code>.</li>
-                        <li><strong>Ne jamais ajouter ni supprimer de clés pendant le parcours</strong> d'un dictionnaire (<code>for cle in d:</code>), sous peine de déclencher une <code>RuntimeError: dictionary changed size during iteration</code>.</li>
-                        <li>Argumenter au Bac que la recherche d'une clé dans un dictionnaire est en <strong>$O(1)$</strong> en moyenne contre <strong>$O(n)$</strong> dans une liste.</li>
-                    </ul>
-                </div>
             </div>
         `,
         qcm: [
@@ -2443,51 +2351,36 @@ admis_tg1 = {
                     "<code>d[{1, 2}] = 'ensemble'</code>"
                 ],
                 answer: 1,
-                explanation: "Seuls les objets immuables (hachables) peuvent servir de clés. Un tuple ne contenant que des flottants est immuable, contrairement aux listes, dictionnaires ou ensembles."
+                explanation: "Seuls les objets immuables (hachables) peuvent servir de clés, comme un tuple de flottants."
             },
             {
                 question: "2. On considère <code>notes = {'Alice': 16, 'Bob': 14}</code>. Que renvoie l'expression <code>16 in notes</code> ?",
-                options: [
-                    "<code>True</code>",
-                    "<code>False</code>",
-                    "<code>'Alice'</code>",
-                    "Une erreur <code>KeyError</code>"
-                ],
+                options: ["<code>True</code>", "<code>False</code>", "<code>'Alice'</code>", "Une erreur <code>KeyError</code>"],
                 answer: 1,
-                explanation: "L'opérateur in appliqué directement à un dictionnaire recherche uniquement parmi ses clés ('Alice', 'Bob'), pas parmi ses valeurs. Pour tester les valeurs, il faut écrire 16 in notes.values()."
+                explanation: "L'opérateur in appliqué à un dictionnaire recherche uniquement parmi ses clés ('Alice', 'Bob')."
             },
             {
                 question: "3. Quelle est la complexité temporelle moyenne du test d'appartenance <code>cle in d</code> dans un dictionnaire de $n$ éléments ?",
-                options: [
-                    "$O(1)$ (temps constant)",
-                    "$O(\\log_2 n)$ (temps logarithmique)",
-                    "$O(n)$ (temps linéaire)",
-                    "$O(n^2)$ (temps quadratique)"
-                ],
+                options: ["$O(1)$ (temps constant)", "$O(\\log_2 n)$", "$O(n)$", "$O(n^2)$"],
                 answer: 0,
-                explanation: "Grâce à la table de hachage interne, Python calcule directement l'emplacement mémoire de la clé via hash(cle) en temps constant O(1) en moyenne."
+                explanation: "Grâce à la table de hachage interne, la recherche d'une clé est en O(1) en moyenne."
             },
             {
                 question: "4. Que se passe-t-il si l'on tente de supprimer une clé à l'intérieur d'une boucle <code>for cle in d:</code> ?",
                 options: [
-                    "La boucle ignore la clé supprimée et continue normalement",
+                    "La boucle ignore la clé supprimée",
                     "Python lève une exception <code>RuntimeError: dictionary changed size during iteration</code>",
                     "Le dictionnaire est entièrement vidé",
                     "La suppression est reportée après la boucle"
                 ],
                 answer: 1,
-                explanation: "Il est interdit de modifier la taille d'un dictionnaire (ajout ou suppression de clés) pendant qu'on itère dessus."
+                explanation: "Il est interdit de modifier la taille d'un dictionnaire pendant qu'on itère dessus."
             },
             {
                 question: "5. Que renvoie <code>d.get('score', 0)</code> si la clé <code>'score'</code> n'existe pas dans le dictionnaire <code>d</code> ?",
-                options: [
-                    "Une exception <code>KeyError</code>",
-                    "<code>None</code>",
-                    "<code>0</code>",
-                    "<code>False</code>"
-                ],
+                options: ["Une exception <code>KeyError</code>", "<code>None</code>", "<code>0</code>", "<code>False</code>"],
                 answer: 2,
-                explanation: "La méthode get(cle, defaut) renvoie la valeur associée à cle si elle est présente, et la valeur par défaut fournie (ici 0) sans lever d'erreur si elle est absente."
+                explanation: "La méthode get(cle, defaut) renvoie la valeur par défaut (0) si la clé est absente."
             },
             {
                 question: "6. Quel dictionnaire est construit par l'expression <code>{k: k % 2 == 0 for k in range(1, 5)}</code> ?",
@@ -2505,14 +2398,14 @@ admis_tg1 = {
             {
                 id: "exo-6-1",
                 title: "Exercice 1 (Algorithme type Bac) : Dénombrement & Inversion de dictionnaire",
-                statement: `1. Écrire une fonction <code>frequences_mots(phrase)</code> qui découpe <code>phrase</code> avec <code>phrase.split()</code> et renvoie un dictionnaire associant chaque mot à son nombre d'apparitions.
-                <br>2. Écrire une fonction <code>inverser_dico(dico)</code> qui renvoie un nouveau dictionnaire où les valeurs deviennent les clés et les clés deviennent les valeurs (en supposant les valeurs uniques et immuables).`,
+                statement: `1. Écrire <code>frequences_mots(phrase)</code> qui renvoie un dictionnaire associant chaque mot à son nombre d'apparitions.
+                <br>2. Écrire <code>inverser_dico(dico)</code> qui échange clés et valeurs.`,
                 starterCode: `def frequences_mots(phrase: str) -> dict[str, int]:
     # À compléter
     pass
 
 def inverser_dico(dico: dict) -> dict:
-    # À compléter (en compréhension ou avec une boucle)
+    # À compléter
     pass
 
 # Tests
@@ -2532,9 +2425,7 @@ def inverser_dico(dico: dict) -> dict:
             {
                 id: "exo-6-2",
                 title: "Exercice 2 (Manipulation de tables) : Exploitation d'une liste de dictionnaires",
-                statement: `On dispose d'une table <code>catalogue</code> (liste de dictionnaires ayant pour clés <code>"titre"</code>, <code>"genre"</code> et <code>"note"</code>).
-                <br>1. Écrire <code>filtrer_par_genre(catalogue, genre)</code> renvoyant la liste des titres appartenant au <code>genre</code> demandé.
-                <br>2. Écrire <code>meilleur_film(catalogue)</code> renvoyant le titre du film ayant la note la plus élevée.`,
+                statement: `Compléter <code>filtrer_par_genre(catalogue, genre)</code> et <code>meilleur_film(catalogue)</code>.`,
                 starterCode: `catalogue = [
     {"titre": "Inception", "genre": "Sci-Fi", "note": 8.8},
     {"titre": "Le Parrain", "genre": "Drame", "note": 9.2},
@@ -2569,11 +2460,10 @@ def meilleur_film(catalogue: list[dict]) -> str:
             {
                 id: "exo-6-3",
                 title: "Exercice 3 (Regroupement par clé) : Indexation d'élèves par classe",
-                statement: `Écrire une fonction <code>regrouper_par_classe(eleves)</code> qui prend une liste de dictionnaires <code>{"nom": ..., "classe": ...}</code> et renvoie un dictionnaire associant à chaque nom de classe la <strong>liste des noms des élèves</strong> de cette classe.`,
+                statement: `Écrire <code>regrouper_par_classe(eleves)</code> renvoyant un dictionnaire associant à chaque classe la liste des noms de ses élèves.`,
                 starterCode: `def regrouper_par_classe(eleves: list[dict]) -> dict[str, list[str]]:
     groupes = {}
-    # Pour chaque élève, ajouter son nom dans groupes[classe]
-    # (créer la liste vide si la classe n'est pas encore dans groupes)
+    # À compléter
     return groupes
 
 # Tests
@@ -2599,15 +2489,13 @@ print("Exercice 3 validé !")`,
             },
             {
                 id: "exo-6-4",
-                title: "Exercice 4 (Optimisation en $O(n)$ grâce au hachage) : Problème des deux sommes (Two Sum)",
-                statement: `Étant donné une liste d'entiers <code>nombres</code> et une <code>cible</code>, on souhaite trouver deux indices distincts <code>(i, j)</code> tels que <code>nombres[i] + nombres[j] == cible</code>.
-                <br>Au lieu d'une double boucle en $O(n^2)$, utiliser un dictionnaire <code>deja_vus</code> mémorisant <code>{valeur: indice}</code> au fil d'un unique parcours pour résoudre le problème en temps linéaire <strong>$O(n)$</strong>.`,
-                starterCode: `def deux_sommes(nombres: list[int], cible: int) -> tuple[int, int] | None:
+                title: "Exercice 4 (Optimisation en $O(n)$) : Problème des deux sommes (Two Sum)",
+                statement: `Trouver deux indices distincts <code>(i, j)</code> tels que <code>nombres[i] + nombres[j] == cible</code> en un seul parcours grâce à un dictionnaire <code>deja_vus</code>.`,
+                starterCode: `def deux_sommes(nombres: list[int], cible: int):
     deja_vus = {}
     for i, val in enumerate(nombres):
         complement = cible - val
-        # Si complement est dans deja_vus, renvoyer (deja_vus[complement], i)
-        # Sinon mémoriser deja_vus[val] = i
+        # À compléter
         pass
     return None
 
@@ -2616,7 +2504,7 @@ assert deux_sommes([2, 7, 11, 15], 9) == (0, 1)
 assert deux_sommes([3, 2, 4], 6) == (1, 2)
 assert deux_sommes([1, 2, 3], 10) is None
 print("Algorithme Two Sum en O(n) validé !")`,
-                solutionCode: `def deux_sommes(nombres: list[int], cible: int) -> tuple[int, int] | None:
+                solutionCode: `def deux_sommes(nombres: list[int], cible: int):
     deja_vus = {}
     for i, val in enumerate(nombres):
         complement = cible - val
@@ -2633,7 +2521,6 @@ print("Algorithme Two Sum en O(n) validé !")`,
         title: "Arbres Binaires & ABR",
         shortDesc: "Vocabulaire, conventions de hauteur, encadrement taille/hauteur, 4 parcours (BFS, préfixe, infixe, postfixe), implémentations POO/tuples, ABR, QCM et 4 exercices.",
         summary: `
-            <!-- MODULE 1 -->
             <div class="lesson-module">
                 <div class="lesson-module-header">
                     <span class="module-num">Module 1</span>
@@ -2679,18 +2566,15 @@ print("Algorithme Two Sum en O(n) validé !")`,
                 <div class="callout-warning">
                     <strong>Attention aux deux conventions du Bac sur la hauteur :</strong><br>
                     • <strong>Convention officielle NSI (la plus fréquente) :</strong> l'arbre vide a pour hauteur <strong>$0$</strong>, et un arbre réduit à sa racine a pour hauteur <strong>$1$</strong>.<br>
-                    • <strong>Convention alternative (graphes) :</strong> l'arbre vide a pour hauteur <strong>$-1$</strong>, et la racine a pour hauteur <strong>$0$</strong> (nombre d'arêtes).<br>
-                    <em>Réflexe :</em> toujours relire le préambule du sujet pour vérifier la convention choisie !
+                    • <strong>Convention alternative (graphes) :</strong> l'arbre vide a pour hauteur <strong>$-1$</strong>, et la racine a pour hauteur <strong>$0$</strong> (nombre d'arêtes).
                 </div>
             </div>
 
-            <!-- MODULE 2 -->
             <div class="lesson-module">
                 <div class="lesson-module-header">
                     <span class="module-num">Module 2</span>
                     <h3>Typologies d'Arbres Binaires & Théorème d'encadrement</h3>
                 </div>
-                <p>Dans un <strong>arbre binaire</strong>, chaque nœud possède au plus deux fils ordonnés : un <strong>sous-arbre gauche (SAG)</strong> et un <strong>sous-arbre droit (SAD)</strong>.</p>
                 <table class="course-table">
                     <thead>
                         <tr>
@@ -2702,7 +2586,7 @@ print("Algorithme Two Sum en O(n) validé !")`,
                     <tbody>
                         <tr>
                             <td><strong>Arbre filiforme (peigne)</strong></td>
-                            <td>Chaque nœud interne possède exactement $1$ fils (équivalent à une liste chaînée).</td>
+                            <td>Chaque nœud interne possède exactement $1$ fils.</td>
                             <td>Taille minimale : $t = h$</td>
                         </tr>
                         <tr>
@@ -2711,25 +2595,23 @@ print("Algorithme Two Sum en O(n) validé !")`,
                             <td>Taille maximale : $t = 2^h - 1$ (avec $2^{h-1}$ feuilles)</td>
                         </tr>
                         <tr>
-                            <td><strong>Arbre binaire strict (localement complet)</strong></td>
-                            <td>Chaque nœud possède exactement $0$ ou $2$ fils (aucun fils unique).</td>
+                            <td><strong>Arbre binaire strict</strong></td>
+                            <td>Chaque nœud possède exactement $0$ ou $2$ fils.</td>
                             <td>$t = 2f - 1$ (toujours impair, avec $f$ feuilles)</td>
                         </tr>
                         <tr>
                             <td><strong>Arbre équilibré</strong></td>
-                            <td>Pour tout nœud, l'écart de hauteur entre SAG et SAD vaut au plus $1$.</td>
+                            <td>Écart de hauteur entre SAG et SAD d'au plus $1$ pour tout nœud.</td>
                             <td>Hauteur optimale : $h \\approx \\log_2(t + 1)$</td>
                         </tr>
                     </tbody>
                 </table>
                 <div class="callout-info">
-                    <strong>Théorème d'encadrement (convention NSI : vide = 0, racine = 1) :</strong><br>
-                    Pour tout arbre binaire de taille $t$ et de hauteur $h$ :
+                    <strong>Théorème d'encadrement (convention NSI : vide = 0, racine = 1) :</strong>
                     $$h \\le t \\le 2^h - 1 \\quad \\Longleftrightarrow \\quad \\lfloor \\log_2(t) \\rfloor + 1 \\le h \\le t$$
                 </div>
             </div>
 
-            <!-- MODULE 3 -->
             <div class="lesson-module">
                 <div class="lesson-module-header">
                     <span class="module-num">Module 3</span>
@@ -2757,90 +2639,33 @@ print("Algorithme Two Sum en O(n) validé !")`,
                             <td><strong>Préfixe (DFS)</strong></td>
                             <td>Profondeur (Récursif / Pile)</td>
                             <td><strong>Racine</strong> $\\rightarrow$ Gauche $\\rightarrow$ Droit</td>
-                            <td><strong>VGD</strong> (Voir en premier)</td>
+                            <td><strong>VGD</strong></td>
                             <td>Clonage / sérialisation exacte d'un arbre</td>
                         </tr>
                         <tr>
                             <td><strong>Infixe (DFS)</strong></td>
                             <td>Profondeur (Récursif / Pile)</td>
                             <td>Gauche $\\rightarrow$ <strong>Racine</strong> $\\rightarrow$ Droit</td>
-                            <td><strong>GVD</strong> (Voir au milieu)</td>
+                            <td><strong>GVD</strong></td>
                             <td><strong>Restitution triée des clés d'un ABR</strong></td>
                         </tr>
                         <tr>
                             <td><strong>Postfixe (DFS)</strong></td>
                             <td>Profondeur (Récursif / Pile)</td>
                             <td>Gauche $\\rightarrow$ Droit $\\rightarrow$ <strong>Racine</strong></td>
-                            <td><strong>GDV</strong> (Voir à la fin)</td>
+                            <td><strong>GDV</strong></td>
                             <td>Évaluation d'expressions (NPI), suppression</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
 
-            <!-- MODULE 4 -->
             <div class="lesson-module">
                 <div class="lesson-module-header">
                     <span class="module-num">Module 4</span>
-                    <h3>Les 3 Implémentations en Python & Algorithmes Récursifs</h3>
+                    <h3>Implémentations en Python & Arbres Binaires de Recherche (ABR)</h3>
                 </div>
-                <div class="course-grid">
-                    <div class="concept-card">
-                        <h4>Option A : POO (Classe <code>Noeud</code> / <code>Arbre</code>)</h4>
-                        <pre class="code-block">class Noeud:
-    def __init__(self, val, g=None, d=None):
-        self.val = val
-        self.gauche = g
-        self.droit = d
-
-    def est_feuille(self):
-        return self.gauche is None and self.droit is None</pre>
-                    </div>
-                    <div class="concept-card">
-                        <h4>Option B : Tuples imbriqués</h4>
-                        <pre class="code-block"># Arbre vide : ()
-# Nœud : (valeur, sag, sad)
-a = ('A', ('B', (), ()), ('C', (), ()))
-
-def racine(a): return a[0]
-def sag(a): return a[1]
-def sad(a): return a[2]</pre>
-                    </div>
-                    <div class="concept-card">
-                        <h4>Option C : Tableau (indexé dès 0)</h4>
-                        <p>Pour un arbre complet stocké dans un tableau <code>tab</code> (racine à l'indice $0$) :</p>
-                        <p>• <strong>Fils gauche de $i$ :</strong> <code>2*i + 1</code></p>
-                        <p>• <strong>Fils droit de $i$ :</strong> <code>2*i + 2</code></p>
-                        <p>• <strong>Père de $i$ :</strong> <code>(i - 1) // 2</code></p>
-                    </div>
-                </div>
-                <pre class="code-block"># Algorithmes récursifs fondamentaux (convention NSI : arbre vide -> hauteur 0)
-def taille(arbre):
-    if arbre is None:
-        return 0
-    return 1 + taille(arbre.gauche) + taille(arbre.droit)
-
-def hauteur(arbre):
-    if arbre is None:
-        return 0
-    return 1 + max(hauteur(arbre.gauche), hauteur(arbre.droit))
-
-def parcours_infixe(arbre):
-    if arbre is None:
-        return []
-    return parcours_infixe(arbre.gauche) + [arbre.val] + parcours_infixe(arbre.droit)</pre>
-            </div>
-
-            <!-- MODULE 5 -->
-            <div class="lesson-module">
-                <div class="lesson-module-header">
-                    <span class="module-num">Module 5</span>
-                    <h3>Arbres Binaires de Recherche (ABR)</h3>
-                </div>
-                <p>Un <strong>Arbre Binaire de Recherche (ABR)</strong> est un arbre binaire dont les étiquettes sont comparables et vérifient pour <strong>tout nœud</strong> : toutes les clés du sous-arbre gauche sont inférieures (ou égales) à la clé du nœud, et toutes les clés du sous-arbre droit lui sont strictement supérieures.</p>
-                <div class="callout-info">
-                    <strong>Propriété fondamentale :</strong> Le <strong>parcours infixe (GVD)</strong> d'un ABR énumère toujours l'ensemble de ses clés dans l'<strong>ordre croissant</strong>.
-                </div>
+                <p>Un <strong>Arbre Binaire de Recherche (ABR)</strong> vérifie pour tout nœud : toutes les clés du sous-arbre gauche sont inférieures (ou égales) à la clé du nœud, et toutes les clés du sous-arbre droit lui sont strictement supérieures. Son <strong>parcours infixe (GVD)</strong> restitue les clés triées par ordre croissant.</p>
                 <table class="course-table">
                     <thead>
                         <tr>
@@ -2851,19 +2676,9 @@ def parcours_infixe(arbre):
                     </thead>
                     <tbody>
                         <tr>
-                            <td><strong>Recherche d'une clé</strong></td>
+                            <td><strong>Recherche / Insertion / Minimum</strong></td>
                             <td><strong>$O(\\log_2 n)$</strong> (dichotomique)</td>
                             <td>$O(n)$ (dégénère en liste)</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Insertion d'une clé</strong></td>
-                            <td><strong>$O(\\log_2 n)$</strong></td>
-                            <td>$O(n)$</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Minimum / Maximum</strong></td>
-                            <td><strong>$O(\\log_2 n)$</strong> (tout à gauche / droite)</td>
-                            <td>$O(n)$</td>
                         </tr>
                         <tr>
                             <td><strong>Parcours infixe complet</strong></td>
@@ -2872,90 +2687,51 @@ def parcours_infixe(arbre):
                         </tr>
                     </tbody>
                 </table>
-                <div class="callout-success">
-                    <strong>Checklist Anti-Erreurs Bac NSI :</strong>
-                    <ul class="checklist-list">
-                        <li>Vérifier dès la lecture du sujet la convention sur la hauteur de l'arbre vide ($0$ ou $-1$).</li>
-                        <li>Toujours commencer les fonctions récursives par le test d'arrêt <code>if arbre is None:</code>.</li>
-                        <li>Retenir les mnémotechniques : <strong>VGD</strong> (Préfixe), <strong>GVD</strong> (Infixe), <strong>GDV</strong> (Postfixe).</li>
-                        <li>Ne pas confondre un arbre binaire quelconque avec un <strong>ABR</strong> (qui impose la relation d'ordre sur tous les sous-arbres).</li>
-                    </ul>
-                </div>
             </div>
         `,
         qcm: [
             {
-                question: "1. Quelle est la taille maximale d'un arbre binaire de hauteur $h = 4$ (avec la convention NSI où un arbre réduit à sa racine a pour hauteur $1$) ?",
-                options: [
-                    "$8$ nœuds",
-                    "$15$ nœuds",
-                    "$16$ nœuds",
-                    "$31$ nœuds"
-                ],
+                question: "1. Quelle est la taille maximale d'un arbre binaire de hauteur $h = 4$ (convention NSI : racine = hauteur $1$) ?",
+                options: ["$8$ nœuds", "$15$ nœuds", "$16$ nœuds", "$31$ nœuds"],
                 answer: 1,
-                explanation: "Un arbre binaire complet de hauteur h = 4 possède au maximum $2^h - 1 = 2^4 - 1 = 15$ nœuds."
+                explanation: "Un arbre binaire complet de hauteur h = 4 possède au maximum $2^4 - 1 = 15$ nœuds."
             },
             {
                 question: "2. Quel parcours d'un Arbre Binaire de Recherche (ABR) permet de récupérer toutes ses valeurs triées par ordre croissant ?",
-                options: [
-                    "Le parcours en largeur (BFS)",
-                    "Le parcours préfixe (VGD)",
-                    "Le parcours infixe (GVD)",
-                    "Le parcours postfixe (GDV)"
-                ],
+                options: ["Largeur (BFS)", "Préfixe (VGD)", "Infixe (GVD)", "Postfixe (GDV)"],
                 answer: 2,
-                explanation: "Par définition d'un ABR, toutes les clés du sous-arbre gauche sont plus petites que la racine, elle-même plus petite que les clés du sous-arbre droit : le parcours Gauche -> Racine -> Droit (infixe) restitue donc les clés dans l'ordre croissant."
+                explanation: "Le parcours Gauche -> Racine -> Droit (infixe) restitue les clés d'un ABR dans l'ordre croissant."
             },
             {
                 question: "3. Un arbre binaire possède exactement $12$ nœuds. Combien possède-t-il d'arêtes ?",
-                options: [
-                    "$11$ arêtes",
-                    "$12$ arêtes",
-                    "$13$ arêtes",
-                    "$24$ arêtes"
-                ],
+                options: ["$11$ arêtes", "$12$ arêtes", "$13$ arêtes", "$24$ arêtes"],
                 answer: 0,
-                explanation: "Tout arbre à t nœuds possède exactement t - 1 arêtes (chaque nœud sauf la racine possède une unique arête le reliant à son père)."
+                explanation: "Tout arbre à t nœuds possède exactement t - 1 arêtes."
             },
             {
-                question: "4. Dans une représentation séquentielle en tableau d'un arbre binaire complet indexé à partir de $0$, où se situe le fils droit du nœud placé à l'indice $i$ ?",
-                options: [
-                    "À l'indice $2i$",
-                    "À l'indice $2i + 1$",
-                    "À l'indice $2i + 2$",
-                    "À l'indice $(i - 1) // 2$"
-                ],
+                question: "4. Dans une représentation séquentielle en tableau indexé à partir de $0$, où se situe le fils droit du nœud à l'indice $i$ ?",
+                options: ["$2i$", "$2i + 1$", "$2i + 2$", "$(i - 1) // 2$"],
                 answer: 2,
-                explanation: "Lorsque la racine est à l'indice 0, le fils gauche du nœud i est en 2i + 1 et son fils droit est en 2i + 2."
+                explanation: "Lorsque la racine est à l'indice 0, le fils gauche est en 2i + 1 et le fils droit en 2i + 2."
             },
             {
-                question: "5. Quelle est la complexité dans le pire des cas (arbre dégénéré filiforme) de la recherche d'une clé dans un ABR de $n$ nœuds ?",
-                options: [
-                    "$O(1)$",
-                    "$O(\\log_2 n)$",
-                    "$O(n)$",
-                    "$O(n^2)$"
-                ],
+                question: "5. Quelle est la complexité dans le pire des cas (arbre filiforme) de la recherche dans un ABR de $n$ nœuds ?",
+                options: ["$O(1)$", "$O(\\log_2 n)$", "$O(n)$", "$O(n^2)$"],
                 answer: 2,
-                explanation: "Si les clés ont été insérées dans l'ordre croissant, l'ABR est filiforme (hauteur h = n) et la recherche parcourt tous les nœuds en O(n), contre O(log2 n) lorsque l'arbre est équilibré."
+                explanation: "Un ABR filiforme a une hauteur h = n : la recherche est linéaire en O(n)."
             },
             {
-                question: "6. Quelle structure de données linéaire est utilisée pour implémenter de manière itérative un parcours en largeur (BFS) d'un arbre ?",
-                options: [
-                    "Une pile (LIFO)",
-                    "Une file (FIFO)",
-                    "Un tableau trié",
-                    "Un dictionnaire"
-                ],
+                question: "6. Quelle structure de données linéaire est utilisée pour implémenter un parcours en largeur (BFS) d'un arbre ?",
+                options: ["Une pile (LIFO)", "Une file (FIFO)", "Un tableau trié", "Un dictionnaire"],
                 answer: 1,
-                explanation: "Le parcours en largeur explore niveau par niveau : on défile le nœud courant et on enfile successivement son fils gauche puis son fils droit dans une file FIFO."
+                explanation: "Le parcours en largeur explore niveau par niveau à l'aide d'une file FIFO."
             }
         ],
         exercises: [
             {
                 id: "exo-7-1",
                 title: "Exercice 1 (Métriques récursives) : Taille, Hauteur et Nombre de feuilles",
-                statement: `On utilise la classe <code>Noeud(val, gauche, droit)</code> et la convention NSI (arbre vide $\\rightarrow$ hauteur $0$, feuille $\\rightarrow$ hauteur $1$). Implémenter les fonctions récursives <code>taille(arbre)</code>, <code>hauteur(arbre)</code> et <code>nb_feuilles(arbre)</code>.`,
+                statement: `On utilise la classe <code>Noeud(val, gauche, droit)</code> et la convention NSI (arbre vide $\\rightarrow$ hauteur $0$). Implémenter <code>taille(arbre)</code>, <code>hauteur(arbre)</code> et <code>nb_feuilles(arbre)</code>.`,
                 starterCode: `class Noeud:
     def __init__(self, val, gauche=None, droit=None):
         self.val = val
@@ -2974,12 +2750,6 @@ def nb_feuilles(arbre: Noeud) -> int:
     # À compléter
     pass
 
-# Construction de l'arbre 'PYTHON' :
-#       P
-#      / \\
-#     Y   T
-#    / \\   \\
-#   H   O   N
 arbre_python = Noeud('P',
     Noeud('Y', Noeud('H'), Noeud('O')),
     Noeud('T', None, Noeud('N'))
@@ -3008,11 +2778,8 @@ def nb_feuilles(arbre: Noeud) -> int:
             },
             {
                 id: "exo-7-2",
-                title: "Exercice 2 (Parcours en profondeur & en largeur) : Préfixe, Infixe, Postfixe et BFS",
-                statement: `Compléter les fonctions de parcours renvoyant la liste des étiquettes visitées :
-                <br>• <code>infixe(arbre)</code> (Gauche $\\rightarrow$ Racine $\\rightarrow$ Droit) ;
-                <br>• <code>postfixe(arbre)</code> (Gauche $\\rightarrow$ Droit $\\rightarrow$ Racine) ;
-                <br>• <code>largeur(arbre)</code> utilisant une file (avec <code>collections.deque</code>).`,
+                title: "Exercice 2 (Parcours) : Infixe, Postfixe et Largeur (BFS)",
+                statement: `Compléter <code>infixe(arbre)</code>, <code>postfixe(arbre)</code> et <code>largeur(arbre)</code>.`,
                 starterCode: `from collections import deque
 
 class Noeud:
@@ -3034,15 +2801,13 @@ def largeur(arbre: Noeud) -> list:
         return []
     resultat = []
     file = deque([arbre])
-    # Tant que la file n'est pas vide : défiler un nœud, ajouter sa valeur, enfiler gauche puis droit
+    # À compléter
     return resultat
 
-# Tests sur l'arbre PYTHON
 a = Noeud('P', Noeud('Y', Noeud('H'), Noeud('O')), Noeud('T', None, Noeud('N')))
 assert infixe(a) == ['H', 'Y', 'O', 'P', 'T', 'N']
 assert postfixe(a) == ['H', 'O', 'Y', 'N', 'T', 'P']
 assert largeur(a) == ['P', 'Y', 'T', 'H', 'O', 'N']
-print("Parcours largeur :", largeur(a))
 print("Tous les parcours sont validés !")`,
                 solutionCode: `from collections import deque
 
@@ -3072,11 +2837,8 @@ def largeur(arbre: Noeud) -> list:
             },
             {
                 id: "exo-7-3",
-                title: "Exercice 3 (Arbres Binaires de Recherche) : Insertion, Recherche et Minimum",
-                statement: `Compléter les trois opérations fondamentales sur un ABR (sans doublons) :
-                <br>1. <code>inserer_abr(arbre, cle)</code> qui insère <code>cle</code> à sa place et renvoie la racine de l'arbre ;
-                <br>2. <code>rechercher_abr(arbre, cle)</code> qui renvoie <code>True</code> si <code>cle</code> est présente, <code>False</code> sinon ;
-                <br>3. <code>minimum_abr(arbre)</code> qui renvoie la plus petite clé de l'ABR non vide.`,
+                title: "Exercice 3 (ABR) : Insertion, Recherche et Minimum",
+                statement: `Compléter <code>inserer_abr(arbre, cle)</code>, <code>rechercher_abr(arbre, cle)</code> et <code>minimum_abr(arbre)</code>.`,
                 starterCode: `class Noeud:
     def __init__(self, val, gauche=None, droit=None):
         self.val = val
@@ -3093,10 +2855,9 @@ def rechercher_abr(arbre: Noeud, cle: int) -> bool:
 
 def minimum_abr(arbre: Noeud) -> int:
     assert arbre is not None, "ABR vide"
-    # La plus petite clé se trouve tout à gauche
+    # À compléter
     pass
 
-# Tests
 abr = None
 for v in [8, 3, 10, 1, 6, 14, 4, 7, 13]:
     abr = inserer_abr(abr, v)
@@ -3134,7 +2895,7 @@ def minimum_abr(arbre: Noeud) -> int:
             {
                 id: "exo-7-4",
                 title: "Exercice 4 (Vérification d'un ABR) : Tester si un arbre binaire est bien un ABR",
-                statement: `Attention au piège classique : vérifier uniquement <code>gauche.val <= noeud.val < droit.val</code> localement ne suffit pas ! Il faut vérifier que chaque nœud respecte un intervalle <code>(borne_min, borne_max)</code> hérité de ses ancêtres. Compléter <code>est_abr(arbre)</code>.`,
+                statement: `Compléter <code>est_abr(arbre, borne_min, borne_max)</code> en vérifiant l'intervalle autorisé pour chaque nœud.`,
                 starterCode: `class Noeud:
     def __init__(self, val, gauche=None, droit=None):
         self.val = val
@@ -3145,9 +2906,7 @@ def est_abr(arbre: Noeud, borne_min=float('-inf'), borne_max=float('inf')) -> bo
     # À compléter
     pass
 
-# Tests
 bon_abr = Noeud(10, Noeud(5, Noeud(2), Noeud(8)), Noeud(15))
-# Piege : 12 est dans le sous-arbre gauche de 10 (12 > 5 mais 12 > 10 !)
 faux_abr = Noeud(10, Noeud(5, Noeud(2), Noeud(12)), Noeud(15))
 
 assert est_abr(bon_abr) == True
@@ -3169,13 +2928,12 @@ print("Vérification stricte d'ABR validée !")`,
         title: "Les Graphes & Parcours (BFS / DFS)",
         shortDesc: "Vocabulaire formel, matrice vs dictionnaire d'adjacence, classe Graphe en POO, parcours en largeur (BFS) et profondeur (DFS), plus court chemin, QCM et 4 exercices.",
         summary: `
-            <!-- MODULE 1 -->
             <div class="lesson-module">
                 <div class="lesson-module-header">
                     <span class="module-num">Module 1</span>
                     <h3>Notion de Graphe & Vocabulaire fondamental</h3>
                 </div>
-                <p>Un <strong>graphe</strong> $G = (V, E)$ est une structure relationnelle non linéaire composée d'un ensemble fini de <strong>sommets</strong> (ou nœuds, <em>vertices</em> $V$) reliés par des <strong>liaisons</strong> (<em>edges</em> $E$). Il modélise aussi bien un réseau informatique (routeurs), un réseau social qu'une carte routière.</p>
+                <p>Un <strong>graphe</strong> $G = (V, E)$ est une structure relationnelle non linéaire composée d'un ensemble fini de <strong>sommets</strong> ($V$) reliés par des <strong>liaisons</strong> ($E$).</p>
                 <table class="course-table">
                     <thead>
                         <tr>
@@ -3197,38 +2955,31 @@ print("Vérification stricte d'ABR validée !")`,
                         </tr>
                         <tr>
                             <td><strong>Ordre & Degré</strong></td>
-                            <td><strong>Ordre :</strong> nombre de sommets $n = |V|$.<br><strong>Degré :</strong> nombre d'arêtes incidentes ($d^-$ entrant, $d^+$ sortant en orienté).</td>
+                            <td><strong>Ordre :</strong> nombre de sommets $n = |V|$. <strong>Degré :</strong> nombre d'arêtes incidentes.</td>
                             <td>Lemme des poignées de main : $\\sum \\text{deg}(v) = 2|E|$</td>
                         </tr>
                         <tr>
                             <td><strong>Cycle & Circuit</strong></td>
-                            <td><strong>Cycle :</strong> chaîne fermée non orientée sans répéter d'arête.<br><strong>Circuit :</strong> chemin fermé orienté.</td>
+                            <td><strong>Cycle :</strong> chaîne fermée non orientée sans répéter d'arête. <strong>Circuit :</strong> chemin fermé orienté.</td>
                             <td>Un graphe connexe sans cycle est un <strong>arbre</strong> ($n - 1$ arêtes)</td>
                         </tr>
                         <tr>
                             <td><strong>Connexité</strong></td>
-                            <td>Un graphe non orienté est <strong>connexe</strong> s'il existe une chaîne entre toute paire de sommets (« en un seul morceau »).</td>
+                            <td>Un graphe non orienté est <strong>connexe</strong> s'il existe une chaîne entre toute paire de sommets.</td>
                             <td>Sinon, il se décompose en <strong>composantes connexes</strong></td>
-                        </tr>
-                        <tr>
-                            <td><strong>Graphe pondéré (valué)</strong></td>
-                            <td>Chaque arête ou arc porte une valeur numérique (coût, distance, débit).</td>
-                            <td>Routage OSPF (coût inverse au débit), GPS</td>
                         </tr>
                     </tbody>
                 </table>
                 <div class="callout-warning">
-                    <strong>Règle d'or NSI (Arbres vs Graphes) :</strong> Contrairement aux arbres qui sont acycliques, un graphe peut contenir des <strong>cycles</strong> et un sommet peut être atteint par plusieurs chemins. Tout algorithme de parcours doit donc impérativement mémoriser les sommets déjà visités (via un ensemble <code>vus = set()</code>) pour éviter une boucle infinie.
+                    <strong>Règle d'or NSI :</strong> Contrairement aux arbres qui sont acycliques, un graphe peut contenir des <strong>cycles</strong>. Tout algorithme de parcours doit impérativement mémoriser les sommets déjà visités (<code>vus = set()</code>) pour garantir la terminaison.
                 </div>
             </div>
 
-            <!-- MODULE 2 -->
             <div class="lesson-module">
                 <div class="lesson-module-header">
                     <span class="module-num">Module 2</span>
                     <h3>Modélisations en machine : Matrice vs Listes d'adjacence</h3>
                 </div>
-                <p>Deux représentations complémentaires permettent de coder un graphe en Python. Le choix dépend de la densité du graphe (nombre d'arêtes $m$ par rapport au nombre de sommets $n$).</p>
                 <table class="course-table">
                     <thead>
                         <tr>
@@ -3240,98 +2991,33 @@ print("Vérification stricte d'ABR validée !")`,
                     <tbody>
                         <tr>
                             <td><strong>Structure Python</strong></td>
-                            <td>Tableau $n \\times n$ : <code>M[i][j] == 1</code> s'il existe un lien de $i$ vers $j$ (sinon $0$).</td>
-                            <td>Dictionnaire associant chaque sommet à la liste de ses voisins : <code>G = {'A': ['B', 'C'], ...}</code></td>
+                            <td>Tableau $n \\times n$ : <code>M[i][j] == 1</code> s'il existe un lien de $i$ vers $j$.</td>
+                            <td>Dictionnaire associant chaque sommet à ses voisins : <code>G = {'A': ['B', 'C'], ...}</code></td>
                         </tr>
                         <tr>
-                            <td><strong>Complexité spatiale (mémoire)</strong></td>
-                            <td><strong>$O(n^2)$</strong> (fixe, même s'il y a très peu d'arêtes)</td>
-                            <td><strong>$O(n + m)$</strong> (proportionnelle aux sommets et arêtes réels)</td>
+                            <td><strong>Complexité spatiale</strong></td>
+                            <td><strong>$O(n^2)$</strong> (fixe)</td>
+                            <td><strong>$O(n + m)$</strong> (idéal pour les graphes creux)</td>
                         </tr>
                         <tr>
                             <td><strong>Tester si $u$ et $v$ sont voisins</strong></td>
-                            <td><strong>$O(1)$</strong> (accès direct <code>M[u][v] == 1</code>)</td>
-                            <td>$O(\\text{deg}(u))$ (recherche dans <code>G[u]</code>, ou $O(1)$ avec un <code>set</code>)</td>
+                            <td><strong>$O(1)$</strong> (<code>M[u][v] == 1</code>)</td>
+                            <td>$O(\\text{deg}(u))$ (recherche dans <code>G[u]</code>)</td>
                         </tr>
                         <tr>
                             <td><strong>Lister les voisins de $u$</strong></td>
-                            <td>$O(n)$ (parcours obligatoire de toute la ligne $u$)</td>
-                            <td><strong>$O(1)$</strong> pour obtenir la liste <code>G[u]</code> (ou $O(\\text{deg}(u))$ pour la parcourir)</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Symétrie & Usage</strong></td>
-                            <td>Symétrique ($M[i][j] = M[j][i]$) si non orienté. Idéale pour les <strong>graphes denses</strong>.</td>
-                            <td>Idéale pour les <strong>graphes creux</strong> ($m \\ll n^2$ : web, réseaux sociaux, routes) et les parcours BFS/DFS.</td>
+                            <td>$O(n)$ (parcours de toute la ligne $u$)</td>
+                            <td><strong>$O(1)$</strong> pour obtenir la liste <code>G[u]</code></td>
                         </tr>
                     </tbody>
                 </table>
             </div>
 
-            <!-- MODULE 3 -->
             <div class="lesson-module">
                 <div class="lesson-module-header">
                     <span class="module-num">Module 3</span>
-                    <h3>Implémentation POO de la classe <code>Graphe</code></h3>
-                </div>
-                <p>En Terminale NSI, on encapsule souvent un graphe non orienté dans une classe <code>Graphe</code> s'appuyant sur un dictionnaire d'adjacence :</p>
-                <div class="two-col-grid">
-                    <pre class="code-block">class Graphe:
-    """Graphe non orienté par dictionnaire d'adjacence."""
-    def __init__(self, sommets):
-        self.sommets = list(sommets)
-        self.adj = {s: [] for s in sommets}
-
-    def ajoute_arete(self, u, v):
-        if v not in self.adj[u]:
-            self.adj[u].append(v)
-        if u not in self.adj[v]:
-            self.adj[v].append(u)
-
-    def voisins(self, u):
-        return self.adj[u]
-
-    def sont_voisins(self, u, v):
-        return v in self.adj[u]</pre>
-                    <div class="concept-card">
-                        <h4>Variante fréquente en Épreuve Pratique (BNS)</h4>
-                        <p>Lorsque les $n$ sommets sont numérotés de $0$ à $n - 1$, le graphe est parfois donné directement sous forme d'une <strong>liste de listes</strong> :</p>
-                        <pre class="code-block">adj = [[1, 2], [0, 3], [0], [1]]
-# adj[i] contient la liste des voisins du sommet i</pre>
-                        <p>On passe facilement de la matrice d'adjacence $M$ aux listes d'adjacence et réciproquement.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- MODULE 4 -->
-            <div class="lesson-module">
-                <div class="lesson-module-header">
-                    <span class="module-num">Module 4</span>
                     <h3>Parcours de Graphes (BFS / DFS) & Applications Bac</h3>
                 </div>
-                <table class="course-table">
-                    <thead>
-                        <tr>
-                            <th>Algorithme</th>
-                            <th>Structure d'attente</th>
-                            <th>Stratégie d'exploration</th>
-                            <th>Applications clés au Bac</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>Parcours en Largeur (BFS)</strong></td>
-                            <td><strong>File (FIFO)</strong></td>
-                            <td>Cercles concentriques (distance $0, 1, 2, \\dots$ depuis le départ). Complexité : $O(n + m)$.</td>
-                            <td><strong>Plus court chemin</strong> dans un graphe non pondéré, test de connexité.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Parcours en Profondeur (DFS)</strong></td>
-                            <td><strong>Pile (LIFO)</strong> ou <strong>Récursivité</strong></td>
-                            <td>S'enfonce le plus loin possible avant de revenir en arrière (<em>backtracking</em>). Complexité : $O(n + m)$.</td>
-                            <td><strong>Détection de cycles</strong>, composantes connexes, résolution de labyrinthes.</td>
-                        </tr>
-                    </tbody>
-                </table>
                 <div class="two-col-grid">
                     <div class="concept-card">
                         <h4>BFS : Largeur avec File FIFO</h4>
@@ -3360,94 +3046,71 @@ def bfs(g, depart):
         if v not in visites:
             dfs(g, v, visites)
     return visites</pre>
-                        <p><em>Culture générale / Routage OSPF :</em> Sur un graphe <strong>pondéré à poids positifs</strong>, le plus court chemin se calcule avec l'algorithme glouton de <strong>Dijkstra</strong>.</p>
                     </div>
                 </div>
                 <div class="callout-success">
                     <strong>Checklist Réflexe Bac NSI :</strong>
                     <ul class="checklist-list">
                         <li><strong>Largeur (BFS) = File (FIFO)</strong> $\\rightarrow$ garantit la découverte du plus court chemin (en nombre d'arêtes).</li>
-                        <li><strong>Profondeur (DFS) = Pile (LIFO) ou Récursivité</strong> $\\rightarrow$ idéal pour détecter un cycle ou explorer une branche.</li>
-                        <li>Toujours maintenir un ensemble <code>decouverts</code> / <code>visites</code> pour garantir la terminaison sur les graphes cycliques.</li>
-                        <li>Savoir convertir une matrice d'adjacence en dictionnaire d'adjacence et inversement.</li>
+                        <li><strong>Profondeur (DFS) = Pile (LIFO) ou Récursivité</strong> $\\rightarrow$ idéal pour détecter un cycle ou tester la connexité.</li>
+                        <li>Toujours maintenir un ensemble <code>decouverts</code> / <code>visites</code> pour éviter les boucles infinies.</li>
                     </ul>
                 </div>
             </div>
         `,
         qcm: [
             {
-                question: "1. Quelle est la complexité spatiale (occupation mémoire) de la représentation d'un graphe à $n$ sommets et $m$ arêtes par sa <strong>matrice d'adjacence</strong> ?",
-                options: [
-                    "$O(n)$",
-                    "$O(n + m)$",
-                    "$O(n^2)$",
-                    "$O(\\log_2 n)$"
-                ],
+                question: "1. Quelle est la complexité spatiale de la représentation d'un graphe à $n$ sommets et $m$ arêtes par sa <strong>matrice d'adjacence</strong> ?",
+                options: ["$O(n)$", "$O(n + m)$", "$O(n^2)$", "$O(\\log_2 n)$"],
                 answer: 2,
-                explanation: "Une matrice d'adjacence est un tableau carré de n lignes sur n colonnes, ce qui occupe systématiquement n² cases en mémoire, quel que soit le nombre d'arêtes m."
+                explanation: "Une matrice d'adjacence est un tableau carré n x n occupant systématiquement n² cases en mémoire."
             },
             {
                 question: "2. Quelle propriété caractérise toujours la matrice d'adjacence d'un graphe <strong>non orienté</strong> ?",
                 options: [
-                    "Elle ne contient que des 1 sur sa diagonale principale",
+                    "Elle ne contient que des 1 sur sa diagonale",
                     "Elle est symétrique par rapport à sa diagonale principale ($M[i][j] = M[j][i]$)",
-                    "Chaque ligne contient exactement un seul 1",
-                    "Elle possède plus de lignes que de colonnes"
+                    "Chaque ligne contient un seul 1",
+                    "Elle est triangulaire"
                 ],
                 answer: 1,
-                explanation: "Dans un graphe non orienté, si le sommet i est relié au sommet j, alors j est également relié à i : la matrice est donc symétrique."
+                explanation: "Dans un graphe non orienté, la relation d'adjacence est réciproque : M[i][j] = M[j][i]."
             },
             {
                 question: "3. Quelle structure de données linéaire est utilisée pour implémenter un <strong>parcours en largeur (BFS)</strong> d'un graphe ?",
-                options: [
-                    "Une file (FIFO)",
-                    "Une pile (LIFO)",
-                    "Un tuple immuable",
-                    "Un arbre binaire de recherche"
-                ],
+                options: ["Une file (FIFO)", "Une pile (LIFO)", "Un tuple", "Un arbre binaire"],
                 answer: 0,
-                explanation: "Le parcours en largeur explore les sommets par ordre de distance croissante (couche par couche) grâce à une file FIFO (First In, First Out)."
+                explanation: "Le parcours en largeur explore par cercles concentriques grâce à une file FIFO."
             },
             {
                 question: "4. Pourquoi est-il indispensable de mémoriser les sommets déjà découverts (<code>decouverts = set()</code>) lors du parcours d'un graphe ?",
                 options: [
-                    "Pour trier les sommets par ordre alphabétique",
+                    "Pour trier les sommets",
                     "Pour éviter de tourner en rond indéfiniment si le graphe contient un cycle",
-                    "Pour réduire la taille de la matrice d'adjacence",
-                    "Pour transformer le graphe en arbre binaire"
+                    "Pour réduire la taille de la matrice",
+                    "Pour transformer le graphe en arbre"
                 ],
                 answer: 1,
-                explanation: "Contrairement aux arbres, les graphes peuvent posséder des cycles : sans marquage des sommets déjà rencontrés, l'algorithme visiterait les mêmes sommets en boucle infinie."
+                explanation: "Sans marquage des sommets déjà visités, un cycle provoque une boucle infinie."
             },
             {
                 question: "5. Quel algorithme permet de trouver le plus court chemin (en nombre d'arêtes) entre deux sommets dans un graphe <strong>non pondéré</strong> ?",
-                options: [
-                    "Le parcours en profondeur (DFS)",
-                    "Le parcours en largeur (BFS) avec mémorisation des parents",
-                    "La recherche dichotomique",
-                    "Le tri par insertion"
-                ],
+                options: ["Le parcours en profondeur (DFS)", "Le parcours en largeur (BFS) avec mémorisation des parents", "La recherche dichotomique", "Le tri par insertion"],
                 answer: 1,
-                explanation: "Comme le BFS découvre les sommets par cercles concentriques de distance 1, 2, 3..., la première fois qu'il atteint le sommet cible correspond forcément à un chemin minimal en nombre d'arêtes."
+                explanation: "Le BFS explore couche par couche par distance croissante."
             },
             {
-                question: "6. Un graphe non orienté connexe possède exactement $15$ sommets et $14$ arêtes. Que peut-on affirmer avec certitude ?",
-                options: [
-                    "Il possède au moins un cycle",
-                    "C'est un graphe complet",
-                    "C'est un arbre (il ne contient aucun cycle)",
-                    "Il n'est pas connexe"
-                ],
+                question: "6. Un graphe non orienté connexe possède exactement $15$ sommets et $14$ arêtes. Que peut-on affirmer ?",
+                options: ["Il possède un cycle", "C'est un graphe complet", "C'est un arbre (acyclique)", "Il n'est pas connexe"],
                 answer: 2,
-                explanation: "Un graphe non orienté connexe à n sommets qui possède exactement n - 1 arêtes (ici 15 - 1 = 14) est acyclique : c'est un arbre."
+                explanation: "Un graphe non orienté connexe à n sommets possédant n - 1 arêtes est un arbre."
             }
         ],
         exercises: [
             {
                 id: "exo-8-1",
-                title: "Exercice 1 (Conversions de représentations) : Matrice $\\leftrightarrow$ Dictionnaire d'adjacence",
-                statement: `On représente un graphe orienté ou non orienté de $n$ sommets numérotés de $0$ à $n-1$ par sa matrice d'adjacence <code>M</code> (liste de listes de <code>0</code> et de <code>1</code>).
-                <br>Écrire une fonction <code>matrice_vers_dico(M)</code> qui renvoie le dictionnaire d'adjacence associant à chaque sommet <code>i</code> la liste triée de ses voisins <code>j</code> (tels que <code>M[i][j] == 1</code>).`,
+                title: "Exercice 1 (Conversions de représentations) : Matrice $\\rightarrow$ Dictionnaire d'adjacence",
+                statement: `Écrire une fonction <code>matrice_vers_dico(M)</code> qui convertit une matrice d'adjacence <code>M</code> en dictionnaire d'adjacence.`,
                 starterCode: `def matrice_vers_dico(M: list[list[int]]) -> dict[int, list[int]]:
     n = len(M)
     dico = {}
@@ -3474,10 +3137,7 @@ print("Exercice 1 validé !")`,
             {
                 id: "exo-8-2",
                 title: "Exercice 2 (Classe Graphe & Degrés) : Implémentation POO et degré maximal",
-                statement: `Compléter la classe <code>Graphe</code> modélisant un graphe non orienté par un dictionnaire d'adjacence :
-                <br>• <code>ajoute_arete(u, v)</code> ajoute <code>v</code> aux voisins de <code>u</code> et <code>u</code> aux voisins de <code>v</code> (sans doublon) ;
-                <br>• <code>degre(u)</code> renvoie le degré du sommet <code>u</code> ;
-                <br>• <code>sommet_degre_max()</code> renvoie le sommet ayant le plus grand degré.`,
+                statement: `Compléter la classe <code>Graphe</code> : <code>ajoute_arete(u, v)</code>, <code>degre(u)</code> et <code>sommet_degre_max()</code>.`,
                 starterCode: `class Graphe:
     def __init__(self, sommets: list[str]):
         self.sommets = list(sommets)
@@ -3498,7 +3158,6 @@ print("Exercice 1 validé !")`,
         # À compléter
         pass
 
-# Tests
 g = Graphe(['A', 'B', 'C', 'D', 'E'])
 for u, v in [('A', 'B'), ('A', 'C'), ('A', 'D'), ('A', 'E'), ('B', 'C'), ('C', 'D')]:
     g.ajoute_arete(u, v)
@@ -3535,17 +3194,17 @@ print("Exercice 2 validé !")`,
             {
                 id: "exo-8-3",
                 title: "Exercice 3 (Parcours en Largeur) : Plus court chemin dans un graphe non pondéré",
-                statement: `En utilisant un parcours en largeur (BFS) avec un dictionnaire <code>parents = {depart: None}</code> mémorisant pour chaque sommet découvert le sommet d'où l'on vient, compléter la fonction <code>plus_court_chemin(adj, depart, arrivee)</code> qui renvoie la liste des sommets du plus court chemin de <code>depart</code> à <code>arrivee</code> (ou <code>None</code> s'il n'existe aucun chemin).`,
+                statement: `Compléter <code>plus_court_chemin(adj, depart, arrivee)</code> en utilisant un parcours BFS et le dictionnaire <code>parents</code>.`,
                 starterCode: `from collections import deque
 
-def plus_court_chemin(adj: dict[str, list[str]], depart: str, arrivee: str) -> list[str] | None:
+def plus_court_chemin(adj: dict[str, list[str]], depart: str, arrivee: str):
     file = deque([depart])
     parents = {depart: None}
 
     while file:
         courant = file.popleft()
         if courant == arrivee:
-            # Reconstruire le chemin en remontant parents depuis arrivee jusqu'à None
+            # Reconstruire le chemin depuis arrivee jusqu'à None
             chemin = []
             # À compléter
             return chemin
@@ -3555,7 +3214,6 @@ def plus_court_chemin(adj: dict[str, list[str]], depart: str, arrivee: str) -> l
                 file.append(voisin)
     return None
 
-# Tests
 reseau = {
     'A': ['B', 'C'],
     'B': ['A', 'D', 'E'],
@@ -3570,7 +3228,7 @@ print("Plus court chemin A -> F :", plus_court_chemin(reseau, 'A', 'F'))
 print("Exercice 3 validé !")`,
                 solutionCode: `from collections import deque
 
-def plus_court_chemin(adj: dict[str, list[str]], depart: str, arrivee: str) -> list[str] | None:
+def plus_court_chemin(adj: dict[str, list[str]], depart: str, arrivee: str):
     file = deque([depart])
     parents = {depart: None}
 
@@ -3593,7 +3251,7 @@ def plus_court_chemin(adj: dict[str, list[str]], depart: str, arrivee: str) -> l
             {
                 id: "exo-8-4",
                 title: "Exercice 4 (Parcours en Profondeur) : Tester la connexité d'un graphe",
-                statement: `Un graphe non orienté non vide est <strong>connexe</strong> si et seulement si un parcours en profondeur (DFS) lancé depuis un sommet quelconque permet de visiter <strong>tous</strong> les sommets du graphe. Écrire la fonction <code>est_connexe(adj)</code> en utilisant un parcours DFS.`,
+                statement: `Écrire la fonction <code>est_connexe(adj)</code> en lançant un parcours DFS depuis un sommet de départ.`,
                 starterCode: `def dfs(adj: dict[str, list[str]], sommet: str, visites: set[str]) -> None:
     visites.add(sommet)
     for voisin in adj[sommet]:
@@ -3603,10 +3261,9 @@ def plus_court_chemin(adj: dict[str, list[str]], depart: str, arrivee: str) -> l
 def est_connexe(adj: dict[str, list[str]]) -> bool:
     if len(adj) == 0:
         return True
-    # Lancer dfs depuis le premier sommet de adj et comparer len(visites) à len(adj)
+    # À compléter
     pass
 
-# Tests
 g_connexe = {'A': ['B', 'C'], 'B': ['A', 'C'], 'C': ['A', 'B']}
 g_non_connexe = {'A': ['B'], 'B': ['A'], 'C': ['D'], 'D': ['C']}
 
@@ -3633,6 +3290,7 @@ def est_connexe(adj: dict[str, list[str]]) -> bool:
 
 function renderSessionsGrid() {
     const grid = document.getElementById("sessions-grid-view");
+    if (!grid) return;
     grid.innerHTML = "";
 
     sessionsData.forEach((session) => {
@@ -3708,7 +3366,7 @@ function openSession(session) {
     gridView.classList.add("hidden");
     detailView.classList.remove("hidden");
 
-    const disabledAttr = isPyodideReady ? "" : "disabled";
+    const disabledAttr = (typeof isPyodideReady !== "undefined" && isPyodideReady) ? "" : "disabled";
     const qcmHTML = buildQcmHTML(session);
     const hasExercises = session.exercises && session.exercises.length > 0;
     let exercisesHTML = "";
@@ -3754,7 +3412,7 @@ function openSession(session) {
         ${exercisesBlockHTML}
     `;
 
-    if (hasExercises) {
+    if (hasExercises && typeof window.createExerciseEditor === "function") {
         session.exercises.forEach((exo) => {
             window.createExerciseEditor(exo.id, exo.starterCode);
         });
@@ -3776,9 +3434,11 @@ window.checkQcm = function(sessionId) {
         const selected = document.querySelector(`input[name="qcm-${sessionId}-${qIdx}"]:checked`);
         item.options.forEach((_, optIdx) => {
             const label = document.getElementById(`opt-${sessionId}-${qIdx}-${optIdx}`);
-            label.classList.remove("correct-answer", "wrong-answer");
-            if (optIdx === item.answer) {
-                label.classList.add("correct-answer");
+            if (label) {
+                label.classList.remove("correct-answer", "wrong-answer");
+                if (optIdx === item.answer) {
+                    label.classList.add("correct-answer");
+                }
             }
         });
 
@@ -3788,7 +3448,7 @@ window.checkQcm = function(sessionId) {
                 score++;
             } else {
                 const wrongLabel = document.getElementById(`opt-${sessionId}-${qIdx}-${chosen}`);
-                wrongLabel.classList.add("wrong-answer");
+                if (wrongLabel) wrongLabel.classList.add("wrong-answer");
             }
         }
 
@@ -3810,7 +3470,7 @@ window.resetQcm = function(sessionId) {
         document.querySelectorAll(`input[name="qcm-${sessionId}-${qIdx}"]`).forEach(r => r.checked = false);
         item.options.forEach((_, optIdx) => {
             const label = document.getElementById(`opt-${sessionId}-${qIdx}-${optIdx}`);
-            label.classList.remove("correct-answer", "wrong-answer");
+            if (label) label.classList.remove("correct-answer", "wrong-answer");
         });
         const exp = document.getElementById(`exp-${sessionId}-${qIdx}`);
         if (exp) exp.classList.remove("visible");
@@ -3828,11 +3488,13 @@ function showGrid() {
 
 window.toggleCorrection = function(exoId) {
     const box = document.getElementById(`corr-${exoId}`);
-    box.classList.toggle("visible");
+    if (box) box.classList.toggle("visible");
 };
 
 document.addEventListener("DOMContentLoaded", () => {
     renderSessionsGrid();
-    document.getElementById("back-btn").addEventListener("click", showGrid);
-    document.getElementById("back-btn-bottom").addEventListener("click", showGrid);
+    const backBtnTop = document.getElementById("back-btn");
+    const backBtnBottom = document.getElementById("back-btn-bottom");
+    if (backBtnTop) backBtnTop.addEventListener("click", showGrid);
+    if (backBtnBottom) backBtnBottom.addEventListener("click", showGrid);
 });
