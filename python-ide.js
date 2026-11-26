@@ -105,7 +105,6 @@ function initThemeToggle() {
         localStorage.setItem("nsi-theme", isLight ? "light" : "dark");
         toggleBtn.textContent = isLight ? "🌙 Mode sombre" : "☀️ Mode clair";
 
-        // Met à jour le thème de tous les éditeurs CodeMirror ouverts
         Object.values(activeEditors).forEach(({ cm }) => {
             cm.setOption("theme", isLight ? "eclipse" : "dracula");
         });

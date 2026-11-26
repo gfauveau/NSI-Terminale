@@ -2779,10 +2779,8 @@ def nb_feuilles(arbre: Noeud) -> int:
             {
                 id: "exo-7-2",
                 title: "Exercice 2 (Parcours) : Infixe, Postfixe et Largeur (BFS)",
-                statement: `Compléter <code>infixe(arbre)</code>, <code>postfixe(arbre)</code> et <code>largeur(arbre)</code>.`,
-                starterCode: `from collections import deque
-
-class Noeud:
+                statement: `Compléter <code>infixe(arbre)</code>, <code>postfixe(arbre)</code> et <code>largeur(arbre)</code> en utilisant une liste Python comme file (<code>file.pop(0)</code> et <code>file.append(...)</code>).`,
+                starterCode: `class Noeud:
     def __init__(self, val, gauche=None, droit=None):
         self.val = val
         self.gauche = gauche
@@ -2800,18 +2798,18 @@ def largeur(arbre: Noeud) -> list:
     if arbre is None:
         return []
     resultat = []
-    file = deque([arbre])
-    # À compléter
+    file = [arbre]
+    # Tant que la file n'est pas vide :
+    # défiler avec file.pop(0), ajouter sa valeur, enfiler gauche puis droit
     return resultat
 
 a = Noeud('P', Noeud('Y', Noeud('H'), Noeud('O')), Noeud('T', None, Noeud('N')))
 assert infixe(a) == ['H', 'Y', 'O', 'P', 'T', 'N']
 assert postfixe(a) == ['H', 'O', 'Y', 'N', 'T', 'P']
 assert largeur(a) == ['P', 'Y', 'T', 'H', 'O', 'N']
+print("Parcours largeur :", largeur(a))
 print("Tous les parcours sont validés !")`,
-                solutionCode: `from collections import deque
-
-def infixe(arbre: Noeud) -> list:
+                solutionCode: `def infixe(arbre: Noeud) -> list:
     if arbre is None:
         return []
     return infixe(arbre.gauche) + [arbre.val] + infixe(arbre.droit)
@@ -2825,9 +2823,9 @@ def largeur(arbre: Noeud) -> list:
     if arbre is None:
         return []
     resultat = []
-    file = deque([arbre])
-    while file:
-        noeud = file.popleft()
+    file = [arbre]
+    while len(file) > 0:
+        noeud = file.pop(0)
         resultat.append(noeud.val)
         if noeud.gauche is not None:
             file.append(noeud.gauche)
@@ -3021,14 +3019,12 @@ print("Vérification stricte d'ABR validée !")`,
                 <div class="two-col-grid">
                     <div class="concept-card">
                         <h4>BFS : Largeur avec File FIFO</h4>
-                        <pre class="code-block">from collections import deque
-
-def bfs(g, depart):
+                        <pre class="code-block">def bfs(g, depart):
     visites = []
-    file = deque([depart])
+    file = [depart]
     decouverts = {depart}
-    while file:
-        s = file.popleft()  # Défiler (FIFO)
+    while len(file) > 0:
+        s = file.pop(0)  # Défiler (FIFO)
         visites.append(s)
         for v in g.voisins(s):
             if v not in decouverts:
@@ -3194,15 +3190,13 @@ print("Exercice 2 validé !")`,
             {
                 id: "exo-8-3",
                 title: "Exercice 3 (Parcours en Largeur) : Plus court chemin dans un graphe non pondéré",
-                statement: `Compléter <code>plus_court_chemin(adj, depart, arrivee)</code> en utilisant un parcours BFS et le dictionnaire <code>parents</code>.`,
-                starterCode: `from collections import deque
-
-def plus_court_chemin(adj: dict[str, list[str]], depart: str, arrivee: str):
-    file = deque([depart])
+                statement: `Compléter <code>plus_court_chemin(adj, depart, arrivee)</code> en utilisant un parcours BFS (avec une file <code>file = [depart]</code> et <code>file.pop(0)</code>) et le dictionnaire <code>parents</code>.`,
+                starterCode: `def plus_court_chemin(adj: dict[str, list[str]], depart: str, arrivee: str):
+    file = [depart]
     parents = {depart: None}
 
-    while file:
-        courant = file.popleft()
+    while len(file) > 0:
+        courant = file.pop(0)
         if courant == arrivee:
             # Reconstruire le chemin depuis arrivee jusqu'à None
             chemin = []
@@ -3226,14 +3220,12 @@ assert plus_court_chemin(reseau, 'A', 'F') == ['A', 'C', 'F']
 assert plus_court_chemin(reseau, 'D', 'C') == ['D', 'B', 'A', 'C']
 print("Plus court chemin A -> F :", plus_court_chemin(reseau, 'A', 'F'))
 print("Exercice 3 validé !")`,
-                solutionCode: `from collections import deque
-
-def plus_court_chemin(adj: dict[str, list[str]], depart: str, arrivee: str):
-    file = deque([depart])
+                solutionCode: `def plus_court_chemin(adj: dict[str, list[str]], depart: str, arrivee: str):
+    file = [depart]
     parents = {depart: None}
 
-    while file:
-        courant = file.popleft()
+    while len(file) > 0:
+        courant = file.pop(0)
         if courant == arrivee:
             chemin = []
             etape = arrivee
