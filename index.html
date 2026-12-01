@@ -1,71 +1,47 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Terminale : récapitulatif des cours et exercices types</title>
-    <link rel="stylesheet" href="style.css">
-    <!-- CodeMirror : thèmes sombre (dracula) et clair (eclipse) -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/eclipse.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
-    <!-- Configuration MathJax pour les formules mathématiques -->
-    <script>
-        window.MathJax = {
-            tex: {
-                inlineMath: [['$', '$'], ['\\(', '\\)']],
-                displayMath: [['$$', '$$'], ['\\[', '\\]']]
-            }
-        };
-    </script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <!-- Pyodide pour l'exécution Python côté client -->
-    <script src="https://cdn.jsdelivr.net/pyodide/v0.26.2/full/pyodide.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terminale NSI — Zone Fiches de Cours</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <header class="glass-header">
-        <div class="header-content">
-            <div class="header-top">
-                <span class="badge">NSI • Terminale</span>
+  <!-- Barre de navigation commune -->
+  <nav class="top-navbar">
+    <div class="nav-inner">
+      <div class="brand-title">💻 Terminale NSI — Espace Élève</div>
+      <div class="zone-switcher">
+        <a href="index.html" class="zone-tab active-fiche">📘 Zone Fiches de cours</a>
+        <a href="exercices-bac.html" class="zone-tab">📝 Zone Exercices Bac</a>
+      </div>
+      <div class="nav-tools">
+        <button class="pomodoro-chip" id="pomodoroDisplay" onclick="togglePomodoro()" title="Démarrer/Mettre en pause le Pomodoro">⏱ 25:00</button>
+        <button class="btn-icon" onclick="togglePortalTheme()">🌓</button>
+      </div>
+    </div>
+  </nav>
 
-                <!-- Barre d'outils : Statut Python + Pomodoro + Thème -->
-                <div class="header-controls">
-                    <span id="pyodide-status" class="status-loading">⏳ Initialisation de Python...</span>
+  <main class="container">
+    <section class="card zone-banner-fiche">
+      <span class="badge-zone badge-fiche">Zone Fiches de cours & Mémo</span>
+      <h1 style="margin:0 0 0.4rem;">Supports de cours et synthèse</h1>
+      <p style="margin:0; color:var(--text-muted);">
+        Consultez ici les fiches notionnelles, schémas et exemples libres. Pour vous entraîner en conditions d'examen avec validation verrouillée, basculez sur l'onglet <strong>Zone Exercices Bac</strong>.
+      </p>
+    </section>
 
-                    <!-- Widget Timer Pomodoro -->
-                    <div class="pomodoro-widget" title="Minuteur de révision Pomodoro">
-                        <span id="pomo-mode-label" class="pomo-badge">Travail</span>
-                        <span id="pomo-display" class="pomo-time">25:00</span>
-                        <button id="pomo-toggle" class="pomo-btn" title="Démarrer / Pause">▶</button>
-                        <button id="pomo-reset" class="pomo-btn" title="Réinitialiser">↺</button>
-                        <button id="pomo-switch" class="pomo-btn" title="Basculer Travail (25m) / Pause (5m)">⇄</button>
-                    </div>
+    <!-- Insère ici tes cartes de fiches habituelles -->
+    <section class="card">
+      <h2 style="margin-top:0; color:var(--accent-fiche);">Rappel : Structures de données en Python</h2>
+      <ul>
+        <li><strong>Liste (<code class="inline">list</code>) :</strong> séquence ordonnée et mutable, indexée à partir de <code class="inline">0</code>.</li>
+        <li><strong>P-uplet (<code class="inline">tuple</code>) :</strong> séquence ordonnée et <em>immuable</em>, idéale pour représenter une date <code class="inline">(jour, num, mois, annee)</code>.</li>
+        <li><strong>Dictionnaire (<code class="inline">dict</code>) :</strong> association clé → valeur en temps constant $O(1)$, ex. <code class="inline">mois[3]</code>.</li>
+      </ul>
+    </section>
+  </main>
 
-                    <!-- Bouton Mode Sombre / Clair -->
-                    <button id="theme-toggle" class="theme-btn" title="Changer de thème">☀️ Mode clair</button>
-                </div>
-            </div>
-
-            <h1>Terminale : récapitulatif des cours et exercices types</h1>
-            <p class="subtitle">Fiches de synthèse, QCM, exercices types Bac avec éditeur Python intégré et corrections</p>
-        </div>
-    </header>
-
-    <main class="container">
-        <!-- Vue 1 : Grille de carrés indépendants pour chaque séance -->
-        <section id="sessions-grid-view" class="sessions-grid"></section>
-
-        <!-- Vue 2 : Détail d'une séance avec boutons retour haut et bas -->
-        <section id="session-detail-view" class="hidden">
-            <button id="back-btn" class="btn-back">← Retour aux séances</button>
-            <div id="course-container" class="glass-panel"></div>
-            <button id="back-btn-bottom" class="btn-back">← Retour aux séances</button>
-        </section>
-    </main>
-
-    <script src="python-ide.js"></script>
-    <script src="app.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

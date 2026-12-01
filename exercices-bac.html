@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terminale NSI — Zone Exercices Bac (22-NSIJ1G11)</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.25.1/full/pyodide.js"></script>
+</head>
+<body>
+  <!-- Barre de navigation commune -->
+  <nav class="top-navbar">
+    <div class="nav-inner">
+      <div class="brand-title">💻 Terminale NSI — Espace Élève</div>
+      <div class="zone-switcher">
+        <a href="index.html" class="zone-tab">📘 Zone Fiches de cours</a>
+        <a href="exercices-bac.html" class="zone-tab active-exo">📝 Zone Exercices Bac</a>
+      </div>
+      <div class="nav-tools">
+        <button class="pomodoro-chip" id="pomodoroDisplay" onclick="togglePomodoro()" title="Minuteur Pomodoro">⏱ 25:00</button>
+        <button class="btn-icon" onclick="togglePortalTheme(editor)">🌓</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Bannière Zone Exercice -->
+    <section class="card zone-banner-exo">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem;">
+        <div>
+          <span class="badge-zone badge-exo">Zone Exercices Type Bac • Mode Évaluation</span>
+          <h1 style="margin:0; font-size:1.35rem;">Sujet 22-NSIJ1G11 : Listes, Tuples et Dictionnaires (4 pts)</h1>
+        </div>
+        <span class="status-badge status-locked" id="progressPill">0 / 7 validées</span>
+      </div>
+      <p style="margin:0.65rem 0 0; font-size:0.9rem; color:var(--text-muted);">
+        Chaque validation bloque définitivement votre réponse et affiche le corrigé officiel. À la fin, transmettez votre copie directement à M. Fauveau.
+      </p>
+    </section>
+
+    <!-- Identification élève -->
+    <section class="card">
+      <div class="student-bar">
+        <div>
+          <label for="studentName">Nom et Prénom de l'élève *</label>
+          <input type="text" id="studentName" placeholder="Ex : Dupont Camille" required />
+        </div>
+        <div>
+          <label for="studentClass">Classe / Groupe *</label>
+          <input type="text" id="studentClass" placeholder="Ex : Terminale NSI - G1" required />
+        </div>
+      </div>
+    </section>
+
+    <!-- Énoncé -->
+    <section class="card">
+      <p style="margin-top:0;">
+        On dispose de la liste <code class="inline">jours</code> suivante et du dictionnaire <code class="inline">mois</code> suivant :
+      </p>
+      <pre class="code-enonce">jours = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"]
+
+mois = {
+    1: ("janvier", 31),   2: ("février", 28),   3: ("mars", 31),
+    4: ("avril", 30),     5: ("mai", 31),       6: ("juin", 30),
+    7: ("juillet", 31),   8: ("aout", 31),      9: ("septembre", 30),
+    10: ("octobre", 31),  11: ("novembre", 30), 12: ("décembre", 31)
+}</pre>
+    </section>
+
+    <!-- Question 1.a -->
+    <section class="card">
+      <div class="question-header">
+        <h2 class="q-title">Question 1.a</h2>
+        <span class="status-badge status-open" id="badge-q1a">🔓 En cours</span>
+      </div>
+      <p>À partir de la liste <code class="inline">jours</code>, comment obtenir l'élément <code class="inline">"lundi"</code> ?</p>
+      <input type="text" id="input-q1a" placeholder="Instruction Python..." />
+      <div class="actions-row">
+        <span style="font-size:0.82rem; color:var(--text-muted);">Indexation à partir de 0.</span>
+        <button class="btn-validate" id="btn-q1a" onclick="lockQuestion('q1a')">🔒 Valider définitivement</button>
+      </div>
+      <div class="correction-box" id="corr-q1a">
+        <span class="correction-title">✅ Correction attendue :</span>
+        <code class="inline">jours[1]</code>
+      </div>
+    </section>
+
+    <!-- Question 1.b -->
+    <section class="card">
+      <div class="question-header">
+        <h2 class="q-title">Question 1.b</h2>
+        <span class="status-badge status-open" id="badge-q1b">🔓 En cours</span>
+      </div>
+      <p>
+        On rappelle que l'opérateur <code class="inline">%</code> (« modulo ») renvoie le reste de la division entière (exemple : <code class="inline">7 % 3</code> renvoie <code class="inline">1</code>).<br />
+        <strong>Que renvoie l'instruction <code class="inline">jours[18 % 7]</code> ?</strong>
+      </p>
+      <input type="text" id="input-q1b" placeholder='Résultat renvoyé...' />
+      <div class="actions-row">
+        <span style="font-size:0.82rem; color:var(--text-muted);">Division euclidienne de 18 par 7.</span>
+        <button class="btn-validate" id="btn-q1b" onclick="lockQuestion('q1b')">🔒 Valider définitivement</button>
+      </div>
+      <div class="correction-box" id="corr-q1b">
+        <span class="correction-title">✅ Correction attendue :</span>
+        <code class="inline">18 % 7</code> vaut <code class="inline">4</code>, donc <code class="inline">jours[4]</code> renvoie <code class="inline">"jeudi"</code>.
+      </div>
+    </section>
+
+    <!-- Question 2 -->
+    <section class="card">
+      <div class="question-header">
+        <h2 class="q-title">Question 2</h2>
+        <span class="status-badge status-open" id="badge-q2">🔓 En cours</span>
+      </div>
+      <p>
+        Le nom du jour actuel est stocké dans une variable <code class="inline">j</code>. Compléter l'instruction suivante permettant d'obtenir le numéro du jour de la semaine <code class="inline">n</code> jours plus tard :
+      </p>
+      <div class="fill-blank-box">
+        <span>numero_jour = (jours.index(</span>
+        <input type="text" id="input-q2-1" placeholder="?" />
+        <span>) +</span>
+        <input type="text" id="input-q2-2" placeholder="?" />
+        <span>) %</span>
+        <input type="text" id="input-q2-3" placeholder="?" />
+      </div>
+      <div class="actions-row">
+        <span style="font-size:0.82rem; color:var(--text-muted);">Complétez les trois emplacements.</span>
+        <button class="btn-validate" id="btn-q2" onclick="lockQuestion('q2')">🔒 Valider définitivement</button>
+      </div>
+      <div class="correction-box" id="corr-q2">
+        <span class="correction-title">✅ Correction attendue :</span>
+        <code class="inline">numero_jour = (jours.index(j) + n) % 7</code>
+      </div>
+    </section>
+
+    <!-- Question 3.a -->
+    <section class="card">
+      <div class="question-header">
+        <h2 class="q-title">Question 3.a</h2>
+        <span class="status-badge status-open" id="badge-q3a">🔓 En cours</span>
+      </div>
+      <p>À partir du dictionnaire <code class="inline">mois</code>, comment obtenir le nombre de jours du mois de mars ?</p>
+      <input type="text" id="input-q3a" placeholder="Instruction Python..." />
+      <div class="actions-row">
+        <span style="font-size:0.82rem; color:var(--text-muted);">Accès dictionnaire puis p-uplet.</span>
+        <button class="btn-validate" id="btn-q3a" onclick="lockQuestion('q3a')">🔒 Valider définitivement</button>
+      </div>
+      <div class="correction-box" id="corr-q3a">
+        <span class="correction-title">✅ Correction attendue :</span>
+        <code class="inline">mois[3][1]</code> (qui renvoie <code class="inline">31</code>).
+      </div>
+    </section>
+
+    <!-- Question 3.b -->
+    <section class="card">
+      <div class="question-header">
+        <h2 class="q-title">Question 3.b</h2>
+        <span class="status-badge status-open" id="badge-q3b">🔓 En cours</span>
+      </div>
+      <p>
+        Le numéro du mois actuel est stocké dans <code class="inline">numero_mois</code>. Écrire le code permettant d'obtenir le nom du mois qu'il sera <code class="inline">x</code> mois plus tard à partir du dictionnaire <code class="inline">mois</code> (ex. <code class="inline">numero_mois = 10</code> et <code class="inline">x = 3</code> → <code class="inline">"janvier"</code>).
+      </p>
+      <textarea id="input-q3b" rows="3" placeholder="Code Python..."></textarea>
+      <div class="actions-row">
+        <span style="font-size:0.82rem; color:var(--text-muted);">Les clés vont de 1 à 12.</span>
+        <button class="btn-validate" id="btn-q3b" onclick="lockQuestion('q3b')">🔒 Valider définitivement</button>
+      </div>
+      <div class="correction-box" id="corr-q3b">
+        <span class="correction-title">✅ Correction attendue :</span>
+        <code class="inline">mois[(numero_mois + x - 1) % 12 + 1][0]</code>
+      </div>
+    </section>
+
+    <!-- Question 4.a -->
+    <section class="card">
+      <div class="question-header">
+        <h2 class="q-title">Question 4.a</h2>
+        <span class="status-badge status-open" id="badge-q4a">🔓 En cours</span>
+      </div>
+      <p>
+        On définit une date comme un tuple <code class="inline">(nom_jour, numero_jour, numero_mois, annee)</code>.<br />
+        Sachant que <code class="inline">date = ("samedi", 21, 10, 1995)</code>, que renvoie <code class="inline">mois[date[2]][1]</code> ?
+      </p>
+      <input type="text" id="input-q4a" placeholder="Valeur renvoyée..." />
+      <div class="actions-row">
+        <span style="font-size:0.82rem; color:var(--text-muted);">Évaluez d'abord <code>date[2]</code>.</span>
+        <button class="btn-validate" id="btn-q4a" onclick="lockQuestion('q4a')">🔒 Valider définitivement</button>
+      </div>
+      <div class="correction-box" id="corr-q4a">
+        <span class="correction-title">✅ Correction attendue :</span>
+        <code class="inline">31</code> (car <code class="inline">date[2]</code> vaut <code class="inline">10</code> et octobre compte 31 jours).
+      </div>
+    </section>
+
+    <!-- Question 4.b -->
+    <section class="card">
+      <div class="question-header">
+        <h2 class="q-title">Question 4.b — Programmation Python</h2>
+        <span class="status-badge status-open" id="badge-q4b">🔓 En cours</span>
+      </div>
+      <p>
+        Écrire une fonction <code class="inline">jour_suivant(date)</code> qui prend en paramètre une date sous forme de tuple et renvoie le tuple désignant la date du lendemain (février = 28 jours).
+      </p>
+      <textarea id="code-q4b">def jour_suivant(date):
+    nom_jour, numero_jour, numero_mois, annee = date
+    # Complétez la fonction ci-dessous
+    
+    return ...</textarea>
+
+      <div class="actions-row">
+        <button class="btn-secondary" id="btn-run-q4b" onclick="runPythonTests()">▶ Tester mon code avec Python</button>
+        <button class="btn-validate" id="btn-q4b" onclick="lockQuestion('q4b')">🔒 Valider définitivement</button>
+      </div>
+
+      <div class="test-console" id="console-q4b">Console Python prête. Cliquez sur « Tester mon code avec Python » pour vérifier les 3 exemples du sujet.</div>
+
+      <div class="correction-box" id="corr-q4b">
+        <span class="correction-title">✅ Proposition de correction :</span>
+        <pre class="code-enonce" style="margin-top:0.5rem;">def jour_suivant(date):
+    nom_jour, numero_jour, numero_mois, annee = date
+    nouveau_nom = jours[(jours.index(nom_jour) + 1) % 7]
+    
+    if numero_jour < mois[numero_mois][1]:
+        return (nouveau_nom, numero_jour + 1, numero_mois, annee)
+    elif numero_mois < 12:
+        return (nouveau_nom, 1, numero_mois + 1, annee)
+    else:
+        return (nouveau_nom, 1, 1, annee + 1)</pre>
+      </div>
+    </section>
+
+    <!-- Remise de la copie -->
+    <section class="card">
+      <strong>Remise de la copie à M. Fauveau</strong>
+      <p style="margin:0.25rem 0 0; font-size:0.88rem; color:var(--text-muted);">
+        Vérifiez que votre nom, votre classe et vos réponses verrouillées sont complets avant l'envoi.
+      </p>
+      <div class="export-buttons">
+        <button class="btn-send" id="btnSendMail" onclick="sendToTeacher()">📨 Envoyer ma copie à M. Fauveau</button>
+        <button class="btn-export" onclick="exportSummary()">📥 Télécharger (.txt)</button>
+        <button class="btn-reset" onclick="resetAll()">Réinitialiser</button>
+      </div>
+      <div class="send-status" id="sendStatus"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    const TEACHER_EMAIL = "guillaume.egraf@gmail.com";
+    const STORAGE_KEY = "nsi_22_nsij1g11_state_v2";
+    const QUESTION_IDS = ["q1a", "q1b", "q2", "q3a", "q3b", "q4a", "q4b"];
+
+    let state = {
+      studentName: "",
+      studentClass: "",
+      answers: {
+        q1a: "", q1b: "", q2_1: "", q2_2: "", q2_3: "", q3a: "", q3b: "", q4a: "",
+        q4b: `def jour_suivant(date):\n    nom_jour, numero_jour, numero_mois, annee = date\n    # Complétez la fonction ci-dessous\n    \n    return ...`
+      },
+      locked: { q1a: false, q1b: false, q2: false, q3a: false, q3b: false, q4a: false, q4b: false },
+      lastTestResult: "Non testé",
+      submitted: false
+    };
+
+    const currentTheme = document.documentElement.getAttribute("data-theme") || "dark";
+    const editor = CodeMirror.fromTextArea(document.getElementById("code-q4b"), {
+      mode: "python",
+      theme: currentTheme === "dark" ? "dracula" : "default",
+      lineNumbers: true,
+      indentUnit: 4,
+      tabSize: 4
+    });
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try { state = { ...state, ...JSON.parse(saved) }; } catch (e) {}
+      }
+      document.getElementById("studentName").value = state.studentName || "";
+      document.getElementById("studentClass").value = state.studentClass || "";
+      document.getElementById("input-q1a").value = state.answers.q1a || "";
+      document.getElementById("input-q1b").value = state.answers.q1b || "";
+      document.getElementById("input-q2-1").value = state.answers.q2_1 || "";
+      document.getElementById("input-q2-2").value = state.answers.q2_2 || "";
+      document.getElementById("input-q2-3").value = state.answers.q2_3 || "";
+      document.getElementById("input-q3a").value = state.answers.q3a || "";
+      document.getElementById("input-q3b").value = state.answers.q3b || "";
+      document.getElementById("input-q4a").value = state.answers.q4a || "";
+      editor.setValue(state.answers.q4b || "");
+
+      QUESTION_IDS.forEach(qid => { if (state.locked[qid]) applyLockUI(qid); });
+      if (state.submitted) {
+        const statusEl = document.getElementById("sendStatus");
+        statusEl.className = "send-status success";
+        statusEl.textContent = "✅ Votre copie a déjà été transmise à M. Fauveau.";
+      }
+      updateProgress();
+    }
+
+    function saveState() {
+      state.studentName = document.getElementById("studentName").value;
+      state.studentClass = document.getElementById("studentClass").value;
+      state.answers.q1a = document.getElementById("input-q1a").value;
+      state.answers.q1b = document.getElementById("input-q1b").value;
+      state.answers.q2_1 = document.getElementById("input-q2-1").value;
+      state.answers.q2_2 = document.getElementById("input-q2-2").value;
+      state.answers.q2_3 = document.getElementById("input-q2-3").value;
+      state.answers.q3a = document.getElementById("input-q3a").value;
+      state.answers.q3b = document.getElementById("input-q3b").value;
+      state.answers.q4a = document.getElementById("input-q4a").value;
+      state.answers.q4b = editor.getValue();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    document.querySelectorAll("input, textarea").forEach(el => el.addEventListener("input", saveState));
+    editor.on("change", saveState);
+
+    function applyLockUI(qid) {
+      const badge = document.getElementById(`badge-${qid}`);
+      const btn = document.getElementById(`btn-${qid}`);
+      const corr = document.getElementById(`corr-${qid}`);
+
+      badge.className = "status-badge status-locked";
+      badge.textContent = "🔒 Verrouillée";
+      btn.disabled = true;
+      btn.textContent = "Réponse enregistrée";
+      corr.classList.add("visible");
+
+      if (qid === "q2") {
+        ["input-q2-1", "input-q2-2", "input-q2-3"].forEach(id => document.getElementById(id).disabled = true);
+      } else if (qid === "q4b") {
+        editor.setOption("readOnly", true);
+      } else {
+        document.getElementById(`input-${qid}`).disabled = true;
+      }
+    }
+
+    function lockQuestion(qid) {
+      saveState();
+      const isEmpty = qid === "q2"
+        ? (!state.answers.q2_1.trim() || !state.answers.q2_2.trim() || !state.answers.q2_3.trim())
+        : !state.answers[qid].trim();
+
+      if (isEmpty) {
+        alert("Veuillez saisir une réponse avant de valider définitivement.");
+        return;
+      }
+      if (!confirm("Attention : cette validation est définitive et bloquera votre réponse.\n\nConfirmer ?")) return;
+
+      state.locked[qid] = true;
+      saveState();
+      applyLockUI(qid);
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const count = QUESTION_IDS.filter(q => state.locked[q]).length;
+      document.getElementById("progressPill").textContent = `${count} / ${QUESTION_IDS.length} validées`;
+    }
+
+    let pyodideInstance = null;
+    async function runPythonTests() {
+      const consoleEl = document.getElementById("console-q4b");
+      const btnRun = document.getElementById("btn-run-q4b");
+      btnRun.disabled = true;
+      consoleEl.textContent = "⏳ Chargement de Python...";
+
+      try {
+        if (!pyodideInstance) pyodideInstance = await loadPyodide();
+        const userCode = editor.getValue();
+        const testScript = `
+jours = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"]
+mois = {
+    1: ("janvier", 31), 2: ("février", 28), 3: ("mars", 31),
+    4: ("avril", 30), 5: ("mai", 31), 6: ("juin", 30),
+    7: ("juillet", 31), 8: ("aout", 31), 9: ("septembre", 30),
+    10: ("octobre", 31), 11: ("novembre", 30), 12: ("décembre", 31)
+}
+${userCode}
+tests = [
+    (("samedi", 21, 10, 1995), ("dimanche", 22, 10, 1995)),
+    (("mardi", 31, 10, 1995), ("mercredi", 1, 11, 1995)),
+    (("dimanche", 31, 12, 2023), ("lundi", 1, 1, 2024))
+]
+logs, passed = [], 0
+for inp, expected in tests:
+    res = jour_suivant(inp)
+    if res == expected:
+        logs.append(f"✅ jour_suivant({inp}) -> {res}")
+        passed += 1
+    else:
+        logs.append(f"❌ jour_suivant({inp}) -> obtenu {res}, attendu {expected}")
+logs.append(f"\\nRésultat : {passed}/3 tests réussis.")
+"\\n".join(logs)
+`;
+        const output = await pyodideInstance.runPythonAsync(testScript);
+        consoleEl.textContent = output;
+        state.lastTestResult = output;
+        saveState();
+      } catch (err) {
+        consoleEl.textContent = "❌ Erreur Python :\n" + err;
+        state.lastTestResult = "Erreur Python";
+        saveState();
+      } finally {
+        btnRun.disabled = false;
+      }
+    }
+
+    function buildReportText() {
+      saveState();
+      const nom = state.studentName.trim() || "Non_renseigné";
+      const classe = state.studentClass.trim() || "Non_renseignée";
+      const lockedCount = QUESTION_IDS.filter(q => state.locked[q]).length;
+      return [
+        "COPIE NSI — EXERCICE BAC 22-NSIJ1G11",
+        `Élève : ${nom} | Classe : ${classe} | Date : ${new Date().toLocaleString("fr-FR")}`,
+        `Progression : ${lockedCount}/${QUESTION_IDS.length} verrouillées`,
+        "----------------------------------------------------------",
+        `[Q1.a] (${state.locked.q1a ? "VERROUILLÉE" : "OUVERTE"}) : ${state.answers.q1a}`,
+        `[Q1.b] (${state.locked.q1b ? "VERROUILLÉE" : "OUVERTE"}) : ${state.answers.q1b}`,
+        `[Q2]   (${state.locked.q2 ? "VERROUILLÉE" : "OUVERTE"}) : (jours.index(${state.answers.q2_1}) + ${state.answers.q2_2}) % ${state.answers.q2_3}`,
+        `[Q3.a] (${state.locked.q3a ? "VERROUILLÉE" : "OUVERTE"}) : ${state.answers.q3a}`,
+        `[Q3.b] (${state.locked.q3b ? "VERROUILLÉE" : "OUVERTE"}) :\n${state.answers.q3b}`,
+        `[Q4.a] (${state.locked.q4a ? "VERROUILLÉE" : "OUVERTE"}) : ${state.answers.q4a}`,
+        `[Q4.b] (${state.locked.q4b ? "VERROUILLÉE" : "OUVERTE"}) :\n${state.answers.q4b}`,
+        "--- Tests unitaires Q4.b ---",
+        state.lastTestResult
+      ].join("\n");
+    }
+
+    async function sendToTeacher() {
+      saveState();
+      const nom = state.studentName.trim();
+      const classe = state.studentClass.trim();
+      const statusEl = document.getElementById("sendStatus");
+      const btnSend = document.getElementById("btnSendMail");
+
+      if (!nom || !classe) {
+        alert("Renseignez votre Nom, Prénom et Classe avant d'envoyer.");
+        document.getElementById("studentName").focus();
+        return;
+      }
+
+      const lockedCount = QUESTION_IDS.filter(q => state.locked[q]).length;
+      if (lockedCount < QUESTION_IDS.length && !confirm(`${lockedCount}/${QUESTION_IDS.length} questions verrouillées. Envoyer quand même ?`)) {
+        return;
+      }
+
+      btnSend.disabled = true;
+      btnSend.textContent = "⏳ Envoi en cours...";
+      statusEl.style.display = "none";
+
+      try {
+        const res = await fetch(`https://formsubmit.co/ajax/${TEACHER_EMAIL}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            _subject: `[NSI - 22-NSIJ1G11] Copie de ${nom} (${classe})`,
+            _template: "box",
+            Eleve: nom,
+            Classe: classe,
+            Progression: `${lockedCount}/${QUESTION_IDS.length}`,
+            Copie: buildReportText()
+          })
+        });
+        const data = await res.json();
+        if (res.ok && (data.success === "true" || data.success === true)) {
+          state.submitted = true;
+          saveState();
+          statusEl.className = "send-status success";
+          statusEl.textContent = `✅ Copie envoyée avec succès à M. Fauveau (${nom} — ${classe}) !`;
+        } else {
+          throw new Error();
+        }
+      } catch {
+        statusEl.className = "send-status error";
+        statusEl.textContent = "❌ Échec de l'envoi automatique. Téléchargez le fichier (.txt) pour le remettre.";
+      } finally {
+        btnSend.disabled = false;
+        btnSend.textContent = "📨 Envoyer ma copie à M. Fauveau";
+      }
+    }
+
+    function exportSummary() {
+      const nom = state.studentName.trim() || "Eleve";
+      const blob = new Blob([buildReportText()], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Copie_NSI_${nom.replace(/\s+/g, "_")}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function resetAll() {
+      if (confirm("Effacer toutes les réponses et déverrouiller l'exercice ?")) {
+        localStorage.removeItem(STORAGE_KEY);
+        location.reload();
+      }
+    }
+
+    loadState();
+  </script>
+</body>
+</html>
