@@ -8,13 +8,19 @@ const activeEditors = {};
 async function initPython() {
     const statusEl = document.getElementById("pyodide-status");
     try {
-        pyodideInstance = await loadPyodide();
+        if (!pyodideInstance) {
+            pyodideInstance = await loadPyodide();
+        }
         isPyodideReady = true;
-        statusEl.textContent = "✓ Python prêt";
-        statusEl.className = "status-ready";
+        if (statusEl) {
+            statusEl.textContent = "✓ Python prêt";
+            statusEl.className = "status-ready";
+        }
         document.querySelectorAll(".btn-run").forEach(btn => btn.disabled = false);
     } catch (err) {
-        statusEl.textContent = "✗ Erreur Python";
+        if (statusEl) {
+            statusEl.textContent = "✗ Erreur Python";
+        }
         console.error(err);
     }
 }

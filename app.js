@@ -3277,6 +3277,343 @@ def est_connexe(adj: dict[str, list[str]]) -> bool:
     return len(visites) == len(adj)`
             }
         ]
+    },
+    {
+        id: "seance-9",
+        tag: "Séance 9 • Bases de Données",
+        title: "Le Modèle Relationnel",
+        shortDesc: "Vocabulaire formel (relation, attribut, domaine, tuple, degré, cardinalité), clés primaire/étrangère, 3 contraintes d'intégrité, anomalies de redondance, passage MCD → schéma et QCM.",
+        summary: `
+            <div class="lesson-module">
+                <div class="lesson-module-header">
+                    <span class="module-num">Module 1</span>
+                    <h3>Contexte & Limites des Structures Plates</h3>
+                </div>
+                <p>Dans les programmes informatiques basiques, les données sont souvent modélisées via des structures plates ou hiérarchiques (ex. dictionnaires Python imbriqués, fichiers CSV uniques). Cette approche montre vite des limites critiques : une hiérarchie arbitraire privilégie un chemin d'accès au détriment des autres (ex. retrouver les villages d'un joueur est immédiat, mais agréger la population par alliance impose un parcours séquentiel lourd).</p>
+                <p>En <strong>1970</strong>, <strong>Edgar F. Codd</strong> (chercheur chez IBM) introduit le <strong>modèle relationnel</strong> pour séparer la structure logique des données de leur stockage physique, éliminer les redondances et garantir l'intégrité via le langage standardisé <strong>SQL</strong>.</p>
+                <div class="course-grid">
+                    <div class="concept-card">
+                        <h4>Principe d'Atomicité (1NF)</h4>
+                        <p>Chaque cellule contient une <strong>seule valeur scalaire indivisible</strong>. Il est formellement interdit de stocker des listes, ensembles ou tuples dans une case.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h4>Absence d'Ordre & Unicité</h4>
+                        <p>L'ordre des lignes et des colonnes n'a aucune importance conceptuelle. Chaque tuple est <strong>unique</strong> : aucun doublon strict n'est admis.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lesson-module">
+                <div class="lesson-module-header">
+                    <span class="module-num">Module 2</span>
+                    <h3>Le Vocabulaire Fondamental du Modèle Relationnel</h3>
+                </div>
+                <p>Le modèle relationnel transpose la rigueur de la théorie des ensembles et de la logique des prédicats. Au Baccalauréat, la maîtrise exacte de ces termes et de leurs équivalences est indispensable :</p>
+                <table class="course-table">
+                    <thead>
+                        <tr>
+                            <th>Concept Relationnel</th>
+                            <th>Sens Mathématique</th>
+                            <th>Équivalent Tableur</th>
+                            <th>Définition & Propriétés essentielles</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Relation</strong></td>
+                            <td>Ensemble fini de $n$-uplets</td>
+                            <td>Table</td>
+                            <td>Regroupe des enregistrements partageant strictement le même schéma. Pas d'ordre des lignes.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Attribut</strong></td>
+                            <td>Nom d'une coordonnée</td>
+                            <td>Colonne (Entête)</td>
+                            <td>Nom désignant une propriété d'un enregistrement. Possède un domaine bien défini.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Domaine</strong></td>
+                            <td>Ensemble de définition</td>
+                            <td>Type de donnée</td>
+                            <td>Ensemble des valeurs possibles et admissibles pour un attribut (ex. Entier, Chaîne, Date, Réel).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tuple (ou $n$-uplet)</strong></td>
+                            <td>Élément d'un produit cartésien</td>
+                            <td>Ligne / Enregistrement</td>
+                            <td>Instance unique d'un objet. Chaque ligne est distincte (pas de doublons exacts).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Schéma de relation</strong></td>
+                            <td>Signature de la relation</td>
+                            <td>Structure de la table</td>
+                            <td>Définit le nom de la table et la liste ordonnée des attributs typés : $S = ((A_1, D_1), \dots, (A_n, D_n))$.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Schéma relationnel</strong></td>
+                            <td>Ensemble des schémas</td>
+                            <td>Base de données</td>
+                            <td>Ensemble exhaustif des schémas de toutes les relations composant la base de données.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cardinalité ($\#R$)</strong></td>
+                            <td>Cardinal mathématique</td>
+                            <td>Nombre de lignes</td>
+                            <td>Nombre total de $n$-uplets (enregistrements) actuellement présents dans la relation $R$.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Degré</strong></td>
+                            <td>Dimension de l'espace</td>
+                            <td>Nombre de colonnes</td>
+                            <td>Nombre d'attributs définissant le schéma d'une relation.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="lesson-module">
+                <div class="lesson-module-header">
+                    <span class="module-num">Module 3</span>
+                    <h3>Les Clés dans le Modèle Relationnel</h3>
+                </div>
+                <p>Les clés sont les mécanismes fondamentaux permettant d'identifier les enregistrements et de relier les relations entre elles sans ambiguïté.</p>
+                <div class="two-col-grid">
+                    <div class="concept-card">
+                        <h4>Clé Primaire (Primary Key - PK)</h4>
+                        <p>Attribut (ou groupe d'attributs) permettant d'identifier de façon <strong>unique et certaine</strong> chaque tuple de la relation.</p>
+                        <p>• <strong>Non nulle :</strong> la valeur ne peut jamais valoir <code>NULL</code>.</p>
+                        <p>• <strong>Unique :</strong> deux lignes ne peuvent avoir la même clé.</p>
+                        <p>• <strong>Clé composite :</strong> combinaison de plusieurs attributs nécessaire pour assurer l'unicité (ex. <code>(id_eleve, devoir)</code>).</p>
+                        <p>• <strong>Clé artificielle :</strong> identifiant technique entier auto-incrémenté, toujours préférable à un identifiant naturel fragile (ex. nom/prénom).</p>
+                    </div>
+                    <div class="concept-card">
+                        <h4>Clé Étrangère (Foreign Key - FK)</h4>
+                        <p>Attribut d'une relation dont les valeurs référencent la clé primaire d'une autre relation (ou de la même relation).</p>
+                        <p>• Elle établit un <strong>lien logique</strong> entre deux tables.</p>
+                        <p>• Elle empêche la duplication inutile d'informations.</p>
+                        <p>• Elle peut recevoir la valeur <code>NULL</code> uniquement si la règle métier l'autorise explicitement.</p>
+                        <p>• C'est le fondement du caractère relationnel des bases de données.</p>
+                    </div>
+                </div>
+                <div class="callout-info">
+                    <strong>Convention de notation pour le Baccalauréat NSI :</strong><br>
+                    On <u>souligne</u> les attributs constituant la clé primaire et on préfixe d'un <code>#</code> (ou flèche <code>→</code>) les clés étrangères :<br>
+                    <code>Clients(<u>idClient</u>, nom, prenom, ville)</code><br>
+                    <code>Commandes(<u>idCommande</u>, dateCommande, montant, #idClient → Clients.idClient)</code>
+                </div>
+            </div>
+
+            <div class="lesson-module">
+                <div class="lesson-module-header">
+                    <span class="module-num">Module 4</span>
+                    <h3>Les Trois Contraintes d'Intégrité Majeures</h3>
+                </div>
+                <p>Une base de données doit refléter fidèlement le monde réel sans incohérence. Le SGBD surveille et garantit le respect de trois contraintes d'intégrité fondamentales :</p>
+                <table class="course-table">
+                    <thead>
+                        <tr>
+                            <th>Contrainte d'Intégrité</th>
+                            <th>Définition Formelle</th>
+                            <th>Exemple d'Application & Conséquence</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. Contrainte de Domaine</strong></td>
+                            <td>Chaque valeur prise par un attribut doit impérativement appartenir à l'ensemble des valeurs admissibles définies par son domaine (type, format, intervalle).</td>
+                            <td>• Un champ <code>prix</code> doit être positif (<code>prix >= 0</code>).<br>• Un code postal doit être une chaîne de caractères (pour conserver les zéros initiaux comme <code>'06000'</code>) et non un entier.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. Contrainte d'Entité (ou de Relation)</strong></td>
+                            <td>Toute relation doit posséder une clé primaire clairement définie. Cette clé primaire doit être unique et strictement non nulle (<code>NOT NULL</code>).</td>
+                            <td>• Impossible d'insérer un client sans lui attribuer un identifiant unique.<br>• Deux clients ne peuvent partager le même <code>idClient</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. Contrainte Référentielle</strong></td>
+                            <td>Toute valeur d'une clé étrangère dans une relation fille doit correspondre à une valeur de clé primaire existante dans la relation parente (ou être <code>NULL</code> si permis).</td>
+                            <td>• Impossible d'insérer une commande associée à un <code>idClient = 99</code> s'il n'existe pas dans la table <code>Clients</code>.<br>• Règle de suppression : on ne peut supprimer un client s'il possède encore des commandes associées.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="lesson-module">
+                <div class="lesson-module-header">
+                    <span class="module-num">Module 5</span>
+                    <h3>Pourquoi Éviter la Redondance ? Les 3 Anomalies Classiques</h3>
+                </div>
+                <p>Si l'on regroupe maladroitement plusieurs concepts dans une même table (ex. stocker le nom et l'adresse du fournisseur directement dans la table des produits), la répétition des données provoque de graves anomalies :</p>
+                <div class="course-grid">
+                    <div class="concept-card">
+                        <h4>Anomalie d'Insertion</h4>
+                        <p>Impossible d'ajouter un nouveau fournisseur dans la base tant qu'il ne fournit aucun produit, sauf à insérer un produit fictif avec des valeurs <code>NULL</code>.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h4>Anomalie de Suppression</h4>
+                        <p>Si l'entreprise cesse de commercialiser l'unique produit d'un fournisseur et supprime la ligne, les coordonnées du fournisseur sont définitivement perdues !</p>
+                    </div>
+                    <div class="concept-card">
+                        <h4>Anomalie de Mise à Jour</h4>
+                        <p>Si l'adresse d'un fournisseur change, il faut la modifier dans toutes les lignes des produits qu'il fournit. Un oubli rend la base incohérente.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h4>Gaspillage de Mémoire</h4>
+                        <p>Répéter des chaînes de caractères (adresses, noms) alourdit considérablement le stockage physique et ralentit les index et requêtes.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lesson-module">
+                <div class="lesson-module-header">
+                    <span class="module-num">Module 6</span>
+                    <h3>Méthodologie : Passage du MCD au Schéma Relationnel</h3>
+                </div>
+                <p>La conception d'une base de données commence par un Modèle Conceptuel des Données (MCD). Des règles de transformation strictes permettent d'obtenir le schéma relationnel conforme :</p>
+                <table class="course-table">
+                    <thead>
+                        <tr>
+                            <th>Cas / Type de Lien</th>
+                            <th>Règle de Transformation</th>
+                            <th>Exemple Concret (Schéma résultant)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. Entité simple</strong></td>
+                            <td>Chaque entité devient une relation (table). L'identifiant de l'entité devient la clé primaire de la table.</td>
+                            <td>Entité Élève(id_eleve, nom, prenom) $\rightarrow$<br><code>Eleves(<u>id_eleve</u>, nom, prenom)</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. Association 1-N (Fonctionnelle)</strong></td>
+                            <td>L'association disparaît. On place une clé étrangère dans la table située du côté de la cardinalité multiple (côté <strong>N</strong>), pointant vers la clé primaire du côté <strong>1</strong>.</td>
+                            <td>Un professeur donne N cours, un cours est dispensé par 1 prof :<br><code>Professeurs(<u>idProf</u>, nomProf, specialite)</code><br><code>Cours(<u>idCours</u>, nomCours, salle, #idProf)</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. Association N-N (Non fonctionnelle)</strong></td>
+                            <td>L'association devient une <strong>table intermédiaire (associative)</strong>. Sa clé primaire est composite, formée par la réunion des clés primaires des deux tables (qui sont aussi des clés étrangères).</td>
+                            <td>Des élèves suivent plusieurs matières, une matière est suivie par plusieurs élèves :<br><code>Eleves(<u>id_e</u>, nom)</code><br><code>Matieres(<u>id_m</u>, nom_matiere)</code><br><code>Suit(<u>#id_e, #id_m</u>)</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>4. Association 1-1 (Bi-univoque)</strong></td>
+                            <td>On intègre la clé primaire de l'une des tables comme clé étrangère dans l'autre (privilégier la table ayant la contrainte de présence la plus forte).</td>
+                            <td>Un citoyen possède au plus 1 passeport :<br><code>Citoyens(<u>id_citoyen</u>, nom, prenom)</code><br><code>Passeports(<u>num_passeport</u>, date_exp, #id_citoyen)</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="lesson-module">
+                <div class="lesson-module-header">
+                    <span class="module-num">Module 7</span>
+                    <h3>Fiche Mémo Bac, Traduction SQL DDL & Réflexes Épreuve Écrite</h3>
+                </div>
+                <div class="callout-warning">
+                    <strong>PIÈGE N°1 : Le choix du type pour les Codes Postaux et Téléphones</strong><br>
+                    Question type Bac : <em>« Peut-on typer l'attribut Code_Postal en entier (INT) ? »</em> Réponse attendue : <strong>NON !</strong><br>
+                    1. <strong>Conservation des zéros initiaux :</strong> <code>'06000'</code> (Nice) deviendrait l'entier <code>6000</code>.<br>
+                    2. <strong>Absence de sens arithmétique :</strong> on n'effectue jamais d'addition ni de moyenne sur des codes postaux.<br>
+                    3. <strong>Formats alphanumériques :</strong> certains codes intègrent des lettres (Royaume-Uni, etc.). Choisir impérativement <code>TEXT</code> / <code>VARCHAR</code>.
+                </div>
+                <div class="two-col-grid">
+                    <div class="concept-card">
+                        <h4>Script SQL DDL classique</h4>
+                        <pre class="code-block">CREATE TABLE Clients (
+    idClient INT PRIMARY KEY,
+    nom TEXT NOT NULL,
+    code_postal VARCHAR(10)
+);
+
+CREATE TABLE Commandes (
+    idCommande INT PRIMARY KEY,
+    dateCommande DATE,
+    idClient INT,
+    FOREIGN KEY (idClient)
+        REFERENCES Clients(idClient)
+);</pre>
+                    </div>
+                    <div class="callout-success" style="margin: 0;">
+                        <strong>Checklist Candidat Bac NSI :</strong>
+                        <ul class="checklist-list">
+                            <li><u>Souligner</u> toutes les clés primaires sur les schémas.</li>
+                            <li>Indiquer la cible des clés étrangères (<code>#FK → Table.PK</code>).</li>
+                            <li>Code postal / Téléphone : toujours <code>VARCHAR</code> / <code>TEXT</code> !</li>
+                            <li>Lien 1-N : clé étrangère placée du côté <strong>N</strong>.</li>
+                            <li>Association N-N : clé primaire composite réunissant les deux clés étrangères (<code>#id_cmd, #id_prod</code>).</li>
+                            <li>Contrôler les contraintes d'intégrité lors d'un <code>INSERT</code> / <code>DELETE</code>.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        `,
+        qcm: [
+            {
+                question: "1. Dans le vocabulaire du modèle relationnel, que désignent respectivement la <strong>cardinalité</strong> et le <strong>degré</strong> d'une relation ?",
+                options: [
+                    "Le nombre de colonnes et le nombre de lignes",
+                    "Le nombre de tuples (lignes) et le nombre d'attributs (colonnes)",
+                    "Le nombre de clés primaires et le nombre de clés étrangères",
+                    "La taille en octets de la table et son nombre d'index"
+                ],
+                answer: 1,
+                explanation: "La cardinalité (#R) correspond au cardinal mathématique de l'ensemble (nombre de n-uplets/lignes) et le degré correspond à la dimension (nombre d'attributs/colonnes)."
+            },
+            {
+                question: "2. Quelle affirmation concernant une <strong>clé primaire</strong> est rigoureusement exacte ?",
+                options: [
+                    "Elle peut contenir la valeur NULL si l'enregistrement est incomplet",
+                    "Deux lignes différentes peuvent partager la même clé primaire",
+                    "Elle identifie de manière unique chaque tuple et ne peut jamais valoir NULL (contrainte d'entité)",
+                    "Elle doit obligatoirement être composée d'un seul attribut"
+                ],
+                answer: 2,
+                explanation: "Selon la contrainte d'entité, toute clé primaire (simple ou composite) est unique et strictement non nulle (NOT NULL)."
+            },
+            {
+                question: "3. Pourquoi est-il fortement déconseillé de typer un attribut <code>code_postal</code> en entier (<code>INT</code>) dans une base de données ?",
+                options: [
+                    "Parce que le type INT est limité aux nombres inférieurs à 32 767",
+                    "Parce que les zéros initiaux (ex. '06000') seraient perdus et que certains codes postaux contiennent des lettres",
+                    "Parce qu'une clé primaire ne peut pas être de type INT",
+                    "Parce que SQL interdit les comparaisons sur les entiers"
+                ],
+                answer: 1,
+                explanation: "L'entier 06000 serait stocké comme 6000, on ne fait aucun calcul arithmétique dessus, et certains pays utilisent des codes alphanumériques : il faut utiliser VARCHAR ou TEXT."
+            },
+            {
+                question: "4. Lors du passage d'un MCD au schéma relationnel, comment traduit-on une association de type <strong>1-N</strong> (ex. un professeur dispense plusieurs cours, chaque cours est assuré par un seul professeur) ?",
+                options: [
+                    "On crée une troisième table associative contenant les deux clés primaires",
+                    "On place la clé étrangère <code>#idProf</code> dans la table <code>Cours</code> (du côté N)",
+                    "On place la clé étrangère <code>#idCours</code> dans la table <code>Professeurs</code> (du côté 1)",
+                    "On fusionne les deux entités en une seule table"
+                ],
+                answer: 1,
+                explanation: "Pour un lien fonctionnel 1-N, l'association disparaît et la clé étrangère est toujours placée dans la table située du côté multiple (côté N)."
+            },
+            {
+                question: "5. Comment traduit-on une association de type <strong>N-N</strong> (ex. des élèves suivent plusieurs matières et chaque matière est suivie par plusieurs élèves) ?",
+                options: [
+                    "En stockant une liste d'identifiants de matières dans la colonne <code>matieres</code> de la table <code>Eleves</code>",
+                    "En créant une table associative intermédiaire dont la clé primaire composite réunit les deux clés étrangères <code>(#id_e, #id_m)</code>",
+                    "En ajoutant une clé étrangère dans chacune des deux tables",
+                    "En utilisant uniquement une contrainte de domaine"
+                ],
+                answer: 1,
+                explanation: "Le principe d'atomicité (1NF) interdit les listes dans une cellule : un lien N-N impose une table associative intermédiaire avec une clé primaire composite."
+            },
+            {
+                question: "6. Quelle contrainte d'intégrité empêche de supprimer un client de la table <code>Clients</code> s'il existe encore des lignes référençant son <code>idClient</code> dans la table <code>Commandes</code> ?",
+                options: [
+                    "La contrainte de domaine",
+                    "La contrainte d'entité",
+                    "La contrainte référentielle",
+                    "La contrainte d'atomicité"
+                ],
+                answer: 2,
+                explanation: "La contrainte référentielle garantit que toute clé étrangère non nulle pointe vers une clé primaire existante dans la table parente : supprimer le client créerait des commandes orphelines."
+            }
+        ],
+        exercises: []
     }
 ];
 

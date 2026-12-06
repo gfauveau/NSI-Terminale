@@ -25,8 +25,8 @@
             padding: 1.4rem;
             margin-bottom: 1.35rem;
         }
-        body.light-mode .exo-card,
-        [data-theme="light"] .exo-card {
+        body.light-theme .exo-card,
+        body.light-theme .exo-card {
             background: rgba(255, 255, 255, 0.88);
             border-color: rgba(15, 23, 42, 0.14);
         }
@@ -59,8 +59,8 @@
             font-size: 0.95rem;
             box-sizing: border-box;
         }
-        body.light-mode .exo-input, body.light-mode .exo-textarea,
-        [data-theme="light"] .exo-input, [data-theme="light"] .exo-textarea {
+        body.light-theme .exo-input, body.light-theme .exo-textarea,
+        body.light-theme .exo-input, body.light-theme .exo-textarea {
             background: #ffffff;
             color: #0f172a;
             border-color: rgba(15, 23, 42, 0.2);
@@ -163,8 +163,8 @@
             font-weight: 700;
             cursor: pointer;
         }
-        body.light-mode .exo-btn-run,
-        [data-theme="light"] .exo-btn-run {
+        body.light-theme .exo-btn-run,
+        body.light-theme .exo-btn-run {
             color: #6d28d9;
         }
         .exo-correction {
@@ -483,7 +483,7 @@ mois = {
     </main>
 
     <!-- On charge app.js pour conserver le thème et le Pomodoro de ton portail -->
-    <script src="app.js"></script>
+    <script src="python-ide.js"></script>
     <script>
         const TEACHER_EMAIL = "guillaume.egraf@gmail.com";
         const STORAGE_KEY = "nsi_22_nsij1g11_state_v2";
@@ -501,7 +501,7 @@ mois = {
             submitted: false
         };
 
-        const isLight = document.body.classList.contains("light-mode") || localStorage.getItem("theme") === "light";
+        const isLight = document.body.classList.contains("light-theme") || localStorage.getItem("nsi-theme") === "light";
         const editor = CodeMirror.fromTextArea(document.getElementById("code-q4b"), {
             mode: "python",
             theme: isLight ? "eclipse" : "dracula",
@@ -515,7 +515,7 @@ mois = {
         if (themeBtn) {
             themeBtn.addEventListener("click", () => {
                 setTimeout(() => {
-                    const lightNow = document.body.classList.contains("light-mode") || document.documentElement.getAttribute("data-theme") === "light";
+                    const lightNow = document.body.classList.contains("light-theme");
                     editor.setOption("theme", lightNow ? "eclipse" : "dracula");
                 }, 30);
             });
@@ -608,7 +608,7 @@ mois = {
             document.getElementById("exo-progress-pill").textContent = `${count} / ${QUESTION_IDS.length} validées`;
         }
 
-        let pyodideInstance = null;
+        // pyodideInstance est déjà déclaré globalement dans python-ide.js
         async function runPythonTests() {
             const consoleEl = document.getElementById("console-q4b");
             const btnRun = document.getElementById("btn-run-q4b");
