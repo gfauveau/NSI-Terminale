@@ -522,8 +522,8 @@
         .train-sol-btn:hover {
             background: rgba(56, 189, 248, 0.24);
         }
-        .train-solution.hidden { display: none; }
-        .train-solution:not(.hidden) { display: block; }
+        .exo-correction.train-solution { display: none; }
+        .exo-correction.train-solution.visible { display: block; }
         .train-sol-pre { margin: 0.65rem 0; }
         .train-note {
             font-size: 0.84rem;
@@ -1733,14 +1733,8 @@ logs.append(f"\\nRésultat : {passed}/3 tests réussis.")
         function toggleSolution(id, btn) {
             const panel = document.getElementById(id);
             if (!panel) return;
-            const isHidden = panel.classList.contains("hidden");
-            if (isHidden) {
-                panel.classList.remove("hidden");
-                btn.textContent = "Masquer le corrigé";
-            } else {
-                panel.classList.add("hidden");
-                btn.textContent = "Afficher le corrigé";
-            }
+            const isVisible = panel.classList.toggle("visible");
+            btn.textContent = isVisible ? "Masquer le corrigé" : "Afficher le corrigé";
         }
 
         // Déplier / Replier tous les corrigés
@@ -1750,8 +1744,7 @@ logs.append(f"\\nRésultat : {passed}/3 tests réussis.")
             const panels = document.querySelectorAll("#view-entrainement-structures .train-solution");
             const buttons = document.querySelectorAll('#view-entrainement-structures button[onclick^="toggleSolution"]');
             panels.forEach(p => {
-                if (allExpanded) p.classList.remove("hidden");
-                else p.classList.add("hidden");
+                p.classList.toggle("visible", allExpanded);
             });
             buttons.forEach(b => {
                 b.textContent = allExpanded ? "Masquer le corrigé" : "Afficher le corrigé";
