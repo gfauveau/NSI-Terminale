@@ -1913,7 +1913,8 @@ assert racine.taille_totale() == 62920, f"racine.taille_totale() : attendu 62920
 print("✅ Test 1 : Dossier vide -> 0 ko")
 print("✅ Test 2 : Sous-dossier Live_1965 -> 38000 ko")
 print("✅ Test 3 : Arborescence complète racine -> 62920 ko")
-print("\n🎉 Bravo ! Tous les tests de taille_totale() sont validés.")
+print()
+print("🎉 Bravo ! Tous les tests de taille_totale() sont validés.")
 `
             },
             "1-3": {
@@ -1960,7 +1961,8 @@ assert racine.rechercher_par_extension("wav") == []
 print("✅ Test 1 : Recherche '.flac' ->", res_flac)
 print("✅ Test 2 : Recherche '.mp3' -> ['autumn_leaves']")
 print("✅ Test 3 : Extension absente '.wav' -> []")
-print("\n🎉 Bravo ! rechercher_par_extension() fonctionne parfaitement.")
+print()
+print("🎉 Bravo ! rechercher_par_extension() fonctionne parfaitement.")
 `
             },
             "2-2": {
@@ -1987,7 +1989,8 @@ assert tournoi_asym.nombre_tours() == 3, f"Arbre à 3 niveaux : attendu 3, obten
 print("✅ Test 1 : Match premier tour (feuille) -> hauteur 1")
 print("✅ Test 2 : Finale avec demi-finales -> hauteur 2")
 print("✅ Test 3 : Tableau à 3 tours -> hauteur 3")
-print("\n🎉 Bravo ! nombre_tours() est validée.")
+print()
+print("🎉 Bravo ! nombre_tours() est validée.")
 `
             },
             "2-3": {
@@ -2019,7 +2022,8 @@ print("✅ Test 1 : Vainqueur du tournoi ('Kira') -> 3 victoires")
 print("✅ Test 2 : Finaliste ('Soren') -> 2 victoires")
 print("✅ Test 3 : Quart-de-finaliste ('Maya') -> 1 victoire")
 print("✅ Test 4 : Joueur absent -> 0 victoire")
-print("\n🎉 Bravo ! victoires_joueur() est validée.")
+print()
+print("🎉 Bravo ! victoires_joueur() est validée.")
 `
             },
             "3-2": {
@@ -2061,7 +2065,8 @@ for p, s in [("Lina", 1450), ("Tarek", 1200), ("Noa", 1720), ("Jade", 1310), ("M
 assert abr.meilleur_joueur() == "Noa", f"Attendu 'Noa', obtenu {abr.meilleur_joueur()}"
 print("✅ Test 1 : Classement vide -> None")
 print("✅ Test 2 : Classement avec 5 joueurs -> 'Noa' (1720 pts)")
-print("\n🎉 Bravo ! meilleur_joueur() est validée.")
+print()
+print("🎉 Bravo ! meilleur_joueur() est validée.")
 `
             },
             "3-3": {
@@ -2114,7 +2119,8 @@ assert r3 == [], f"Seuil 2000 : attendu [], obtenu {r3}"
 print("✅ Test 1 : Seuil 1450 ->", r1)
 print("✅ Test 2 : Seuil 1300 ->", r2)
 print("✅ Test 3 : Seuil 2000 -> []")
-print("\n🎉 Bravo ! _filtrer_rec() est validée.")
+print()
+print("🎉 Bravo ! _filtrer_rec() est validée.")
 `
             },
             "4-1": {
@@ -2149,7 +2155,8 @@ assert res == ["Chloé", "David"], f"Attendu ['Chloé', 'David'], obtenu {res}"
 assert c.recommandations_communes("Alice", "Félix") == []
 print("✅ Test 1 : Recommandations communes Alice & Emma ->", res)
 print("✅ Test 2 : Aucune recommandation commune -> []")
-print("\n🎉 Bravo ! recommandations_communes() est validée.")
+print()
+print("🎉 Bravo ! recommandations_communes() est validée.")
 `
             },
             "4-2": {
@@ -2183,7 +2190,8 @@ for u, v in [("Alice", "Chloé"), ("Bob", "Chloé"), ("David", "Chloé"), ("Alic
 assert c.plus_recommande() == "Chloé", f"Attendu 'Chloé' (degré entrant 3), obtenu {c.plus_recommande()}"
 print("✅ Test 1 : Communauté vide -> None")
 print("✅ Test 2 : Membre le plus recommandé -> 'Chloé' (3 recommandations)")
-print("\n🎉 Bravo ! plus_recommande() est validée.")
+print()
+print("🎉 Bravo ! plus_recommande() est validée.")
 `
             },
             "4-3": {
@@ -2231,7 +2239,8 @@ assert c.distance("David", "Alice") == -1
 print("✅ Test 1 : distance('Alice', 'Alice') -> 0")
 print("✅ Test 2 : Plus court chemin 'Alice' -> 'David' -> 2")
 print("✅ Test 3 : Sommet inaccessible -> -1")
-print("\n🎉 Bravo ! distance() par parcours en largeur est validée.")
+print()
+print("🎉 Bravo ! distance() par parcours en largeur est validée.")
 `
             }
         };
