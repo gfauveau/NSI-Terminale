@@ -814,15 +814,15 @@ mois = {
         </section>
         </div><!-- Fin #view-sujet-bac -->
 
-        <!-- VUE 2 : FICHE D'ENTRAÎNEMENT (STRUCTURES DE DONNÉES & PARADIGMES) -->
+        <!-- VUE 2 : FICHE D'ENTRAÎNEMENT INTERACTIVE (STRUCTURES DE DONNÉES & PARADIGMES) -->
         <div id="view-entrainement-structures" class="hidden">
             <section class="exo-card" style="border-left: 5px solid var(--accent);">
                 <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:1rem;">
                     <div style="max-width: 720px;">
-                        <span class="badge" style="margin-bottom:0.5rem;">Fiche d'exercices autonomes • Python 3</span>
+                        <span class="badge" style="margin-bottom:0.5rem;">Atelier Python Interactif • Exécution & Tests en direct</span>
                         <h2 style="font-size:1.35rem; margin-bottom:0.4rem;">Fiche d'entraînement NSI — Structures de données & Paradigmes</h2>
                         <p style="font-size:0.92rem; color:var(--text-body);">
-                            Quatre situations inédites pour consolider vos réflexes sur la <strong>Programmation Orientée Objet</strong>, la <strong>récursivité</strong>, les <strong>arbres binaires (et ABR)</strong> ainsi que les <strong>graphes</strong>. Rédigez vos réponses au brouillon avant de déplier les corrigés.
+                            Quatre situations inédites à coder et tester directement sur la page (<strong>POO</strong>, <strong>Récursivité</strong>, <strong>Arbres binaires & ABR</strong>, <strong>Graphes</strong>). Chaque question dispose de son éditeur Python avec jeu de tests automatiques et corrigé dépliable.
                         </p>
                     </div>
                     <div class="train-tools-right no-print">
@@ -857,50 +857,46 @@ mois = {
             <!-- Bloc-notes Python repliable -->
             <section id="scratchpad-panel" class="exo-card hidden no-print" style="border-color: rgba(129, 140, 248, 0.45);">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem; gap:0.5rem; flex-wrap:wrap;">
-                    <strong>📝 Brouillon de code Python (sauvegardé automatiquement)</strong>
+                    <strong>📝 Brouillon de code Python libre (sauvegardé automatiquement)</strong>
                     <div style="display:flex; gap:0.5rem;">
                         <button type="button" class="exo-btn-reset" onclick="clearScratchpad()">Effacer</button>
                         <button type="button" class="exo-btn-export" style="padding:0.4rem 0.8rem; font-size:0.82rem;" onclick="toggleScratchpad()">Fermer</button>
                     </div>
                 </div>
-                <textarea id="scratchpad-textarea" class="exo-textarea" rows="7" style="font-family:'Fira Code', Consolas, monospace;" placeholder="# Écrivez ici vos brouillons d'algorithmes, traces d'exécution ou méthodes Python..."></textarea>
+                <textarea id="scratchpad-textarea" class="exo-textarea" rows="6" style="font-family:'Fira Code', Consolas, monospace;" placeholder="# Zone libre pour vos brouillons ou tests rapides..."></textarea>
             </section>
 
-<article class="exo-card train-exercise-card" data-tags="poo recursivite">
-            <!-- En-tête de l'exercice -->
-            <div class="train-exo-header">
-                <div>
-                    <div class="train-tags-row">
-                        <span class="train-badge train-badge-sky">Exercice 1</span>
-                        <span class="train-tag-pill">POO</span>
-                        <span class="train-tag-pill">Récursivité</span>
-                        <span class="train-diff">• Difficulté : ★★☆</span>
+            <!-- ===================================================================== -->
+            <!-- EXERCICE 1 : POO & Récursivité (Arborescence de fichiers)             -->
+            <!-- ===================================================================== -->
+            <article class="exo-card train-exercise-card" data-tags="poo recursivite">
+                <div class="train-exo-header">
+                    <div>
+                        <div class="train-tags-row">
+                            <span class="train-badge train-badge-sky">Exercice 1</span>
+                            <span class="train-tag-pill">POO</span>
+                            <span class="train-tag-pill">Récursivité</span>
+                            <span class="train-diff">• Difficulté : ★★☆</span>
+                        </div>
+                        <h3 class="train-exo-title">Exploration d'une arborescence de fichiers multimédias</h3>
                     </div>
-                    <h3 class="train-exo-title">Exploration d'une arborescence de fichiers multimédias</h3>
+
+                    <label class="train-done-label no-print">
+                        <input type="checkbox" class="train-exo-checkbox" data-exo="1">
+                        <span class="train-done-text">Exercice terminé</span>
+                    </label>
                 </div>
 
-                <label class="train-done-label no-print">
-                    <input type="checkbox" class="train-exo-checkbox" data-exo="1">
-                    <span class="train-done-text">Exercice terminé</span>
-                </label>
-            </div>
+                <div class="train-context">
+                    <p>
+                        Un lecteur audio gère une bibliothèque musicale organisée sous forme de dossiers emboîtés. Un dossier peut contenir à la fois des fichiers individuels (instances de la classe <code>Fichier</code>) et d'autres sous-dossiers (instances de la classe <code>Dossier</code>).
+                    </p>
+                    <p>On donne ci-dessous la définition initiale des deux classes ainsi qu'un exemple d'instanciation (déjà chargés dans l'environnement Python des questions suivantes) :</p>
+                </div>
 
-            <!-- Contexte -->
-            <div class="train-context">
-                <p>
-                    Un lecteur audio gère une bibliothèque musicale organisée sous forme de dossiers emboîtés. Un dossier peut contenir à la fois des fichiers individuels (instances de la classe <code>Fichier</code>) et d'autres sous-dossiers (instances de la classe <code>Dossier</code>).
-                </p>
-                <p>
-                    On donne ci-dessous la définition initiale des deux classes ainsi qu'un exemple d'instanciation :
-                </p>
-            </div>
-
-            <!-- Bloc de code -->
-            <div class="train-code-wrap">
-                <button onclick="copyCode(this)" class="train-copy-btn no-print">
-                    <span>Copier</span>
-                </button>
-                <pre class="exo-code-block train-pre"><code><span class="py-kw">class</span> <span class="py-func">Fichier</span>:
+                <div class="train-code-wrap">
+                    <button type="button" onclick="copyCode(this)" class="train-copy-btn no-print"><span>Copier</span></button>
+                    <pre class="exo-code-block train-pre"><code><span class="py-kw">class</span> <span class="py-func">Fichier</span>:
     <span class="py-kw">def</span> <span class="py-func">__init__</span>(<span class="py-builtin">self</span>, nom, extension, taille_ko):
         <span class="py-builtin">self</span>.nom = nom
         <span class="py-builtin">self</span>.extension = extension   <span class="py-comment"># Exemple : "mp3", "flac", "jpg"</span>
@@ -932,45 +928,50 @@ live.ajouter_fichier(Fichier(<span class="py-str">"so_what"</span>, <span class=
 
 jazz.ajouter_dossier(live)
 racine.ajouter_dossier(jazz)</code></pre>
-            </div>
-
-            <!-- Questions -->
-            <div class="train-questions-list">
-                <!-- Q1 -->
-                <div class="train-q-box">
-                    <p class="train-q-text">
-                        <strong class="train-q-num">1.</strong>
-                        Quelle expression Python permet d'accéder directement à la chaîne de caractères <code>"so_what"</code> à partir de la variable <code>racine</code> ?
-                    </p>
-                    <div class="no-print">
-                        <button onclick="toggleSolution('sol-1-1', this)" class="train-sol-btn">
-                            Afficher le corrigé
-                        </button>
-                    </div>
-                    <div id="sol-1-1" class="exo-correction train-solution">
-                        <p>
-                            On descend successivement dans le premier sous-dossier de <code>racine</code> (<code>jazz</code>), puis dans le premier sous-dossier de <code>jazz</code> (<code>live</code>), et enfin on accède au deuxième fichier (indice 1) :
-                        </p>
-                        <pre class="exo-code-block train-sol-pre">racine.sous_dossiers[<span class="py-num">0</span>].sous_dossiers[<span class="py-num">0</span>].fichiers[<span class="py-num">1</span>].nom</pre>
-                    </div>
                 </div>
 
-                <!-- Q2 -->
-                <div class="train-q-box">
-                    <p class="train-q-text">
-                        <strong class="train-q-num">2.</strong>
-                        Écrire dans la classe <code>Dossier</code> une méthode récursive <code>taille_totale(self)</code> qui renvoie la somme des tailles (en kilo-octets) de tous les fichiers contenus directement dans le dossier ainsi que dans l'ensemble de ses sous-dossiers, quelle que soit leur profondeur.
-                    </p>
-                    <div class="no-print">
-                        <button onclick="toggleSolution('sol-1-2', this)" class="train-sol-btn">
-                            Afficher le corrigé
-                        </button>
-                    </div>
-                    <div id="sol-1-2" class="exo-correction train-solution">
-                        <p>
-                            Le cas de base est implicite : si <code>self.sous_dossiers</code> est vide, la seconde boucle <code>for</code> ne s'exécute pas et la récursion s'arrête naturellement.
+                <div class="train-questions-list">
+                    <!-- Q1.1 : Expression Python interactive -->
+                    <div class="train-q-box">
+                        <p class="train-q-text">
+                            <strong class="train-q-num">1.</strong>
+                            Quelle expression Python permet d'accéder directement à la chaîne de caractères <code>"so_what"</code> à partir de la variable <code>racine</code> ?
                         </p>
-                        <pre class="exo-code-block train-sol-pre"><code><span class="py-kw">def</span> <span class="py-func">taille_totale</span>(<span class="py-builtin">self</span>):
+                        <div class="train-inline-answer no-print">
+                            <input type="text" id="train-input-1-1" class="exo-input" placeholder="Saisissez votre expression Python (ex: racine....)" style="font-family:'Fira Code', Consolas, monospace;">
+                            <div class="mini-ide-buttons" style="margin-top:0.65rem;">
+                                <button type="button" class="btn-run" onclick="checkTrainExpression('1-1')">▶ Tester l'expression</button>
+                                <button type="button" class="btn-corr" onclick="toggleSolution('sol-1-1', this)">Afficher le corrigé</button>
+                            </div>
+                            <div id="train-out-1-1" class="mini-console" style="margin-top:0.65rem;">Saisissez une expression ci-dessus puis cliquez sur « Tester l'expression ».</div>
+                        </div>
+                        <div id="sol-1-1" class="exo-correction train-solution">
+                            <p>On descend successivement dans le premier sous-dossier de <code>racine</code> (<code>jazz</code>), puis dans le premier sous-dossier de <code>jazz</code> (<code>live</code>), et enfin on accède au deuxième fichier (indice 1) :</p>
+                            <pre class="exo-code-block train-sol-pre">racine.sous_dossiers[<span class="py-num">0</span>].sous_dossiers[<span class="py-num">0</span>].fichiers[<span class="py-num">1</span>].nom</pre>
+                        </div>
+                    </div>
+
+                    <!-- Q1.2 : CodeMirror + Pyodide -->
+                    <div class="train-q-box">
+                        <p class="train-q-text">
+                            <strong class="train-q-num">2.</strong>
+                            Écrire la méthode récursive <code>taille_totale(self)</code> de la classe <code>Dossier</code> qui renvoie la somme des tailles (en kilo-octets) de tous les fichiers contenus directement dans le dossier ainsi que dans l'ensemble de ses sous-dossiers, quelle que soit leur profondeur.
+                        </p>
+                        <div class="mini-ide no-print">
+                            <div class="mini-ide-toolbar">
+                                <span class="mini-ide-label">Éditeur Python (Ctrl+Entrée pour exécuter les tests)</span>
+                                <div class="mini-ide-buttons">
+                                    <button type="button" class="btn-run" onclick="runTrainExercise('1-2')">▶ Exécuter & Tester</button>
+                                    <button type="button" class="btn-reset" onclick="resetTrainExercise('1-2')">↺ Réinitialiser</button>
+                                    <button type="button" class="btn-corr" onclick="toggleSolution('sol-1-2', this)">Corrigé</button>
+                                </div>
+                            </div>
+                            <textarea id="train-editor-1-2"></textarea>
+                            <div id="train-out-1-2" class="mini-console">Prêt à exécuter...</div>
+                        </div>
+                        <div id="sol-1-2" class="exo-correction train-solution">
+                            <p>Le cas de base est implicite : si <code>self.sous_dossiers</code> est vide, la seconde boucle <code>for</code> ne s'exécute pas et la récursion s'arrête naturellement.</p>
+                            <pre class="exo-code-block train-sol-pre"><code><span class="py-kw">def</span> <span class="py-func">taille_totale</span>(<span class="py-builtin">self</span>):
     total = <span class="py-num">0</span>
     <span class="py-comment"># Addition des fichiers situés directement dans le dossier courant</span>
     <span class="py-kw">for</span> f <span class="py-kw">in</span> <span class="py-builtin">self</span>.fichiers:
@@ -979,23 +980,30 @@ racine.ajouter_dossier(jazz)</code></pre>
     <span class="py-kw">for</span> sous_dos <span class="py-kw">in</span> <span class="py-builtin">self</span>.sous_dossiers:
         total += sous_dos.taille_totale()
     <span class="py-kw">return</span> total</code></pre>
-                        <p class="train-note">Sur l'exemple <code>racine.taille_totale()</code>, le résultat vaut <code>420 + 24500 + 6800 + 31200 = 62920</code> ko.</p>
+                            <p class="train-note">Sur l'exemple <code>racine.taille_totale()</code>, le résultat vaut <code>420 + 24500 + 6800 + 31200 = 62920</code> ko.</p>
+                        </div>
                     </div>
-                </div>
 
-                <!-- Q3 -->
-                <div class="train-q-box">
-                    <p class="train-q-text">
-                        <strong class="train-q-num">3.</strong>
-                        Écrire dans la classe <code>Dossier</code> une méthode récursive <code>rechercher_par_extension(self, ext)</code> qui prend en paramètre une extension <code>ext</code> (par exemple <code>"flac"</code>) et renvoie la liste des noms (<code>str</code>) de tous les fichiers correspondants présents dans l'arborescence issue de ce dossier.
-                    </p>
-                    <div class="no-print">
-                        <button onclick="toggleSolution('sol-1-3', this)" class="train-sol-btn">
-                            Afficher le corrigé
-                        </button>
-                    </div>
-                    <div id="sol-1-3" class="exo-correction train-solution">
-                        <pre class="exo-code-block train-sol-pre"><code><span class="py-kw">def</span> <span class="py-func">rechercher_par_extension</span>(<span class="py-builtin">self</span>, ext):
+                    <!-- Q1.3 : CodeMirror + Pyodide -->
+                    <div class="train-q-box">
+                        <p class="train-q-text">
+                            <strong class="train-q-num">3.</strong>
+                            Écrire la méthode récursive <code>rechercher_par_extension(self, ext)</code> de la classe <code>Dossier</code> qui prend en paramètre une extension <code>ext</code> (par exemple <code>"flac"</code>) et renvoie la liste des noms (<code>str</code>) de tous les fichiers correspondants présents dans l'arborescence issue de ce dossier.
+                        </p>
+                        <div class="mini-ide no-print">
+                            <div class="mini-ide-toolbar">
+                                <span class="mini-ide-label">Éditeur Python (Ctrl+Entrée pour exécuter les tests)</span>
+                                <div class="mini-ide-buttons">
+                                    <button type="button" class="btn-run" onclick="runTrainExercise('1-3')">▶ Exécuter & Tester</button>
+                                    <button type="button" class="btn-reset" onclick="resetTrainExercise('1-3')">↺ Réinitialiser</button>
+                                    <button type="button" class="btn-corr" onclick="toggleSolution('sol-1-3', this)">Corrigé</button>
+                                </div>
+                            </div>
+                            <textarea id="train-editor-1-3"></textarea>
+                            <div id="train-out-1-3" class="mini-console">Prêt à exécuter...</div>
+                        </div>
+                        <div id="sol-1-3" class="exo-correction train-solution">
+                            <pre class="exo-code-block train-sol-pre"><code><span class="py-kw">def</span> <span class="py-func">rechercher_par_extension</span>(<span class="py-builtin">self</span>, ext):
     resultats = []
     <span class="py-kw">for</span> f <span class="py-kw">in</span> <span class="py-builtin">self</span>.fichiers:
         <span class="py-kw">if</span> f.extension == ext:
@@ -1003,48 +1011,46 @@ racine.ajouter_dossier(jazz)</code></pre>
     <span class="py-kw">for</span> sous_dos <span class="py-kw">in</span> <span class="py-builtin">self</span>.sous_dossiers:
         resultats.extend(sous_dos.rechercher_par_extension(ext))
     <span class="py-kw">return</span> resultats</code></pre>
-                        <p class="train-note">Remarque : <code>resultats.extend(...)</code> (ou <code>resultats = resultats + ...</code>) permet de fusionner la liste renvoyée par l'appel récursif sans créer de listes imbriquées.</p>
+                            <p class="train-note">Remarque : <code>resultats.extend(...)</code> permet de fusionner la liste renvoyée par l'appel récursif sans créer de listes imbriquées.</p>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </article>
+            </article>
 
-<article class="exo-card train-exercise-card" data-tags="arbres recursivite poo">
-            <!-- En-tête de l'exercice -->
-            <div class="train-exo-header">
-                <div>
-                    <div class="train-tags-row">
-                        <span class="train-badge train-badge-indigo">Exercice 2</span>
-                        <span class="train-tag-pill">Arbres Binaires</span>
-                        <span class="train-tag-pill">Récursivité</span>
-                        <span class="train-diff">• Difficulté : ★★☆</span>
+            <!-- ===================================================================== -->
+            <!-- EXERCICE 2 : Arbres Binaires & Récursivité (Tournoi à élimination)    -->
+            <!-- ===================================================================== -->
+            <article class="exo-card train-exercise-card" data-tags="arbres recursivite poo">
+                <div class="train-exo-header">
+                    <div>
+                        <div class="train-tags-row">
+                            <span class="train-badge train-badge-indigo">Exercice 2</span>
+                            <span class="train-tag-pill">Arbres Binaires</span>
+                            <span class="train-tag-pill">Récursivité</span>
+                            <span class="train-diff">• Difficulté : ★★☆</span>
+                        </div>
+                        <h3 class="train-exo-title">Tableau final d'un tournoi d'e-sport</h3>
                     </div>
-                    <h3 class="train-exo-title">Tableau final d'un tournoi d'e-sport</h3>
+
+                    <label class="train-done-label no-print">
+                        <input type="checkbox" class="train-exo-checkbox" data-exo="2">
+                        <span class="train-done-text">Exercice terminé</span>
+                    </label>
                 </div>
 
-                <label class="train-done-label no-print">
-                    <input type="checkbox" class="train-exo-checkbox" data-exo="2">
-                    <span class="train-done-text">Exercice terminé</span>
-                </label>
-            </div>
+                <div class="train-context">
+                    <p>
+                        Les phases finales d'un tournoi à élimination directe sont représentées par un arbre binaire. Chaque nœud de l'arbre correspond à une rencontre (instance de la classe <code>Match</code>) :
+                    </p>
+                    <ul class="train-ul">
+                        <li>L'attribut <code>vainqueur</code> contient le pseudonyme du joueur ayant remporté ce match.</li>
+                        <li>Les attributs <code>gauche</code> et <code>droit</code> référencent les deux rencontres précédentes dont sont issus les deux finalistes de ce match (ou valent <code>None</code> s'il s'agit du premier tour du tournoi, c'est-à-dire d'une feuille).</li>
+                    </ul>
+                </div>
 
-            <!-- Contexte -->
-            <div class="train-context">
-                <p>
-                    Les phases finales d'un tournoi à élimination directe sont représentées par un arbre binaire. Chaque nœud de l'arbre correspond à une rencontre (instance de la classe <code>Match</code>) :
-                </p>
-                <ul class="train-ul">
-                    <li>L'attribut <code>vainqueur</code> contient le pseudonyme du joueur ayant remporté ce match.</li>
-                    <li>Les attributs <code>gauche</code> et <code>droit</code> référencent les deux rencontres précédentes dont sont issus les deux finalistes de ce match (ou valent <code>None</code> s'il s'agit du premier tour du tournoi, c'est-à-dire d'une feuille).</li>
-                </ul>
-            </div>
-
-            <!-- Bloc de code -->
-            <div class="train-code-wrap">
-                <button onclick="copyCode(this)" class="train-copy-btn no-print">
-                    <span>Copier</span>
-                </button>
-                <pre class="exo-code-block train-pre"><code><span class="py-kw">class</span> <span class="py-func">Match</span>:
+                <div class="train-code-wrap">
+                    <button type="button" onclick="copyCode(this)" class="train-copy-btn no-print"><span>Copier</span></button>
+                    <pre class="exo-code-block train-pre"><code><span class="py-kw">class</span> <span class="py-func">Match</span>:
     <span class="py-kw">def</span> <span class="py-func">__init__</span>(<span class="py-builtin">self</span>, vainqueur, gauche=<span class="py-builtin">None</span>, droit=<span class="py-builtin">None</span>):
         <span class="py-builtin">self</span>.vainqueur = vainqueur
         <span class="py-builtin">self</span>.gauche = gauche
@@ -1055,108 +1061,121 @@ racine.ajouter_dossier(jazz)</code></pre>
 demi_1 = Match(<span class="py-str">"Kira"</span>)        <span class="py-comment"># Kira remporte la demi-finale 1</span>
 demi_2 = Match(<span class="py-str">"Soren"</span>)       <span class="py-comment"># Soren remporte la demi-finale 2</span>
 finale = Match(<span class="py-str">"Kira"</span>, demi_1, demi_2)</code></pre>
-            </div>
-
-            <!-- Questions -->
-            <div class="train-questions-list">
-                <!-- Q1 -->
-                <div class="train-q-box">
-                    <p class="train-q-text">
-                        <strong class="train-q-num">1.</strong>
-                        On considère un arbre binaire complet modélisant un tournoi comportant <strong>4 tours</strong> (huitièmes de finale, quarts de finale, demi-finales et finale). Combien de nœuds (matchs) cet arbre contient-il au total ? Justifier brièvement.
-                    </p>
-                    <div class="no-print">
-                        <button onclick="toggleSolution('sol-2-1', this)" class="train-sol-btn">
-                            Afficher le corrigé
-                        </button>
-                    </div>
-                    <div id="sol-2-1" class="exo-correction train-solution">
-                        <p>
-                            Un arbre binaire complet de hauteur $h = 4$ (en comptant la racine au niveau 1) possède :
-                        </p>
-                        <p class="font-mono text-indigo-300">
-                            8 (huitièmes) + 4 (quarts) + 2 (demis) + 1 (finale) = 2⁴ - 1 = 15 matchs.
-                        </p>
-                    </div>
                 </div>
 
-                <!-- Q2 -->
-                <div class="train-q-box">
-                    <p class="train-q-text">
-                        <strong class="train-q-num">2.</strong>
-                        Écrire dans la classe <code>Match</code> une méthode récursive <code>nombre_tours(self)</code> qui calcule la hauteur de l'arbre enraciné en <code>self</code> (avec la convention qu'un match sans sous-arbre gauche ni droit a une hauteur de <code>1</code>).
-                    </p>
-                    <div class="no-print">
-                        <button onclick="toggleSolution('sol-2-2', this)" class="train-sol-btn">
-                            Afficher le corrigé
-                        </button>
+                <div class="train-questions-list">
+                    <!-- Q2.1 : Réponse numérique + justification -->
+                    <div class="train-q-box">
+                        <p class="train-q-text">
+                            <strong class="train-q-num">1.</strong>
+                            On considère un arbre binaire complet modélisant un tournoi comportant <strong>4 tours</strong> (huitièmes de finale, quarts de finale, demi-finales et finale). Combien de nœuds (matchs) cet arbre contient-il au total ? Justifier brièvement.
+                        </p>
+                        <div class="train-inline-answer no-print">
+                            <div style="display:flex; gap:0.65rem; flex-wrap:wrap; align-items:center;">
+                                <input type="number" id="train-input-2-1" class="exo-input" placeholder="Nombre de matchs" style="max-width:210px;">
+                                <input type="text" id="train-justif-2-1" class="exo-input" placeholder="Votre justification (ex: 2^4 - 1 = ...)" style="flex:1; min-width:240px;">
+                            </div>
+                            <div class="mini-ide-buttons" style="margin-top:0.65rem;">
+                                <button type="button" class="btn-run" onclick="checkTrainNumber('2-1', 15)">✓ Vérifier ma réponse</button>
+                                <button type="button" class="btn-corr" onclick="toggleSolution('sol-2-1', this)">Afficher le corrigé</button>
+                            </div>
+                            <div id="train-out-2-1" class="mini-console" style="margin-top:0.65rem;">Indiquez le nombre total de matchs puis cliquez sur « Vérifier ma réponse ».</div>
+                        </div>
+                        <div id="sol-2-1" class="exo-correction train-solution">
+                            <p>Un arbre binaire complet de hauteur $h = 4$ (en comptant la racine au niveau 1) possède :</p>
+                            <p style="font-family:'Fira Code', monospace; color:#818cf8; margin-top:0.35rem;">8 (huitièmes) + 4 (quarts) + 2 (demis) + 1 (finale) = $2^4 - 1 = 15$ matchs.</p>
+                        </div>
                     </div>
-                    <div id="sol-2-2" class="exo-correction train-solution">
-                        <pre class="exo-code-block train-sol-pre"><code><span class="py-kw">def</span> <span class="py-func">nombre_tours</span>(<span class="py-builtin">self</span>):
+
+                    <!-- Q2.2 : CodeMirror + Pyodide -->
+                    <div class="train-q-box">
+                        <p class="train-q-text">
+                            <strong class="train-q-num">2.</strong>
+                            Écrire la méthode récursive <code>nombre_tours(self)</code> de la classe <code>Match</code> qui calcule la hauteur de l'arbre enraciné en <code>self</code> (avec la convention qu'un match sans sous-arbre gauche ni droit a une hauteur de <code>1</code>).
+                        </p>
+                        <div class="mini-ide no-print">
+                            <div class="mini-ide-toolbar">
+                                <span class="mini-ide-label">Éditeur Python (Ctrl+Entrée pour exécuter les tests)</span>
+                                <div class="mini-ide-buttons">
+                                    <button type="button" class="btn-run" onclick="runTrainExercise('2-2')">▶ Exécuter & Tester</button>
+                                    <button type="button" class="btn-reset" onclick="resetTrainExercise('2-2')">↺ Réinitialiser</button>
+                                    <button type="button" class="btn-corr" onclick="toggleSolution('sol-2-2', this)">Corrigé</button>
+                                </div>
+                            </div>
+                            <textarea id="train-editor-2-2"></textarea>
+                            <div id="train-out-2-2" class="mini-console">Prêt à exécuter...</div>
+                        </div>
+                        <div id="sol-2-2" class="exo-correction train-solution">
+                            <pre class="exo-code-block train-sol-pre"><code><span class="py-kw">def</span> <span class="py-func">nombre_tours</span>(<span class="py-builtin">self</span>):
     h_gauche = <span class="py-num">0</span> <span class="py-kw">if</span> <span class="py-builtin">self</span>.gauche <span class="py-kw">is</span> <span class="py-builtin">None</span> <span class="py-kw">else</span> <span class="py-builtin">self</span>.gauche.nombre_tours()
     h_droit = <span class="py-num">0</span> <span class="py-kw">if</span> <span class="py-builtin">self</span>.droit <span class="py-kw">is</span> <span class="py-builtin">None</span> <span class="py-kw">else</span> <span class="py-builtin">self</span>.droit.nombre_tours()
     <span class="py-kw">return</span> <span class="py-num">1</span> + <span class="py-builtin">max</span>(h_gauche, h_droit)</code></pre>
+                        </div>
                     </div>
-                </div>
 
-                <!-- Q3 -->
-                <div class="train-q-box">
-                    <p class="train-q-text">
-                        <strong class="train-q-num">3.</strong>
-                        Écrire dans la classe <code>Match</code> une méthode récursive <code>victoires_joueur(self, pseudo)</code> qui renvoie le nombre total de matchs remportés par <code>pseudo</code> dans le tournoi enraciné en <code>self</code>.
-                    </p>
-                    <div class="no-print">
-                        <button onclick="toggleSolution('sol-2-3', this)" class="train-sol-btn">
-                            Afficher le corrigé
-                        </button>
-                    </div>
-                    <div id="sol-2-3" class="exo-correction train-solution">
-                        <pre class="exo-code-block train-sol-pre"><code><span class="py-kw">def</span> <span class="py-func">victoires_joueur</span>(<span class="py-builtin">self</span>, pseudo):
+                    <!-- Q2.3 : CodeMirror + Pyodide -->
+                    <div class="train-q-box">
+                        <p class="train-q-text">
+                            <strong class="train-q-num">3.</strong>
+                            Écrire la méthode récursive <code>victoires_joueur(self, pseudo)</code> de la classe <code>Match</code> qui renvoie le nombre total de matchs remportés par <code>pseudo</code> dans le tournoi enraciné en <code>self</code>.
+                        </p>
+                        <div class="mini-ide no-print">
+                            <div class="mini-ide-toolbar">
+                                <span class="mini-ide-label">Éditeur Python (Ctrl+Entrée pour exécuter les tests)</span>
+                                <div class="mini-ide-buttons">
+                                    <button type="button" class="btn-run" onclick="runTrainExercise('2-3')">▶ Exécuter & Tester</button>
+                                    <button type="button" class="btn-reset" onclick="resetTrainExercise('2-3')">↺ Réinitialiser</button>
+                                    <button type="button" class="btn-corr" onclick="toggleSolution('sol-2-3', this)">Corrigé</button>
+                                </div>
+                            </div>
+                            <textarea id="train-editor-2-3"></textarea>
+                            <div id="train-out-2-3" class="mini-console">Prêt à exécuter...</div>
+                        </div>
+                        <div id="sol-2-3" class="exo-correction train-solution">
+                            <pre class="exo-code-block train-sol-pre"><code><span class="py-kw">def</span> <span class="py-func">victoires_joueur</span>(<span class="py-builtin">self</span>, pseudo):
     score = <span class="py-num">1</span> <span class="py-kw">if</span> <span class="py-builtin">self</span>.vainqueur == pseudo <span class="py-kw">else</span> <span class="py-num">0</span>
     <span class="py-kw">if</span> <span class="py-builtin">self</span>.gauche <span class="py-kw">is not</span> <span class="py-builtin">None</span>:
         score += <span class="py-builtin">self</span>.gauche.victoires_joueur(pseudo)
     <span class="py-kw">if</span> <span class="py-builtin">self</span>.droit <span class="py-kw">is not</span> <span class="py-builtin">None</span>:
         score += <span class="py-builtin">self</span>.droit.victoires_joueur(pseudo)
     <span class="py-kw">return</span> score</code></pre>
-                        <p class="train-note">Sur l'exemple donné, <code>finale.victoires_joueur("Kira")</code> renvoie <code>2</code> et <code>finale.victoires_joueur("Soren")</code> renvoie <code>1</code>.</p>
+                            <p class="train-note">Sur l'exemple donné, <code>finale.victoires_joueur("Kira")</code> renvoie <code>2</code> et <code>finale.victoires_joueur("Soren")</code> renvoie <code>1</code>.</p>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </article>
+            </article>
 
-<article class="exo-card train-exercise-card" data-tags="arbres recursivite poo">
-            <!-- En-tête de l'exercice -->
-            <div class="train-exo-header">
-                <div>
-                    <div class="train-tags-row">
-                        <span class="train-badge train-badge-emerald">Exercice 3</span>
-                        <span class="train-tag-pill">ABR</span>
-                        <span class="train-tag-pill">Récursivité</span>
-                        <span class="train-tag-pill">POO</span>
-                        <span class="train-diff">• Difficulté : ★★★</span>
+            <!-- ===================================================================== -->
+            <!-- EXERCICE 3 : Arbres Binaires de Recherche (Classement de scores)      -->
+            <!-- ===================================================================== -->
+            <article class="exo-card train-exercise-card" data-tags="arbres recursivite poo">
+                <div class="train-exo-header">
+                    <div>
+                        <div class="train-tags-row">
+                            <span class="train-badge train-badge-emerald">Exercice 3</span>
+                            <span class="train-tag-pill">ABR</span>
+                            <span class="train-tag-pill">Récursivité</span>
+                            <span class="train-tag-pill">POO</span>
+                            <span class="train-diff">• Difficulté : ★★★</span>
+                        </div>
+                        <h3 class="train-exo-title">Indexation d'un classement par Arbre Binaire de Recherche</h3>
                     </div>
-                    <h3 class="train-exo-title">Indexation d'un classement par Arbre Binaire de Recherche</h3>
+
+                    <label class="train-done-label no-print">
+                        <input type="checkbox" class="train-exo-checkbox" data-exo="3">
+                        <span class="train-done-text">Exercice terminé</span>
+                    </label>
                 </div>
 
-                <label class="train-done-label no-print">
-                    <input type="checkbox" class="train-exo-checkbox" data-exo="3">
-                    <span class="train-done-text">Exercice terminé</span>
-                </label>
-            </div>
+                <div class="train-context">
+                    <p>
+                        Pour gérer un classement de joueurs dont les scores sont supposés tous distincts, on utilise un <strong>Arbre Binaire de Recherche (ABR)</strong> ordonné selon l'attribut <code>score</code> : pour tout nœud, tous les scores situés dans son sous-arbre gauche sont strictement inférieurs au sien, et tous les scores situés dans son sous-arbre droit sont strictement supérieurs au sien.
+                    </p>
+                </div>
 
-            <!-- Contexte -->
-            <div class="train-context">
-                <p>
-                    Pour gérer un classement de joueurs dont les scores sont supposés tous distincts, on utilise un <strong>Arbre Binaire de Recherche (ABR)</strong> ordonné selon l'attribut <code>score</code> : pour tout nœud, tous les scores situés dans son sous-arbre gauche sont strictement inférieurs au sien, et tous les scores situés dans son sous-arbre droit sont strictement supérieurs au sien.
-                </p>
-            </div>
-
-            <!-- Bloc de code -->
-            <div class="train-code-wrap">
-                <button onclick="copyCode(this)" class="train-copy-btn no-print">
-                    <span>Copier</span>
-                </button>
-                <pre class="exo-code-block train-pre"><code><span class="py-kw">class</span> <span class="py-func">NoeudScore</span>:
+                <div class="train-code-wrap">
+                    <button type="button" onclick="copyCode(this)" class="train-copy-btn no-print"><span>Copier</span></button>
+                    <pre class="exo-code-block train-pre"><code><span class="py-kw">class</span> <span class="py-func">NoeudScore</span>:
     <span class="py-kw">def</span> <span class="py-func">__init__</span>(<span class="py-builtin">self</span>, pseudo, score):
         <span class="py-builtin">self</span>.pseudo = pseudo
         <span class="py-builtin">self</span>.score = score
@@ -1179,68 +1198,81 @@ finale = Match(<span class="py-str">"Kira"</span>, demi_1, demi_2)</code></pre>
         <span class="py-kw">elif</span> score &gt; noeud.score:
             noeud.droit = <span class="py-builtin">self</span>._inserer_rec(noeud.droit, pseudo, score)
         <span class="py-kw">return</span> noeud</code></pre>
-            </div>
-
-            <!-- Questions -->
-            <div class="train-questions-list">
-                <!-- Q1 -->
-                <div class="train-q-box">
-                    <p class="train-q-text">
-                        <strong class="train-q-num">1.</strong>
-                        On insère successivement dans un <code>ClassementABR</code> initialement vide les couples suivants :
-                        <code>("Lina", 1450)</code>, <code>("Tarek", 1200)</code>, <code>("Noa", 1720)</code>, <code>("Jade", 1310)</code>, <code>("Malo", 1600)</code>.
-                        Dessiner l'ABR obtenu en indiquant le pseudo et le score dans chaque nœud.
-                    </p>
-                    <div class="no-print">
-                        <button onclick="toggleSolution('sol-3-1', this)" class="train-sol-btn">
-                            Afficher le corrigé
-                        </button>
-                    </div>
-                    <div id="sol-3-1" class="exo-correction train-solution">
-                        <pre class="exo-code-block train-sol-pre">          Lina (1450)
-         /           \
-   Tarek (1200)     Noa (1720)
-         \          /
-     Jade (1310)  Malo (1600)</pre>
-                    </div>
                 </div>
 
-                <!-- Q2 -->
-                <div class="train-q-box">
-                    <p class="train-q-text">
-                        <strong class="train-q-num">2.</strong>
-                        Écrire dans la classe <code>ClassementABR</code> une méthode <code>meilleur_joueur(self)</code> qui renvoie le <code>pseudo</code> du joueur ayant obtenu le score maximal (ou <code>None</code> si l'arbre est vide).
-                    </p>
-                    <div class="no-print">
-                        <button onclick="toggleSolution('sol-3-2', this)" class="train-sol-btn">
-                            Afficher le corrigé
-                        </button>
+                <div class="train-questions-list">
+                    <!-- Q3.1 : Schéma ABR brouillon interactif -->
+                    <div class="train-q-box">
+                        <p class="train-q-text">
+                            <strong class="train-q-num">1.</strong>
+                            On insère successivement dans un <code>ClassementABR</code> initialement vide les couples suivants :
+                            <code>("Lina", 1450)</code>, <code>("Tarek", 1200)</code>, <code>("Noa", 1720)</code>, <code>("Jade", 1310)</code>, <code>("Malo", 1600)</code>.
+                            Dessiner (ou décrire niveau par niveau) l'ABR obtenu en indiquant le pseudo et le score dans chaque nœud.
+                        </p>
+                        <div class="train-inline-answer no-print">
+                            <textarea id="train-input-3-1" class="exo-textarea" rows="4" style="font-family:'Fira Code', Consolas, monospace;" placeholder="Racine : ...&#10;Fils gauche : ... | Fils droit : ..."></textarea>
+                            <div class="mini-ide-buttons" style="margin-top:0.65rem;">
+                                <button type="button" class="btn-corr" onclick="toggleSolution('sol-3-1', this)">Afficher le corrigé</button>
+                            </div>
+                        </div>
+                        <div id="sol-3-1" class="exo-correction train-solution">
+                            <pre class="exo-code-block train-sol-pre">          Lina (1450)
+         /              Tarek (1200)     Noa (1720)
+         \          /
+     Jade (1310)  Malo (1600)</pre>
+                        </div>
                     </div>
-                    <div id="sol-3-2" class="exo-correction train-solution">
-                        <p>Dans un ABR, la clé maximale se trouve tout en bas de la branche droite (le nœud le plus à droite) :</p>
-                        <pre class="exo-code-block train-sol-pre"><code><span class="py-kw">def</span> <span class="py-func">meilleur_joueur</span>(<span class="py-builtin">self</span>):
+
+                    <!-- Q3.2 : CodeMirror + Pyodide -->
+                    <div class="train-q-box">
+                        <p class="train-q-text">
+                            <strong class="train-q-num">2.</strong>
+                            Écrire la méthode <code>meilleur_joueur(self)</code> de la classe <code>ClassementABR</code> qui renvoie le <code>pseudo</code> du joueur ayant obtenu le score maximal (ou <code>None</code> si l'arbre est vide).
+                        </p>
+                        <div class="mini-ide no-print">
+                            <div class="mini-ide-toolbar">
+                                <span class="mini-ide-label">Éditeur Python (Ctrl+Entrée pour exécuter les tests)</span>
+                                <div class="mini-ide-buttons">
+                                    <button type="button" class="btn-run" onclick="runTrainExercise('3-2')">▶ Exécuter & Tester</button>
+                                    <button type="button" class="btn-reset" onclick="resetTrainExercise('3-2')">↺ Réinitialiser</button>
+                                    <button type="button" class="btn-corr" onclick="toggleSolution('sol-3-2', this)">Corrigé</button>
+                                </div>
+                            </div>
+                            <textarea id="train-editor-3-2"></textarea>
+                            <div id="train-out-3-2" class="mini-console">Prêt à exécuter...</div>
+                        </div>
+                        <div id="sol-3-2" class="exo-correction train-solution">
+                            <p>Dans un ABR, la clé maximale se trouve tout en bas de la branche droite (le nœud le plus à droite) :</p>
+                            <pre class="exo-code-block train-sol-pre"><code><span class="py-kw">def</span> <span class="py-func">meilleur_joueur</span>(<span class="py-builtin">self</span>):
     <span class="py-kw">if</span> <span class="py-builtin">self</span>.racine <span class="py-kw">is</span> <span class="py-builtin">None</span>:
         <span class="py-kw">return</span> <span class="py-builtin">None</span>
     courant = <span class="py-builtin">self</span>.racine
     <span class="py-kw">while</span> courant.droit <span class="py-kw">is not</span> <span class="py-builtin">None</span>:
         courant = courant.droit
     <span class="py-kw">return</span> courant.pseudo</code></pre>
+                        </div>
                     </div>
-                </div>
 
-                <!-- Q3 -->
-                <div class="train-q-box">
-                    <p class="train-q-text">
-                        <strong class="train-q-num">3.</strong>
-                        On souhaite extraire la liste des pseudonymes des joueurs ayant atteint au moins un score <code>seuil</code>, classés du plus petit score au plus grand score. Écrire la méthode récursive auxiliaire <code>_filtrer_rec(self, noeud, seuil, resultat)</code> en tirant parti de la structure d'ABR pour éviter d'explorer inutilement le sous-arbre gauche lorsque <code>noeud.score &lt; seuil</code>.
-                    </p>
-                    <div class="no-print">
-                        <button onclick="toggleSolution('sol-3-3', this)" class="train-sol-btn">
-                            Afficher le corrigé
-                        </button>
-                    </div>
-                    <div id="sol-3-3" class="exo-correction train-solution">
-                        <pre class="exo-code-block train-sol-pre"><code><span class="py-kw">def</span> <span class="py-func">_filtrer_rec</span>(<span class="py-builtin">self</span>, noeud, seuil, resultat):
+                    <!-- Q3.3 : CodeMirror + Pyodide -->
+                    <div class="train-q-box">
+                        <p class="train-q-text">
+                            <strong class="train-q-num">3.</strong>
+                            On souhaite extraire la liste des pseudonymes des joueurs ayant atteint au moins un score <code>seuil</code>, classés du plus petit score au plus grand score. Écrire la méthode récursive auxiliaire <code>_filtrer_rec(self, noeud, seuil, resultat)</code> en tirant parti de la structure d'ABR pour éviter d'explorer inutilement le sous-arbre gauche lorsque <code>noeud.score &lt; seuil</code>.
+                        </p>
+                        <div class="mini-ide no-print">
+                            <div class="mini-ide-toolbar">
+                                <span class="mini-ide-label">Éditeur Python (Ctrl+Entrée pour exécuter les tests)</span>
+                                <div class="mini-ide-buttons">
+                                    <button type="button" class="btn-run" onclick="runTrainExercise('3-3')">▶ Exécuter & Tester</button>
+                                    <button type="button" class="btn-reset" onclick="resetTrainExercise('3-3')">↺ Réinitialiser</button>
+                                    <button type="button" class="btn-corr" onclick="toggleSolution('sol-3-3', this)">Corrigé</button>
+                                </div>
+                            </div>
+                            <textarea id="train-editor-3-3"></textarea>
+                            <div id="train-out-3-3" class="mini-console">Prêt à exécuter...</div>
+                        </div>
+                        <div id="sol-3-3" class="exo-correction train-solution">
+                            <pre class="exo-code-block train-sol-pre"><code><span class="py-kw">def</span> <span class="py-func">_filtrer_rec</span>(<span class="py-builtin">self</span>, noeud, seuil, resultat):
     <span class="py-kw">if</span> noeud <span class="py-kw">is</span> <span class="py-builtin">None</span>:
         <span class="py-kw">return</span>
     <span class="py-comment"># Parcours infixe élagué : on ne va à gauche que si des scores >= seuil peuvent s'y trouver</span>
@@ -1249,44 +1281,42 @@ finale = Match(<span class="py-str">"Kira"</span>, demi_1, demi_2)</code></pre>
     <span class="py-kw">if</span> noeud.score &gt;= seuil:
         resultat.append(noeud.pseudo)
     <span class="py-builtin">self</span>._filtrer_rec(noeud.droit, seuil, resultat)</code></pre>
-                        <p class="train-note">L'ordre Gauche → Racine → Droite garantit un ajout dans l'ordre croissant des scores.</p>
+                            <p class="train-note">L'ordre Gauche → Racine → Droite garantit un ajout dans l'ordre croissant des scores.</p>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </article>
+            </article>
 
-<article class="exo-card train-exercise-card" data-tags="graphes poo">
-            <!-- En-tête de l'exercice -->
-            <div class="train-exo-header">
-                <div>
-                    <div class="train-tags-row">
-                        <span class="train-badge train-badge-amber">Exercice 4</span>
-                        <span class="train-tag-pill">Graphes</span>
-                        <span class="train-tag-pill">POO</span>
-                        <span class="train-diff">• Difficulté : ★★★</span>
+            <!-- ===================================================================== -->
+            <!-- EXERCICE 4 : Graphes & POO (Réseau de parrainage / abonnements)       -->
+            <!-- ===================================================================== -->
+            <article class="exo-card train-exercise-card" data-tags="graphes poo">
+                <div class="train-exo-header">
+                    <div>
+                        <div class="train-tags-row">
+                            <span class="train-badge train-badge-amber">Exercice 4</span>
+                            <span class="train-tag-pill">Graphes</span>
+                            <span class="train-tag-pill">POO</span>
+                            <span class="train-diff">• Difficulté : ★★★</span>
+                        </div>
+                        <h3 class="train-exo-title">Analyse d'un réseau de parrainage orienté</h3>
                     </div>
-                    <h3 class="train-exo-title">Analyse d'un réseau de parrainage orienté</h3>
+
+                    <label class="train-done-label no-print">
+                        <input type="checkbox" class="train-exo-checkbox" data-exo="4">
+                        <span class="train-done-text">Exercice terminé</span>
+                    </label>
                 </div>
 
-                <label class="train-done-label no-print">
-                    <input type="checkbox" class="train-exo-checkbox" data-exo="4">
-                    <span class="train-done-text">Exercice terminé</span>
-                </label>
-            </div>
+                <div class="train-context">
+                    <p>
+                        Une communauté de développeurs open-source modélise son système de recommandation par un <strong>graphe orienté</strong> : un arc de <code>u</code> vers <code>v</code> signifie que le membre <code>u</code> recommande le membre <code>v</code>. Ce graphe est stocké dans un dictionnaire d'adjacence au sein de la classe <code>Communaute</code>.
+                    </p>
+                </div>
 
-            <!-- Contexte -->
-            <div class="train-context">
-                <p>
-                    Une communauté de développeurs open-source modélise son système de recommandation par un <strong>graphe orienté</strong> : un arc de <code>u</code> vers <code>v</code> signifie que le membre <code>u</code> recommande le membre <code>v</code>. Ce graphe est stocké dans un dictionnaire d'adjacence au sein de la classe <code>Communaute</code>.
-                </p>
-            </div>
-
-            <!-- Bloc de code -->
-            <div class="train-code-wrap">
-                <button onclick="copyCode(this)" class="train-copy-btn no-print">
-                    <span>Copier</span>
-                </button>
-                <pre class="exo-code-block train-pre"><code><span class="py-kw">class</span> <span class="py-func">Communaute</span>:
+                <div class="train-code-wrap">
+                    <button type="button" onclick="copyCode(this)" class="train-copy-btn no-print"><span>Copier</span></button>
+                    <pre class="exo-code-block train-pre"><code><span class="py-kw">class</span> <span class="py-func">Communaute</span>:
     <span class="py-kw">def</span> <span class="py-func">__init__</span>(<span class="py-builtin">self</span>):
         <span class="py-builtin">self</span>.recommandations = {}   <span class="py-comment"># {membre: [liste des membres recommandés]}</span>
 
@@ -1299,44 +1329,57 @@ finale = Match(<span class="py-str">"Kira"</span>, demi_1, demi_2)</code></pre>
         <span class="py-builtin">self</span>.ajouter_membre(cible)
         <span class="py-kw">if</span> cible <span class="py-kw">not in</span> <span class="py-builtin">self</span>.recommandations[source]:
             <span class="py-builtin">self</span>.recommandations[source].append(cible)</code></pre>
-            </div>
+                </div>
 
-            <!-- Questions -->
-            <div class="train-questions-list">
-                <!-- Q1 -->
-                <div class="train-q-box">
-                    <p class="train-q-text">
-                        <strong class="train-q-num">1.</strong>
-                        Écrire dans la classe <code>Communaute</code> une méthode <code>recommandations_communes(self, m1, m2)</code> qui renvoie la liste des membres recommandés simultanément par <code>m1</code> et par <code>m2</code> (on suppose que <code>m1</code> et <code>m2</code> existent dans le graphe).
-                    </p>
-                    <div class="no-print">
-                        <button onclick="toggleSolution('sol-4-1', this)" class="train-sol-btn">
-                            Afficher le corrigé
-                        </button>
-                    </div>
-                    <div id="sol-4-1" class="exo-correction train-solution">
-                        <pre class="exo-code-block train-sol-pre"><code><span class="py-kw">def</span> <span class="py-func">recommandations_communes</span>(<span class="py-builtin">self</span>, m1, m2):
+                <div class="train-questions-list">
+                    <!-- Q4.1 : CodeMirror + Pyodide -->
+                    <div class="train-q-box">
+                        <p class="train-q-text">
+                            <strong class="train-q-num">1.</strong>
+                            Écrire la méthode <code>recommandations_communes(self, m1, m2)</code> de la classe <code>Communaute</code> qui renvoie la liste des membres recommandés simultanément par <code>m1</code> et par <code>m2</code> (on suppose que <code>m1</code> et <code>m2</code> existent dans le graphe).
+                        </p>
+                        <div class="mini-ide no-print">
+                            <div class="mini-ide-toolbar">
+                                <span class="mini-ide-label">Éditeur Python (Ctrl+Entrée pour exécuter les tests)</span>
+                                <div class="mini-ide-buttons">
+                                    <button type="button" class="btn-run" onclick="runTrainExercise('4-1')">▶ Exécuter & Tester</button>
+                                    <button type="button" class="btn-reset" onclick="resetTrainExercise('4-1')">↺ Réinitialiser</button>
+                                    <button type="button" class="btn-corr" onclick="toggleSolution('sol-4-1', this)">Corrigé</button>
+                                </div>
+                            </div>
+                            <textarea id="train-editor-4-1"></textarea>
+                            <div id="train-out-4-1" class="mini-console">Prêt à exécuter...</div>
+                        </div>
+                        <div id="sol-4-1" class="exo-correction train-solution">
+                            <pre class="exo-code-block train-sol-pre"><code><span class="py-kw">def</span> <span class="py-func">recommandations_communes</span>(<span class="py-builtin">self</span>, m1, m2):
     communs = []
     <span class="py-kw">for</span> cible <span class="py-kw">in</span> <span class="py-builtin">self</span>.recommandations[m1]:
         <span class="py-kw">if</span> cible <span class="py-kw">in</span> <span class="py-builtin">self</span>.recommandations[m2]:
             communs.append(cible)
     <span class="py-kw">return</span> communs</code></pre>
+                        </div>
                     </div>
-                </div>
 
-                <!-- Q2 -->
-                <div class="train-q-box">
-                    <p class="train-q-text">
-                        <strong class="train-q-num">2.</strong>
-                        Écrire une méthode <code>plus_recommande(self)</code> qui renvoie le nom du membre ayant le plus grand <strong>degré entrant</strong> (c'est-à-dire le membre recommandé par le plus grand nombre d'autres membres), ou <code>None</code> si la communauté est vide.
-                    </p>
-                    <div class="no-print">
-                        <button onclick="toggleSolution('sol-4-2', this)" class="train-sol-btn">
-                            Afficher le corrigé
-                        </button>
-                    </div>
-                    <div id="sol-4-2" class="exo-correction train-solution">
-                        <pre class="exo-code-block train-sol-pre"><code><span class="py-kw">def</span> <span class="py-func">plus_recommande</span>(<span class="py-builtin">self</span>):
+                    <!-- Q4.2 : CodeMirror + Pyodide -->
+                    <div class="train-q-box">
+                        <p class="train-q-text">
+                            <strong class="train-q-num">2.</strong>
+                            Écrire la méthode <code>plus_recommande(self)</code> qui renvoie le nom du membre ayant le plus grand <strong>degré entrant</strong> (c'est-à-dire le membre recommandé par le plus grand nombre d'autres membres), ou <code>None</code> si la communauté est vide.
+                        </p>
+                        <div class="mini-ide no-print">
+                            <div class="mini-ide-toolbar">
+                                <span class="mini-ide-label">Éditeur Python (Ctrl+Entrée pour exécuter les tests)</span>
+                                <div class="mini-ide-buttons">
+                                    <button type="button" class="btn-run" onclick="runTrainExercise('4-2')">▶ Exécuter & Tester</button>
+                                    <button type="button" class="btn-reset" onclick="resetTrainExercise('4-2')">↺ Réinitialiser</button>
+                                    <button type="button" class="btn-corr" onclick="toggleSolution('sol-4-2', this)">Corrigé</button>
+                                </div>
+                            </div>
+                            <textarea id="train-editor-4-2"></textarea>
+                            <div id="train-out-4-2" class="mini-console">Prêt à exécuter...</div>
+                        </div>
+                        <div id="sol-4-2" class="exo-correction train-solution">
+                            <pre class="exo-code-block train-sol-pre"><code><span class="py-kw">def</span> <span class="py-func">plus_recommande</span>(<span class="py-builtin">self</span>):
     <span class="py-kw">if</span> <span class="py-builtin">len</span>(<span class="py-builtin">self</span>.recommandations) == <span class="py-num">0</span>:
         <span class="py-kw">return</span> <span class="py-builtin">None</span>
     compteur = {membre: <span class="py-num">0</span> <span class="py-kw">for</span> membre <span class="py-kw">in</span> <span class="py-builtin">self</span>.recommandations}
@@ -1350,42 +1393,35 @@ finale = Match(<span class="py-str">"Kira"</span>, demi_1, demi_2)</code></pre>
             max_rec = nb
             meilleur = membre
     <span class="py-kw">return</span> meilleur</code></pre>
+                        </div>
                     </div>
-                </div>
 
-                <!-- Q3 -->
-                <div class="train-q-box">
-                    <p class="train-q-text">
-                        <strong class="train-q-num">3.</strong>
-                        On souhaite calculer la <strong>distance minimale</strong> (en nombre de recommandations intermédiaires) permettant d'aller d'un membre <code>depart</code> à un membre <code>cible</code>. Compléter la méthode <code>distance(self, depart, cible)</code> reposant sur un parcours en largeur (renvoyant <code>-1</code> si aucun chemin n'existe) :
-                    </p>
-                    <pre class="exo-code-block train-pre"><code>    <span class="py-kw">def</span> <span class="py-func">distance</span>(<span class="py-builtin">self</span>, depart, cible):
-        <span class="py-kw">if</span> depart <span class="py-kw">not in</span> <span class="py-builtin">self</span>.recommandations <span class="py-kw">or</span> cible <span class="py-kw">not in</span> <span class="py-builtin">self</span>.recommandations:
-            <span class="py-kw">return</span> -<span class="py-num">1</span>
-        distances = {depart: <span class="py-num">0</span>}
-        file = [depart]
-        <span class="py-kw">while</span> <span class="py-builtin">len</span>(file) &gt; <span class="py-num">0</span>:
-            courant = file.pop(<span class="py-num">0</span>)
-            <span class="py-kw">if</span> courant == cible:
-                <span class="py-kw">return</span> distances[courant]
-            <span class="py-kw">for</span> voisin <span class="py-kw">in</span> <span class="py-builtin">self</span>.recommandations[courant]:
-                <span class="py-kw">if</span> voisin <span class="py-kw">not in</span> distances:
-                    distances[voisin] = ...
-                    file.append(...)
-        <span class="py-kw">return</span> -<span class="py-num">1</span></code></pre>
-                    <div class="no-print">
-                        <button onclick="toggleSolution('sol-4-3', this)" class="train-sol-btn">
-                            Afficher le corrigé
-                        </button>
-                    </div>
-                    <div id="sol-4-3" class="exo-correction train-solution">
-                        <p>À chaque découverte d'un voisin non encore visité, sa distance vaut celle du sommet courant augmentée de 1 :</p>
-                        <pre class="exo-code-block train-sol-pre"><code>distances[voisin] = distances[courant] + <span class="py-num">1</span>
+                    <!-- Q4.3 : CodeMirror + Pyodide -->
+                    <div class="train-q-box">
+                        <p class="train-q-text">
+                            <strong class="train-q-num">3.</strong>
+                            Compléter la méthode <code>distance(self, depart, cible)</code> reposant sur un parcours en largeur pour calculer la <strong>distance minimale</strong> (en nombre de recommandations intermédiaires) permettant d'aller de <code>depart</code> à <code>cible</code> (en renvoyant <code>-1</code> si aucun chemin n'existe) :
+                        </p>
+                        <div class="mini-ide no-print">
+                            <div class="mini-ide-toolbar">
+                                <span class="mini-ide-label">Éditeur Python (Ctrl+Entrée pour exécuter les tests)</span>
+                                <div class="mini-ide-buttons">
+                                    <button type="button" class="btn-run" onclick="runTrainExercise('4-3')">▶ Exécuter & Tester</button>
+                                    <button type="button" class="btn-reset" onclick="resetTrainExercise('4-3')">↺ Réinitialiser</button>
+                                    <button type="button" class="btn-corr" onclick="toggleSolution('sol-4-3', this)">Corrigé</button>
+                                </div>
+                            </div>
+                            <textarea id="train-editor-4-3"></textarea>
+                            <div id="train-out-4-3" class="mini-console">Prêt à exécuter...</div>
+                        </div>
+                        <div id="sol-4-3" class="exo-correction train-solution">
+                            <p>À chaque découverte d'un voisin non encore visité, sa distance vaut celle du sommet courant augmentée de 1 :</p>
+                            <pre class="exo-code-block train-sol-pre"><code>distances[voisin] = distances[courant] + <span class="py-num">1</span>
 file.append(voisin)</code></pre>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </article>
+            </article>
         </div><!-- Fin #view-entrainement-structures -->
     </main>
 
@@ -1677,6 +1713,7 @@ logs.append(f"\\nRésultat : {passed}/3 tests réussis.")
                 if (titleEl) titleEl.textContent = "Zone Entraînement : Structures de données & Paradigmes";
                 if (subtitleEl) subtitleEl.textContent = "POO, Récursivité, Arbres binaires & ABR, Graphes — Fiche d'exercices autonomes avec corrigés";
                 if (progressPill) progressPill.style.display = "none";
+                Object.values(trainEditors).forEach(cm => cm.refresh());
                 if (window.MathJax && window.MathJax.typesetPromise) {
                     window.MathJax.typesetPromise([viewTrain]).catch(() => {});
                 }
@@ -1827,6 +1864,576 @@ logs.append(f"\\nRésultat : {passed}/3 tests réussis.")
             scratchpadTextarea.value = "";
             try { localStorage.removeItem(STORAGE_NOTES_KEY); } catch (e) {}
         }
+
+
+        /* =========================================================
+           ÉDITEURS PYTHON INTERACTIFS & JEUX DE TESTS (ENTRAÎNEMENT)
+           ========================================================= */
+        const TRAIN_CODE_STORAGE_KEY = "nsi_train_code_editors_v1";
+        const trainEditors = {};
+
+        const TRAIN_EXERCISES_CONFIG = {
+            "1-2": {
+                starter: `def taille_totale(self):
+    # Complétez la méthode récursive de la classe Dossier
+    total = 0
+    
+    return total`,
+                harness: (userCode) => `
+class Fichier:
+    def __init__(self, nom, extension, taille_ko):
+        self.nom = nom
+        self.extension = extension
+        self.taille_ko = taille_ko
+
+class Dossier:
+    def __init__(self, nom):
+        self.nom = nom
+        self.fichiers = []
+        self.sous_dossiers = []
+
+    def ajouter_fichier(self, fichier):
+        self.fichiers.append(fichier)
+
+    def ajouter_dossier(self, dossier):
+        self.sous_dossiers.append(dossier)
+
+${indentCode(userCode, 4)}
+
+# Jeu de tests unitaires
+racine = Dossier("Musique")
+jazz = Dossier("Jazz")
+live = Dossier("Live_1965")
+vide = Dossier("Vide")
+
+assert vide.taille_totale() == 0, f"Dossier vide : attendu 0, obtenu {vide.taille_totale()}"
+racine.ajouter_fichier(Fichier("pochette", "jpg", 420))
+jazz.ajouter_fichier(Fichier("blue_train", "flac", 24500))
+live.ajouter_fichier(Fichier("autumn_leaves", "mp3", 6800))
+live.ajouter_fichier(Fichier("so_what", "flac", 31200))
+jazz.ajouter_dossier(live)
+racine.ajouter_dossier(jazz)
+
+assert live.taille_totale() == 38000, f"live.taille_totale() : attendu 38000, obtenu {live.taille_totale()}"
+assert jazz.taille_totale() == 62500, f"jazz.taille_totale() : attendu 62500, obtenu {jazz.taille_totale()}"
+assert racine.taille_totale() == 62920, f"racine.taille_totale() : attendu 62920, obtenu {racine.taille_totale()}"
+print("✅ Test 1 : Dossier vide -> 0 ko")
+print("✅ Test 2 : Sous-dossier Live_1965 -> 38000 ko")
+print("✅ Test 3 : Arborescence complète racine -> 62920 ko")
+print("\n🎉 Bravo ! Tous les tests de taille_totale() sont validés.")
+`
+            },
+            "1-3": {
+                starter: `def rechercher_par_extension(self, ext):
+    # Renvoie la liste des noms de fichiers ayant l'extension ext
+    resultats = []
+    
+    return resultats`,
+                harness: (userCode) => `
+class Fichier:
+    def __init__(self, nom, extension, taille_ko):
+        self.nom = nom
+        self.extension = extension
+        self.taille_ko = taille_ko
+
+class Dossier:
+    def __init__(self, nom):
+        self.nom = nom
+        self.fichiers = []
+        self.sous_dossiers = []
+
+    def ajouter_fichier(self, fichier):
+        self.fichiers.append(fichier)
+
+    def ajouter_dossier(self, dossier):
+        self.sous_dossiers.append(dossier)
+
+${indentCode(userCode, 4)}
+
+racine = Dossier("Musique")
+jazz = Dossier("Jazz")
+live = Dossier("Live_1965")
+racine.ajouter_fichier(Fichier("pochette", "jpg", 420))
+jazz.ajouter_fichier(Fichier("blue_train", "flac", 24500))
+live.ajouter_fichier(Fichier("autumn_leaves", "mp3", 6800))
+live.ajouter_fichier(Fichier("so_what", "flac", 31200))
+jazz.ajouter_dossier(live)
+racine.ajouter_dossier(jazz)
+
+res_flac = racine.rechercher_par_extension("flac")
+assert res_flac == ["blue_train", "so_what"], f"Attendu ['blue_train', 'so_what'], obtenu {res_flac}"
+assert racine.rechercher_par_extension("mp3") == ["autumn_leaves"]
+assert racine.rechercher_par_extension("wav") == []
+print("✅ Test 1 : Recherche '.flac' ->", res_flac)
+print("✅ Test 2 : Recherche '.mp3' -> ['autumn_leaves']")
+print("✅ Test 3 : Extension absente '.wav' -> []")
+print("\n🎉 Bravo ! rechercher_par_extension() fonctionne parfaitement.")
+`
+            },
+            "2-2": {
+                starter: `def nombre_tours(self):
+    # Hauteur de l'arbre enraciné en self (feuille = hauteur 1)
+    pass`,
+                harness: (userCode) => `
+class Match:
+    def __init__(self, vainqueur, gauche=None, droit=None):
+        self.vainqueur = vainqueur
+        self.gauche = gauche
+        self.droit = droit
+
+${indentCode(userCode, 4)}
+
+demi_1 = Match("Kira")
+demi_2 = Match("Soren")
+finale = Match("Kira", demi_1, demi_2)
+tournoi_asym = Match("Kira", finale, Match("Nolan"))
+
+assert demi_1.nombre_tours() == 1, f"Feuille : attendu 1, obtenu {demi_1.nombre_tours()}"
+assert finale.nombre_tours() == 2, f"Finale à 2 tours : attendu 2, obtenu {finale.nombre_tours()}"
+assert tournoi_asym.nombre_tours() == 3, f"Arbre à 3 niveaux : attendu 3, obtenu {tournoi_asym.nombre_tours()}"
+print("✅ Test 1 : Match premier tour (feuille) -> hauteur 1")
+print("✅ Test 2 : Finale avec demi-finales -> hauteur 2")
+print("✅ Test 3 : Tableau à 3 tours -> hauteur 3")
+print("\n🎉 Bravo ! nombre_tours() est validée.")
+`
+            },
+            "2-3": {
+                starter: `def victoires_joueur(self, pseudo):
+    # Nombre total de matchs remportés par pseudo dans le tournoi
+    pass`,
+                harness: (userCode) => `
+class Match:
+    def __init__(self, vainqueur, gauche=None, droit=None):
+        self.vainqueur = vainqueur
+        self.gauche = gauche
+        self.droit = droit
+
+${indentCode(userCode, 4)}
+
+q1 = Match("Kira")
+q2 = Match("Léo")
+q3 = Match("Soren")
+q4 = Match("Maya")
+d1 = Match("Kira", q1, q2)
+d2 = Match("Soren", q3, q4)
+finale = Match("Kira", d1, d2)
+
+assert finale.victoires_joueur("Kira") == 3, f"Kira : attendu 3, obtenu {finale.victoires_joueur('Kira')}"
+assert finale.victoires_joueur("Soren") == 2, f"Soren : attendu 2, obtenu {finale.victoires_joueur('Soren')}"
+assert finale.victoires_joueur("Maya") == 1, f"Maya : attendu 1, obtenu {finale.victoires_joueur('Maya')}"
+assert finale.victoires_joueur("Inconnu") == 0, f"Inconnu : attendu 0, obtenu {finale.victoires_joueur('Inconnu')}"
+print("✅ Test 1 : Vainqueur du tournoi ('Kira') -> 3 victoires")
+print("✅ Test 2 : Finaliste ('Soren') -> 2 victoires")
+print("✅ Test 3 : Quart-de-finaliste ('Maya') -> 1 victoire")
+print("✅ Test 4 : Joueur absent -> 0 victoire")
+print("\n🎉 Bravo ! victoires_joueur() est validée.")
+`
+            },
+            "3-2": {
+                starter: `def meilleur_joueur(self):
+    # Renvoie le pseudo du joueur ayant le score maximal (ou None si vide)
+    pass`,
+                harness: (userCode) => `
+class NoeudScore:
+    def __init__(self, pseudo, score):
+        self.pseudo = pseudo
+        self.score = score
+        self.gauche = None
+        self.droit = None
+
+class ClassementABR:
+    def __init__(self):
+        self.racine = None
+
+    def inserer(self, pseudo, score):
+        self.racine = self._inserer_rec(self.racine, pseudo, score)
+
+    def _inserer_rec(self, noeud, pseudo, score):
+        if noeud is None:
+            return NoeudScore(pseudo, score)
+        if score < noeud.score:
+            noeud.gauche = self._inserer_rec(noeud.gauche, pseudo, score)
+        elif score > noeud.score:
+            noeud.droit = self._inserer_rec(noeud.droit, pseudo, score)
+        return noeud
+
+${indentCode(userCode, 4)}
+
+abr_vide = ClassementABR()
+assert abr_vide.meilleur_joueur() is None, "ABR vide : attendu None"
+
+abr = ClassementABR()
+for p, s in [("Lina", 1450), ("Tarek", 1200), ("Noa", 1720), ("Jade", 1310), ("Malo", 1600)]:
+    abr.inserer(p, s)
+assert abr.meilleur_joueur() == "Noa", f"Attendu 'Noa', obtenu {abr.meilleur_joueur()}"
+print("✅ Test 1 : Classement vide -> None")
+print("✅ Test 2 : Classement avec 5 joueurs -> 'Noa' (1720 pts)")
+print("\n🎉 Bravo ! meilleur_joueur() est validée.")
+`
+            },
+            "3-3": {
+                starter: `def _filtrer_rec(self, noeud, seuil, resultat):
+    # Ajoute dans resultat les pseudos ayant score >= seuil par ordre croissant
+    if noeud is None:
+        return
+    `,
+                harness: (userCode) => `
+class NoeudScore:
+    def __init__(self, pseudo, score):
+        self.pseudo = pseudo
+        self.score = score
+        self.gauche = None
+        self.droit = None
+
+class ClassementABR:
+    def __init__(self):
+        self.racine = None
+
+    def inserer(self, pseudo, score):
+        self.racine = self._inserer_rec(self.racine, pseudo, score)
+
+    def _inserer_rec(self, noeud, pseudo, score):
+        if noeud is None:
+            return NoeudScore(pseudo, score)
+        if score < noeud.score:
+            noeud.gauche = self._inserer_rec(noeud.gauche, pseudo, score)
+        elif score > noeud.score:
+            noeud.droit = self._inserer_rec(noeud.droit, pseudo, score)
+        return noeud
+
+    def joueurs_au_dessus(self, seuil):
+        res = []
+        self._filtrer_rec(self.racine, seuil, res)
+        return res
+
+${indentCode(userCode, 4)}
+
+abr = ClassementABR()
+for p, s in [("Lina", 1450), ("Tarek", 1200), ("Noa", 1720), ("Jade", 1310), ("Malo", 1600)]:
+    abr.inserer(p, s)
+
+r1 = abr.joueurs_au_dessus(1450)
+assert r1 == ["Lina", "Malo", "Noa"], f"Seuil 1450 : attendu ['Lina', 'Malo', 'Noa'], obtenu {r1}"
+r2 = abr.joueurs_au_dessus(1300)
+assert r2 == ["Jade", "Lina", "Malo", "Noa"], f"Seuil 1300 : attendu ['Jade', 'Lina', 'Malo', 'Noa'], obtenu {r2}"
+r3 = abr.joueurs_au_dessus(2000)
+assert r3 == [], f"Seuil 2000 : attendu [], obtenu {r3}"
+print("✅ Test 1 : Seuil 1450 ->", r1)
+print("✅ Test 2 : Seuil 1300 ->", r2)
+print("✅ Test 3 : Seuil 2000 -> []")
+print("\n🎉 Bravo ! _filtrer_rec() est validée.")
+`
+            },
+            "4-1": {
+                starter: `def recommandations_communes(self, m1, m2):
+    # Renvoie la liste des membres recommandés à la fois par m1 et m2
+    communs = []
+    
+    return communs`,
+                harness: (userCode) => `
+class Communaute:
+    def __init__(self):
+        self.recommandations = {}
+
+    def ajouter_membre(self, membre):
+        if membre not in self.recommandations:
+            self.recommandations[membre] = []
+
+    def ajouter_recommandation(self, source, cible):
+        self.ajouter_membre(source)
+        self.ajouter_membre(cible)
+        if cible not in self.recommandations[source]:
+            self.recommandations[source].append(cible)
+
+${indentCode(userCode, 4)}
+
+c = Communaute()
+for u, v in [("Alice", "Bob"), ("Alice", "Chloé"), ("Alice", "David"), ("Emma", "Chloé"), ("Emma", "David"), ("Emma", "Félix")]:
+    c.ajouter_recommandation(u, v)
+
+res = c.recommandations_communes("Alice", "Emma")
+assert res == ["Chloé", "David"], f"Attendu ['Chloé', 'David'], obtenu {res}"
+assert c.recommandations_communes("Alice", "Félix") == []
+print("✅ Test 1 : Recommandations communes Alice & Emma ->", res)
+print("✅ Test 2 : Aucune recommandation commune -> []")
+print("\n🎉 Bravo ! recommandations_communes() est validée.")
+`
+            },
+            "4-2": {
+                starter: `def plus_recommande(self):
+    # Renvoie le membre ayant le plus grand degré entrant (ou None si vide)
+    pass`,
+                harness: (userCode) => `
+class Communaute:
+    def __init__(self):
+        self.recommandations = {}
+
+    def ajouter_membre(self, membre):
+        if membre not in self.recommandations:
+            self.recommandations[membre] = []
+
+    def ajouter_recommandation(self, source, cible):
+        self.ajouter_membre(source)
+        self.ajouter_membre(cible)
+        if cible not in self.recommandations[source]:
+            self.recommandations[source].append(cible)
+
+${indentCode(userCode, 4)}
+
+c_vide = Communaute()
+assert c_vide.plus_recommande() is None, "Communauté vide : attendu None"
+
+c = Communaute()
+for u, v in [("Alice", "Chloé"), ("Bob", "Chloé"), ("David", "Chloé"), ("Alice", "Bob"), ("Emma", "Bob")]:
+    c.ajouter_recommandation(u, v)
+
+assert c.plus_recommande() == "Chloé", f"Attendu 'Chloé' (degré entrant 3), obtenu {c.plus_recommande()}"
+print("✅ Test 1 : Communauté vide -> None")
+print("✅ Test 2 : Membre le plus recommandé -> 'Chloé' (3 recommandations)")
+print("\n🎉 Bravo ! plus_recommande() est validée.")
+`
+            },
+            "4-3": {
+                starter: `def distance(self, depart, cible):
+    if depart not in self.recommandations or cible not in self.recommandations:
+        return -1
+    distances = {depart: 0}
+    file = [depart]
+    while len(file) > 0:
+        courant = file.pop(0)
+        if courant == cible:
+            return distances[courant]
+        for voisin in self.recommandations[courant]:
+            if voisin not in distances:
+                # À compléter : mettre à jour distances[voisin] et enfiler voisin
+                pass
+    return -1`,
+                harness: (userCode) => `
+class Communaute:
+    def __init__(self):
+        self.recommandations = {}
+
+    def ajouter_membre(self, membre):
+        if membre not in self.recommandations:
+            self.recommandations[membre] = []
+
+    def ajouter_recommandation(self, source, cible):
+        self.ajouter_membre(source)
+        self.ajouter_membre(cible)
+        if cible not in self.recommandations[source]:
+            self.recommandations[source].append(cible)
+
+${indentCode(userCode, 4)}
+
+c = Communaute()
+for u, v in [("Alice", "Bob"), ("Bob", "Chloé"), ("Chloé", "David"), ("Alice", "Emma"), ("Emma", "David")]:
+    c.ajouter_recommandation(u, v)
+c.ajouter_membre("Isole")
+
+assert c.distance("Alice", "Alice") == 0
+assert c.distance("Alice", "Bob") == 1
+assert c.distance("Alice", "David") == 2, f"Plus court chemin Alice -> Emma -> David : attendu 2, obtenu {c.distance('Alice', 'David')}"
+assert c.distance("Alice", "Isole") == -1
+assert c.distance("David", "Alice") == -1
+print("✅ Test 1 : distance('Alice', 'Alice') -> 0")
+print("✅ Test 2 : Plus court chemin 'Alice' -> 'David' -> 2")
+print("✅ Test 3 : Sommet inaccessible -> -1")
+print("\n🎉 Bravo ! distance() par parcours en largeur est validée.")
+`
+            }
+        };
+
+        function indentCode(code, spaces) {
+            const pad = " ".repeat(spaces);
+            return code.split("\n").map(line => line.trim() === "" ? "" : pad + line).join("\n");
+        }
+
+        function loadSavedTrainCode() {
+            try {
+                return JSON.parse(localStorage.getItem(TRAIN_CODE_STORAGE_KEY)) || {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function saveTrainCode(qId, value) {
+            const all = loadSavedTrainCode();
+            all[qId] = value;
+            try {
+                localStorage.setItem(TRAIN_CODE_STORAGE_KEY, JSON.stringify(all));
+            } catch (e) {}
+        }
+
+        function initTrainCodeEditors() {
+            const savedMap = loadSavedTrainCode();
+            const isLightNow = document.body.classList.contains("light-theme") || localStorage.getItem("nsi-theme") === "light";
+
+            Object.keys(TRAIN_EXERCISES_CONFIG).forEach((qId) => {
+                const ta = document.getElementById(`train-editor-${qId}`);
+                if (!ta || trainEditors[qId]) return;
+
+                const cm = CodeMirror.fromTextArea(ta, {
+                    mode: "python",
+                    theme: isLightNow ? "eclipse" : "dracula",
+                    lineNumbers: true,
+                    indentUnit: 4,
+                    tabSize: 4,
+                    indentWithTabs: false,
+                    viewportMargin: Infinity,
+                    extraKeys: {
+                        "Tab": (instance) => {
+                            if (instance.somethingSelected()) instance.indentSelection("add");
+                            else instance.replaceSelection("    ", "end");
+                        },
+                        "Ctrl-Enter": () => runTrainExercise(qId),
+                        "Cmd-Enter": () => runTrainExercise(qId)
+                    }
+                });
+
+                cm.setValue(savedMap[qId] !== undefined ? savedMap[qId] : TRAIN_EXERCISES_CONFIG[qId].starter);
+                cm.on("change", () => saveTrainCode(qId, cm.getValue()));
+                trainEditors[qId] = cm;
+            });
+
+            // Restaure les réponses texte des questions 1.1, 2.1, 3.1
+            ["1-1", "2-1", "3-1"].forEach((id) => {
+                const el = document.getElementById(`train-input-${id}`);
+                if (el) {
+                    if (savedMap[`text-${id}`] !== undefined) el.value = savedMap[`text-${id}`];
+                    el.addEventListener("input", () => saveTrainCode(`text-${id}`, el.value));
+                }
+            });
+            const justifEl = document.getElementById("train-justif-2-1");
+            if (justifEl) {
+                if (savedMap["justif-2-1"] !== undefined) justifEl.value = savedMap["justif-2-1"];
+                justifEl.addEventListener("input", () => saveTrainCode("justif-2-1", justifEl.value));
+            }
+        }
+
+        // Synchronise le thème des 9 éditeurs d'entraînement avec le bouton Mode clair/sombre
+        if (themeBtn) {
+            themeBtn.addEventListener("click", () => {
+                setTimeout(() => {
+                    const lightNow = document.body.classList.contains("light-theme");
+                    Object.values(trainEditors).forEach(cm => cm.setOption("theme", lightNow ? "eclipse" : "dracula"));
+                }, 35);
+            });
+        }
+
+        async function ensurePyodide() {
+            if (!pyodideInstance) {
+                pyodideInstance = await loadPyodide();
+            }
+            return pyodideInstance;
+        }
+
+        async function runTrainExercise(qId) {
+            const cm = trainEditors[qId];
+            const outEl = document.getElementById(`train-out-${qId}`);
+            if (!cm || !outEl) return;
+
+            outEl.classList.remove("error");
+            outEl.textContent = "⏳ Exécution et vérification des tests Python...";
+
+            try {
+                const py = await ensurePyodide();
+                let logs = [];
+                py.setStdout({ batched: (t) => logs.push(t) });
+                py.setStderr({ batched: (t) => logs.push("[Erreur] " + t) });
+
+                const fullScript = TRAIN_EXERCISES_CONFIG[qId].harness(cm.getValue());
+                await py.runPythonAsync(fullScript);
+                outEl.textContent = logs.join("\n");
+            } catch (err) {
+                outEl.classList.add("error");
+                outEl.textContent = "❌ Test échoué ou erreur de syntaxe :\n" + err.toString();
+            }
+        }
+
+        function resetTrainExercise(qId) {
+            const cm = trainEditors[qId];
+            const outEl = document.getElementById(`train-out-${qId}`);
+            if (!cm) return;
+            cm.setValue(TRAIN_EXERCISES_CONFIG[qId].starter);
+            saveTrainCode(qId, TRAIN_EXERCISES_CONFIG[qId].starter);
+            if (outEl) {
+                outEl.classList.remove("error");
+                outEl.textContent = "Code réinitialisé.";
+            }
+        }
+
+        async function checkTrainExpression(qId) {
+            const inputEl = document.getElementById(`train-input-${qId}`);
+            const outEl = document.getElementById(`train-out-${qId}`);
+            const expr = (inputEl ? inputEl.value : "").trim();
+            if (!expr) {
+                outEl.classList.add("error");
+                outEl.textContent = "Veuillez saisir une expression Python.";
+                return;
+            }
+            outEl.classList.remove("error");
+            outEl.textContent = "⏳ Évaluation de l'expression en Python...";
+            try {
+                const py = await ensurePyodide();
+                const res = await py.runPythonAsync(`
+class Fichier:
+    def __init__(self, nom, extension, taille_ko):
+        self.nom = nom
+        self.extension = extension
+        self.taille_ko = taille_ko
+class Dossier:
+    def __init__(self, nom):
+        self.nom = nom
+        self.fichiers = []
+        self.sous_dossiers = []
+    def ajouter_fichier(self, fichier): self.fichiers.append(fichier)
+    def ajouter_dossier(self, dossier): self.sous_dossiers.append(dossier)
+
+racine = Dossier("Musique")
+jazz = Dossier("Jazz")
+live = Dossier("Live_1965")
+racine.ajouter_fichier(Fichier("pochette", "jpg", 420))
+jazz.ajouter_fichier(Fichier("blue_train", "flac", 24500))
+live.ajouter_fichier(Fichier("autumn_leaves", "mp3", 6800))
+live.ajouter_fichier(Fichier("so_what", "flac", 31200))
+jazz.ajouter_dossier(live)
+racine.ajouter_dossier(jazz)
+
+_val = eval(${JSON.stringify(expr)})
+"OK" if _val == "so_what" else f"BAD:{repr(_val)}"
+`);
+                if (res === "OK") {
+                    outEl.classList.remove("error");
+                    outEl.textContent = '✅ Exact ! Votre expression renvoie bien "so_what".';
+                } else {
+                    outEl.classList.add("error");
+                    outEl.textContent = `❌ Votre expression renvoie ${res.replace("BAD:", "")} au lieu de "so_what".`;
+                }
+            } catch (err) {
+                outEl.classList.add("error");
+                outEl.textContent = "❌ Erreur Python : " + err.toString();
+            }
+        }
+
+        function checkTrainNumber(qId, expected) {
+            const inputEl = document.getElementById(`train-input-${qId}`);
+            const outEl = document.getElementById(`train-out-${qId}`);
+            const val = parseInt(inputEl.value, 10);
+            if (isNaN(val)) {
+                outEl.classList.add("error");
+                outEl.textContent = "Veuillez saisir un nombre entier.";
+                return;
+            }
+            if (val === expected) {
+                outEl.classList.remove("error");
+                outEl.textContent = `✅ Exact ! Un tournoi à 4 tours comporte bien 2⁴ - 1 = ${expected} matchs.`;
+            } else {
+                outEl.classList.add("error");
+                outEl.textContent = `❌ Ce n'est pas ${val}. Additionnez les matchs de chaque tour (8 + 4 + 2 + 1).`;
+            }
+        }
+
+        initTrainCodeEditors();
 
         // Restaure l'onglet actif si l'élève était sur la fiche d'entraînement
         const savedActiveTab = localStorage.getItem("nsi_exo_active_tab");
